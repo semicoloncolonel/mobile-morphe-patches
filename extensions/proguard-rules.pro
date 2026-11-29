@@ -414,6 +414,10 @@
 # OneTrust's React Native module.
 -keep class semicoloncolonel.mobilestream.extension.aljazeera.OneTrustConsent { public static *; }
 
+# C-SPAN Now — "Skip cookies". rejectAll() and rejectAndSuppress() are called
+# only from injected smali in the app's OneTrust download callback.
+-keep class semicoloncolonel.mobilestream.extension.cspan.CookieConsent { public static *; }
+
 # The New York Times — "Library pass reminder". maybeRemind(), onGatewayShown()
 # and recordLevel() are called only from injected smali (BaseAppCompatActivity
 # .onStart, the gateway card, and NYT's SubscriptionLevel getter), and

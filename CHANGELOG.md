@@ -1,3 +1,10 @@
+# [1.3.0-dev.8](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.7...v1.3.0-dev.8) (2026-11-29)
+
+
+### Bug Fixes
+
+* testing Al Jazeera 12.3.0, Prime Video 3.0.482.2447 ([6fd5d06](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/6fd5d06860f436346dc4e5c0e842b8586623183e))
+
 # [1.3.0-dev.7](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.6...v1.3.0-dev.7) (2026-11-29)
 
 

@@ -11,6 +11,6 @@ object Constants {
         description = "The Fawesome app for phones and tablets.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x000000,
-        targets = listOf(AppTarget("20.8", versionCode = 200, description = "Phone build"))
+        targets = listOf(AppTarget("20.8", versionCode = 200))
     )
 }

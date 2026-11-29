@@ -185,6 +185,10 @@
 # StickyBannerAds.startAdRequest.
 -keep class semicoloncolonel.mobilestream.extension.cbsnews.StickyBannerHider { public static *; }
 
+# CBS News — "Skip ads". hide() is called only from injected smali in the
+# article WebViewClient's onPageFinished.
+-keep class semicoloncolonel.mobilestream.extension.cbsnews.ArticleAdHider { public static *; }
+
 # ABC News — "Mask live ad breaks". Called only from injected smali in
 # BreakEventProcessor and ComponentActivity.onCreate.
 -keep class semicoloncolonel.mobilestream.extension.abcnews.LiveBreakMask { public static *; }

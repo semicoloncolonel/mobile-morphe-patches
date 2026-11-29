@@ -1,3 +1,11 @@
+# [1.3.0-dev.3](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-11-29)
+
+
+### Features
+
+* **DrawNames:** add the app with GmsCore support and block analytics ([7c8f0e6](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7c8f0e655bbf6c3d5e266d3cd1c3ab06ae29674a))
+* **GoWish:** add the app with a Block analytics & tracking patch ([d5d93e6](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d5d93e6208d3808b61834a113d21973776b425a0))
+
 # [1.3.0-dev.2](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.1...v1.3.0-dev.2) (2026-11-29)
 
 

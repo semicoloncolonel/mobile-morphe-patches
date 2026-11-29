@@ -61,12 +61,12 @@ val mirkoUnlockPremiumPatch = bytecodePatch(
 
     execute {
         // Force key_pro_plan reader to always return true.
-        ProPlanFingerprint.method.returnEarly(true)
+        ProPlanFingerprint.method.returnEarly("const/4 v0, 0x1\nreturn v0")
 
         // Skip PairIP startup license check.
-        PairIpContentProviderFingerprint.method.returnEarly(true)
+        PairIpContentProviderFingerprint.method.returnEarly("const/4 v0, 0x1\nreturn v0")
 
         // Skip PairIP RSA response validation.
-        PairIpValidateResponseFingerprint.method.returnEarly()
+        PairIpValidateResponseFingerprint.method.returnEarly("return-void")
     }
 }

@@ -1,8 +1,8 @@
 package semicoloncolonel.mobilestream.patches.betamaniac.shared
 
-import app.morphe.patcher.util.Compatibility
-import app.morphe.patcher.util.ApkFileType
-import app.morphe.patcher.util.AppTarget
+import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
 
 val COMPATIBILITY = Compatibility(
     name = "Beta Maniac",

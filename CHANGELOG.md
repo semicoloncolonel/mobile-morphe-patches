@@ -1,3 +1,10 @@
+# [1.3.0-dev.6](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.5...v1.3.0-dev.6) (2026-11-29)
+
+
+### Features
+
+* **Tubi:** support 10.46.1 and drop the phone-build labels ([217f96b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/217f96b885a2c47f0d88293a2722795cfb781c7a))
+
 # [1.3.0-dev.5](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.4...v1.3.0-dev.5) (2026-11-29)
 
 

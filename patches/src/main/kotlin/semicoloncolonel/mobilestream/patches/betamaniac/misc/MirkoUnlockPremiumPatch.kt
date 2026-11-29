@@ -2,10 +2,12 @@ package semicoloncolonel.mobilestream.patches.betamaniac.misc
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
-import semicoloncolonel.mobilestream.patches.betamaniac.shared.Constants
 import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 
 // Beta Maniac 0.17.0 (versionCode 161).
@@ -20,6 +22,14 @@ import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 // Activity and calls LicenseClient.checkLicense; on a re-signed APK it
 // launches LicenseActivity and kills the process. LicenseResponseHelper
 // validates the RSA signature. Both are neutralized.
+
+private val COMPATIBILITY = Compatibility(
+    name = "Beta Maniac",
+    packageName = "it.mirko.beta",
+    apkFileType = ApkFileType.APKM,
+    appIconColor = 0xFF5722,
+    targets = listOf(AppTarget(version = "0.17.0", versionCode = 161))
+)
 
 internal object ProPlanFingerprint : Fingerprint(
     returnType = "Z",
@@ -57,7 +67,7 @@ val mirkoUnlockPremiumPatch = bytecodePatch(
     default = true,
 ) {
     category("Premium")
-    compatibleWith(Constants.COMPATIBILITY)
+    compatibleWith(COMPATIBILITY)
 
     execute {
         // Force key_pro_plan reader to always return true.

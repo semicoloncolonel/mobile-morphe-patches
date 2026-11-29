@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-11-29T09:41:22",
-  "description": "# [1.3.0-dev.6](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.5...v1.3.0-dev.6) (2026-11-29)\n\n\n### Features\n\n* **Tubi:** support 10.46.1 and drop the phone-build labels ([217f96b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/217f96b885a2c47f0d88293a2722795cfb781c7a))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.3.0-dev.6/patches-1.3.0-dev.6.mpp",
+  "created_at": "2026-11-29T10:25:02",
+  "description": "# [1.3.0-dev.7](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.6...v1.3.0-dev.7) (2026-11-29)\n\n\n### Features\n\n* **FreeDrama:** add the app with a static Pairip VM bypass ([399235f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/399235f36da8294fe7acad60d7490282688ceb17))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.3.0-dev.7/patches-1.3.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.3.0-dev.6",
+  "version": "1.3.0-dev.7",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

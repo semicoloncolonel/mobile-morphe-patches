@@ -1,3 +1,10 @@
+# [1.3.0-dev.7](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.6...v1.3.0-dev.7) (2026-11-29)
+
+
+### Features
+
+* **FreeDrama:** add the app with a static Pairip VM bypass ([399235f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/399235f36da8294fe7acad60d7490282688ceb17))
+
 # [1.3.0-dev.6](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.5...v1.3.0-dev.6) (2026-11-29)
 
 

@@ -207,6 +207,10 @@ public final class TrackerBlocker {
             "prod.cm.publishers.advertising.a2z.com", // Amazon ad metrics
             // Kanopy (6.32.0)
             "sentry-tmp.kanopy.com", // Kanopy's Sentry server, which receives screenshots
+            // GoWish (9.3.7): Amplitude Session Replay. Its events upload through
+            // api2/api.eu.amplitude.com above; this is the config host that starts the
+            // capture, so blocking it stops the recording at the source.
+            "sr-client-cfg.amplitude.com", "sr-client-cfg.eu.amplitude.com",
             // Malware served through compromised Optimizely Web snippets on 16 November
             // 2026 (report-uri.com, "World's largest brands infected with malware via
             // Optimizely"). It swapped crypto wallet addresses, skimmed card forms, and

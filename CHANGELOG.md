@@ -1,3 +1,10 @@
+# [1.3.0-dev.4](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.3...v1.3.0-dev.4) (2026-11-29)
+
+
+### Features
+
+* **news:** add CNA Skip ads, route The Straits Times through the proxy, and fix Application detection ([f0e58fe](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f0e58fe3303cfe2c2fe59b8b70b7ed4139cab621))
+
 # [1.3.0-dev.3](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-11-29)
 
 

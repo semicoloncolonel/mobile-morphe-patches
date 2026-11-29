@@ -1,3 +1,10 @@
+# [1.3.0-dev.5](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.4...v1.3.0-dev.5) (2026-11-29)
+
+
+### Bug Fixes
+
+* **Netflix:** drop the 9.93.0 build 7 beta target ([359e966](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/359e966467ebf65bb288cdeaadaf477a202c278d))
+
 # [1.3.0-dev.4](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.3...v1.3.0-dev.4) (2026-11-29)
 
 

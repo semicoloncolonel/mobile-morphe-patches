@@ -57,7 +57,7 @@ For an Android TV app, use the [TV patch source](docs/android-tv.md) instead.
 | [Government](docs/apps.md#government) | 6 |
 | [Shopping](docs/apps.md#shopping) | 19 |
 | [Carriers](docs/apps.md#carriers) | 7 |
-| [Utilities](docs/apps.md#utilities) | 1 |
+| [Utilities](docs/apps.md#utilities) | 2 |
 
 ## What the patches do
 

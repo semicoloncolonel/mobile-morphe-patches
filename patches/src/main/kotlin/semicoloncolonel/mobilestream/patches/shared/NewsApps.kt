@@ -22,6 +22,7 @@ import semicoloncolonel.mobilestream.patches.npr.shared.Constants as Npr
 import semicoloncolonel.mobilestream.patches.nytimes.shared.Constants as NyTimes
 import semicoloncolonel.mobilestream.patches.reuters.shared.Constants as Reuters
 import semicoloncolonel.mobilestream.patches.scmp.shared.Constants as Scmp
+import semicoloncolonel.mobilestream.patches.straitstimes.shared.Constants as StraitsTimes
 import semicoloncolonel.mobilestream.patches.substack.shared.Constants as Substack
 import semicoloncolonel.mobilestream.patches.usatoday.shared.Constants as UsaToday
 import semicoloncolonel.mobilestream.patches.washingtonpost.shared.Constants as WashingtonPost
@@ -56,6 +57,7 @@ internal val NEWS_APPS = arrayOf(
     Npr.COMPATIBILITY,
     Reuters.COMPATIBILITY,
     Scmp.COMPATIBILITY,
+    StraitsTimes.COMPATIBILITY,
     Substack.COMPATIBILITY,
     DailyWire.COMPATIBILITY,
     NyTimes.COMPATIBILITY,

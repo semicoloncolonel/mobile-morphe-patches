@@ -1,6 +1,6 @@
 # Mobile Morphe Patches
 
-[![Latest release](https://img.shields.io/github/v/release/semicoloncolonel/mobile-morphe-patches?label=release&color=4f46e5)](https://github.com/semicoloncolonel/mobile-morphe-patches/releases/latest) [![98 supported apps](https://img.shields.io/badge/apps-98-0ea5e9)](docs/apps.md) [![License: GPL-3.0](https://img.shields.io/github/license/semicoloncolonel/mobile-morphe-patches?color=64748b)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/semicoloncolonel/mobile-morphe-patches?label=release&color=4f46e5)](https://github.com/semicoloncolonel/mobile-morphe-patches/releases/latest) [![99 supported apps](https://img.shields.io/badge/apps-99-0ea5e9)](docs/apps.md) [![License: GPL-3.0](https://img.shields.io/github/license/semicoloncolonel/mobile-morphe-patches?color=64748b)](LICENSE)
 
 Morphe patches that remove ads and block tracking in the phone versions of streaming, news, social, shopping, carrier, and government apps.
 
@@ -43,7 +43,7 @@ Morphe patches that remove ads and block tracking in the phone versions of strea
 2. Add this project in Morphe Manager with the link above, or go to Sources, tap +, choose Remote, and paste `https://raw.githubusercontent.com/semicoloncolonel/mobile-morphe-patches/main/patches-bundle.json`.
 3. Select the file and apply the patches.
 
-> YouTube TV and Moviebase sign in with Google through MicroG RE, so install it first. The patched YouTube TV installs beside the official app and asks to see MicroG RE's accounts, which Android lists under Contacts. It cannot read your contacts. The patched Moviebase replaces the official app unless you turn on the Clone app option.
+> YouTube TV, Moviebase, and DrawNames sign in with Google through MicroG RE, so install it first. The patched YouTube TV installs beside the official app and asks to see MicroG RE's accounts, which Android lists under Contacts. It cannot read your contacts. The patched Moviebase replaces the official app unless you turn on the Clone app option. DrawNames has GmsCore support off by default, so turn it on when you patch. The patched app installs beside the official one.
 
 For an Android TV app, use the [TV patch source](docs/android-tv.md) instead.
 
@@ -53,7 +53,7 @@ For an Android TV app, use the [TV patch source](docs/android-tv.md) instead.
 |----------|------|
 | [Streaming](docs/apps.md#streaming) | 33 |
 | [News](docs/apps.md#news) | 32 |
-| [Social](docs/apps.md#social) | 1 |
+| [Social](docs/apps.md#social) | 2 |
 | [Government](docs/apps.md#government) | 6 |
 | [Shopping](docs/apps.md#shopping) | 18 |
 | [Carriers](docs/apps.md#carriers) | 7 |

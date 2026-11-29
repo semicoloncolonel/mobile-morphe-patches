@@ -150,4 +150,5 @@ Whatever the source, check that the version and version code match the table. Th
 
 | App | Patches | Tested version | Get it from | Last updated |
 |-----|---------|----------------|-------------|--------------|
+| Beta Maniac | Unlocks Premium | `0.17.0` | Google Play, or a full bundle | 11/29/26 |
 | Settings Home | Block ads<br>Disable Pairip license check<br>Block analytics & tracking (off by default)<br>Hide device identifiers (off by default) | `1.6.7`<br>`1.6.6`<br>`1.6.4` | Google Play, or a full bundle | 11/27/26 |

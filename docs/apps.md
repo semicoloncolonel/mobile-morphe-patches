@@ -28,7 +28,7 @@ Whatever the source, check that the version and version code match the table. Th
 | Fandango at Home | Mask ads<br>Block analytics & tracking (off by default) | `10.24.r009.179279954` | Any | 11/02/26 |
 | Fawesome | Skip ads | `20.8` | Google Play, or a full bundle | 11/23/26 |
 | Fox One | Disable Pairip license check<br>Skip ads (experimental)<br>Block analytics & tracking (experimental, off by default) | `1.26.0`<br>`1.25.1`<br>`1.24.0` | Google Play, or a full bundle. Not APKPure | 11/19/26 |
-| FreeDrama | Disable Pairip VM protection (experimental)<br>Disable Pairip license check (experimental)<br>Skip ads (experimental)<br>Block analytics & tracking (experimental, off by default) | `6.2.0` (experimental) | Google Play, or a full bundle. Not APKPure | 11/29/26 |
+| FreeDrama | Disable Pairip VM protection (experimental)<br>Disable Pairip license check (experimental)<br>GmsCore support (experimental, off by default)<br>Skip ads (experimental)<br>Block analytics & tracking (experimental, off by default) | `6.2.0` (experimental) | Google Play, or a full bundle. Not APKPure | 11/29/26 |
 | HBO Max | Remove social sign-in<br>Skip ads<br>Block analytics & tracking (experimental, off by default)<br>Video quality (experimental, off by default)<br>Force decode capability (experimental, off by default) | `22.1.0.340`<br>`22.0.0.321`<br>`7.14.0.530` | Google Play, or a full bundle. Not APKPure | 11/24/26 |
 | Hulu | Skip ads (experimental)<br>Block analytics & tracking (experimental, off by default) | `6.34.0+18552420-google` | Any | 10/31/26 |
 | JustWatch | Block ads<br>Hide sponsored titles<br>Block analytics & tracking (off by default)<br>GmsCore support (experimental, off by default)<br>Hide unavailable titles (experimental, off by default)<br>Hide watched titles (experimental, off by default)<br>Streaming titles only (experimental, off by default) | `26.47.1`<br>`26.46.2`<br>`26.45.1`<br>`26.44.2`<br>`26.43.10` | Google Play, or a full bundle | 11/24/26 |
@@ -125,7 +125,7 @@ Whatever the source, check that the version and version code match the table. Th
 | DealSeek | Disable Pairip license check<br>Hide editor articles (experimental)<br>Hide prompts and pop-ups<br>Strip affiliate links<br>Block analytics & tracking (experimental, off by default)<br>Dark mode (experimental, off by default) | `1.67.0`<br>`1.66.17`<br>`1.65.0` | Google Play, or a full bundle | 11/26/26 |
 | eBay | Hide live listings (experimental)<br>Strip affiliate links (experimental)<br>Block analytics & tracking (experimental, off by default) | `6.244.0.1` (experimental) | Google Play, or a full bundle | 11/27/26 |
 | Flipp | Block ads (experimental)<br>Skip tutorials (experimental)<br>Strip affiliate links (experimental)<br>GmsCore support (off by default) | `116.2.0`<br>`116.1.0`<br>`116.0.0`<br>`115.0.0` | Any | 11/26/26 |
-| GoWish | Block analytics & tracking (experimental, off by default) | `9.3.7` (experimental) | Google Play, or a full bundle | 11/28/26 |
+| GoWish | GmsCore support (experimental, off by default)<br>Block analytics & tracking (experimental, off by default) | `9.3.7` (experimental) | Google Play, or a full bundle | 11/29/26 |
 | Koupon | Strip affiliate links<br>Keep new-user promo codes<br>Hide promo code countdown<br>Show promo codes<br>Hide prompts and pop-ups<br>Hide rewards<br>Hide sponsored cards (experimental)<br>Block analytics & tracking (off by default)<br>Disable AI (off by default)<br>GmsCore support (off by default) | `3.1.9`<br>`3.1.8`<br>`3.1.6` | Google Play only | 11/27/26 |
 | Lowe's | Hide sponsored listings (experimental)<br>Disable AI (experimental, off by default) | `26.10.8`<br>`26.10.7` | Google Play, or a full bundle | 11/24/26 |
 | RetailMeNot | Disable Pairip license check<br>Hide prompts and pop-ups (experimental)<br>Block analytics & tracking (experimental, off by default)<br>Strip affiliate links (experimental, off by default)<br>Dark mode (experimental, off by default)<br>Remove location access (experimental, off by default) | `10.2.0`<br>`10.1.0`<br>`10.0.6` | Google Play, or a full bundle | 11/20/26 |
@@ -151,5 +151,5 @@ Whatever the source, check that the version and version code match the table. Th
 
 | App | Patches | Tested version | Get it from | Last updated |
 |-----|---------|----------------|-------------|--------------|
-| Beta Maniac | Unlocks Premium | `0.17.0` | Google Play, or a full bundle | 11/29/26 |
+| Beta Maniac | Disable Pairip license check<br>Unlocks Premium<br>GmsCore support (off by default) | `0.17.0` | Google Play, or a full bundle | 11/29/26 |
 | Settings Home | Block ads<br>Disable Pairip license check<br>Block analytics & tracking (off by default)<br>Hide device identifiers (off by default) | `1.6.7`<br>`1.6.6`<br>`1.6.4` | Google Play, or a full bundle | 11/27/26 |

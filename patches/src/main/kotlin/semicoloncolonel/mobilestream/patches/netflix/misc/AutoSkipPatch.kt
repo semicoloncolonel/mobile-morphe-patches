@@ -48,10 +48,8 @@ private fun stub(name: String, returnType: String) =
 @Suppress("unused")
 val autoSkipPatch = bytecodePatch(
     name = "Auto-skip (experimental)",
-    description = "Automatically presses Skip Intro and Skip Recap for you, so a binge does " +
-        "not stop to wait. Each can be turned off on its own. Experimental: the hook is in " +
-        "place and correct, but the skip has not yet been confirmed on a device, because " +
-        "Netflix's protected player hides its own screen from automated checks.",
+    description = "Automatically presses Skip Intro and Skip Recap. Each can be turned off on its " +
+        "own. Experimental and not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

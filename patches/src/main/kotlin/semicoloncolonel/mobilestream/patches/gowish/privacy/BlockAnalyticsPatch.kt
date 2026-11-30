@@ -8,6 +8,7 @@ import semicoloncolonel.mobilestream.patches.shared.misc.requireNativeLibsPatch
 import semicoloncolonel.mobilestream.patches.shared.privacy.TRACKER_BLOCKER
 import semicoloncolonel.mobilestream.patches.shared.privacy.analyticsKillSwitchesPatch
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
+import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 
 // ─────────────────────────────────────────────────────────────────────────────
 // GoWish 9.3.7 — Block analytics & tracking (OPT-IN, default OFF).
@@ -51,5 +52,6 @@ val blockAnalyticsPatch: BytecodePatch = bytecodePatch(
         filterJsRequests(TRACKER_BLOCKER)
 
         blockTrackers()
+        blockTrackersAtDns()
     }
 }

@@ -80,6 +80,8 @@ public final class AffiliateLinkCleaner {
             {"avantlink.com", "url"},
             // eBay Partner Network rover links
             {"rover.ebay.com", "mpre"},
+            // DrawNames' outbound redirect, which adds its Amazon tag
+            {"drawnames.com", "uri"},
             // Deal sites' own click trackers
             {"slickdeals.net", "u2"},
             {"dealnews.com", "u", "url"},
@@ -88,6 +90,8 @@ public final class AffiliateLinkCleaner {
     /** Click trackers that hide the destination: {host, path prefix}. */
     private static final String[][] OPAQUE_TRACKERS = {
             {"dealnews.com", "/lw/click.html"},
+            // DrawNames gift finder: the link carries only a gift ID
+            {"gf-details.drawnames.com", "/api/GiftDetail"},
     };
 
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
@@ -108,6 +112,8 @@ public final class AffiliateLinkCleaner {
             "ranMID", "ranEAID", "ranSiteID", "cjevent", "cjdata",
             // Awin, Partnerize, Skimlinks
             "awc", "clickref", "sv1", "sv_campaign_id", "skimlinks_id",
+            // DrawNames, added to the store URL
+            "dn_platform",
             // Ad click IDs
             "gclid", "gbraid", "wbraid", "fbclid", "msclkid", "dclid",
     };

@@ -433,3 +433,7 @@
     public static void recordLevel(java.lang.Object);
     public static java.lang.String renewUrl();
 }
+
+# Libby — "Volume buttons turn pages". onKeyDown() is called only from injected
+# smali in Activity_Main.
+-keep class semicoloncolonel.mobilestream.extension.libby.VolumePageTurner { public static *; }

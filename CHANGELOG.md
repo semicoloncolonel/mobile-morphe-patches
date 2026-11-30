@@ -1,3 +1,21 @@
+# [1.3.0-dev.9](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.8...v1.3.0-dev.9) (2026-11-30)
+
+
+### Bug Fixes
+
+* **CBS News:** keep the root-check bypass on mount installs ([cb384fd](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/cb384fd3c2411af1c1228aa45a0ceb9d9d19256b))
+* **GoWish:** block trackers at the DNS layer too ([5ebafb1](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5ebafb13eceb13a185e5bfbafe6d6232cc1b40cf))
+* make Pairip and signature boot patches mandatory ([c21f434](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c21f434dc8ef2b6d6402103b2d5760a30f4e67ef))
+* **Netflix:** make Bypass tamper protection mandatory ([3349ebe](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3349ebe57a9235cd0c517ad0ae228dc831f1c839))
+
+
+### Features
+
+* **Beta Maniac, GoWish:** GmsCore support and Beta Maniac Pairip bypass ([6ea34ad](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/6ea34adb51d4826c0ea6f31ce2b2f5fc21886ab6))
+* **DrawNames:** strip affiliate links from gift finder and webshop redirects ([11c22bb](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/11c22bb8e06c47901886d047933e59316fe75cd4))
+* **FreeDrama:** add GmsCore support ([1d5169f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1d5169f54c9c97642e8554fa047be45d00b4a937))
+* **Libby:** add Block analytics & tracking ([f704b6f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f704b6fddd3989b978de2d6b2e146a14746c4e20))
+
 # [1.3.0-dev.8](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.7...v1.3.0-dev.8) (2026-11-29)
 
 

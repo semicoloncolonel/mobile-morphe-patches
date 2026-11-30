@@ -2,6 +2,8 @@ package semicoloncolonel.mobilestream.patches.freedrama.pairip
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.InstallerType
+import app.morphe.patcher.patch.PatchAvailability
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.freedrama.shared.Constants
 
@@ -52,6 +54,15 @@ val disablePairipLicensePatch = bytecodePatch(
 ) {
     category("Setup")
     compatibleWith(Constants.COMPATIBILITY)
+
+    // A root mount keeps the stock package name and Google's signature, so it
+    // has no use for this patch. Every re-signed install needs it to start.
+    availability { installer, _ ->
+        when (installer) {
+            InstallerType.MOUNT -> PatchAvailability.UNAVAILABLE
+            InstallerType.STANDARD, InstallerType.SHIZUKU -> PatchAvailability.REQUIRED
+        }
+    }
 
     execute {
         // Force the local check to pass and treat every response as licensed.

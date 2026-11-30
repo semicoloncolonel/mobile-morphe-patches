@@ -1,6 +1,8 @@
 package semicoloncolonel.mobilestream.patches.cbsnews.misc
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.patch.InstallerType
+import app.morphe.patcher.patch.PatchAvailability
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.cbsnews.shared.Constants
 import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
@@ -34,6 +36,15 @@ val disableSignatureCheckPatch = bytecodePatch(
 ) {
     category("Setup")
     compatibleWith(Constants.COMPATIBILITY)
+
+    // A root mount keeps the stock package name and Google's signature, so it
+    // has no use for this patch. Every re-signed install needs it to start.
+    availability { installer, _ ->
+        when (installer) {
+            InstallerType.MOUNT -> PatchAvailability.UNAVAILABLE
+            InstallerType.STANDARD, InstallerType.SHIZUKU -> PatchAvailability.REQUIRED
+        }
+    }
 
     execute {
         CheckAppSignatureFingerprint.method.returnEarly("return-void")

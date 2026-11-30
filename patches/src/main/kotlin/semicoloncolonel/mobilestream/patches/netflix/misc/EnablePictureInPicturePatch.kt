@@ -21,8 +21,7 @@ private object ShouldDisablePipFingerprint : Fingerprint(
 @Suppress("unused")
 val enablePictureInPicturePatch = bytecodePatch(
     name = "Picture-in-Picture always on",
-    description = "Keeps picture-in-picture available even when Netflix turns it off for your " +
-        "device, so a video can shrink to a floating window when you leave the app.",
+    description = "Keeps picture-in-picture available even when Netflix turns it off for your device.",
     default = false,
 ) {
     category("Playback")

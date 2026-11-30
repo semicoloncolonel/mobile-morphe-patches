@@ -27,10 +27,8 @@ import semicoloncolonel.mobilestream.patches.netflix.shared.Constants
 @Suppress("unused")
 val bypassTamperProtectionPatch = bytecodePatch(
     name = "Bypass tamper protection",
-    description = "Keeps a patched (re-signed) Netflix build from killing its own process a " +
-        "few seconds after launch. Loads a bundled in-process native hook that blocks the " +
-        "fatal signal Netflix's native integrity guard raises against itself, so the app runs " +
-        "and plays normally, with no root. Required for any other Netflix patch to take effect.",
+    description = "Keeps a re-signed Netflix build from killing its own process shortly after " +
+        "launch, with no root. Required for any other Netflix patch to take effect.",
 ) {
     category("Setup")
     compatibleWith(Constants.COMPATIBILITY)

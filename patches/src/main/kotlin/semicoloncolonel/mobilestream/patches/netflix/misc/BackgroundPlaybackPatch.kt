@@ -29,8 +29,8 @@ private object BackgroundPlaybackConfigFingerprint : Fingerprint(
 @Suppress("unused")
 val backgroundPlaybackPatch = bytecodePatch(
     name = "Keep playing in the background (experimental)",
-    description = "Keeps Netflix playing when you leave the app or turn off the screen, so you " +
-        "can keep listening in the background. Experimental and not yet confirmed on a device.",
+    description = "Keeps Netflix playing when you leave the app or turn off the screen. " +
+        "Experimental and not yet confirmed on a device.",
     default = false,
 ) {
     category("Playback")

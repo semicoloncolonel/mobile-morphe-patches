@@ -1,7 +1,6 @@
 package semicoloncolonel.mobilestream.patches.cbsnews.misc
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.patch.PatchAvailability
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.cbsnews.shared.Constants
@@ -37,14 +36,13 @@ val disableSignatureCheckPatch = bytecodePatch(
     category("Setup")
     compatibleWith(Constants.COMPATIBILITY)
 
-    // A root mount keeps the stock package name and Google's signature, so it
-    // has no use for this patch. Every re-signed install needs it to start.
-    availability { installer, _ ->
-        when (installer) {
-            InstallerType.MOUNT -> PatchAvailability.UNAVAILABLE
-            InstallerType.STANDARD, InstallerType.SHIZUKU -> PatchAvailability.REQUIRED
-        }
-    }
+    // CBS News closes on two checks a patched install trips: a signature check
+    // that every re-signed build fails, and a "Device is rooted" dialog that
+    // fires on a rooted device, which includes every root mount. The app does
+    // not open without both stubbed (the signature stub is a harmless no-op on
+    // a mount, where the certificate is intact), so this is required on all
+    // installs.
+    availability { _, _ -> PatchAvailability.REQUIRED }
 
     execute {
         CheckAppSignatureFingerprint.method.returnEarly("return-void")

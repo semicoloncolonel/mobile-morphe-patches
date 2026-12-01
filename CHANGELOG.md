@@ -1,3 +1,10 @@
+# [1.3.0-dev.13](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.12...v1.3.0-dev.13) (2026-12-01)
+
+
+### Bug Fixes
+
+* **Prime Video:** apply Disable AI on 3.0.483.1847 ([ee18cf9](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ee18cf91165f152092f8e5dbf18d7b33b029c2f2))
+
 # [1.3.0-dev.12](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.11...v1.3.0-dev.12) (2026-12-01)
 
 

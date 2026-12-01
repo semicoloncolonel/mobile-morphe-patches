@@ -1,3 +1,15 @@
+# [1.3.0-dev.14](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.13...v1.3.0-dev.14) (2026-12-01)
+
+
+### Bug Fixes
+
+* testing DrawNames 1.81.27 ([8fbeae3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8fbeae32fbfecfc6e41e44147b0b09e48235ea00))
+
+
+### Features
+
+* **Libby:** add Volume buttons turn pages ([6e4c5a0](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/6e4c5a0a6bf047156057c381eee2cd065148e5bc))
+
 # [1.3.0-dev.13](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.12...v1.3.0-dev.13) (2026-12-01)
 
 

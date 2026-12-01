@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.net.Authenticator;
 import java.net.InetSocketAddress;
 import java.net.PasswordAuthentication;
+import java.net.ProtocolException;
 import java.net.Proxy;
 import java.net.ProxySelector;
 import java.net.SocketAddress;
@@ -25,6 +26,9 @@ import java.util.Locale;
  * reached, connections fail instead of going out directly. WebViews do not
  * use it.
  *
+ * With "Block analytics & tracking" in an app that blocks at DNS, a blocked
+ * host is not sent to the proxy; see {@link #blockedRoute}.
+ *
  * A SOCKS5 proxy can take a username and password, written as
  * socks5://user:pass@host:port. They are given to Android's SOCKS client
  * through java.net.Authenticator, and only for that proxy's host and port.
@@ -33,6 +37,9 @@ import java.util.Locale;
 public final class ProxyRouter {
     private static final String TAG = "MSP-PROXY";
     private static volatile boolean installed;
+
+    /** A closed local port, where blocked hosts are sent instead of the proxy. */
+    private static final InetSocketAddress DEAD_END = InetSocketAddress.createUnresolved("127.0.0.1", 9);
 
     private ProxyRouter() {
     }
@@ -83,6 +90,31 @@ public final class ProxyRouter {
         }
     }
 
+    /**
+     * The route for a blocked host. An app's own OkHttp gets a closed local
+     * port, so the request fails like an offline one and never leaves the
+     * phone. Android's HttpURLConnection would try a direct connection after
+     * that, with a DNS lookup that is not rewritten, so there select() throws
+     * instead, before a route exists. It must throw a ProtocolException:
+     * Android retries any exception it counts as recoverable, which calls
+     * select() again without end.
+     */
+    private static List<Proxy> blockedRoute(String host) {
+        for (StackTraceElement frame : new Throwable().getStackTrace()) {
+            if (frame.getClassName().startsWith("com.android.okhttp.")) {
+                ProxyRouter.<RuntimeException>sneakyThrow(
+                        new ProtocolException("Blocked by Morphe privacy patch: " + host));
+            }
+        }
+        return Collections.singletonList(new Proxy(Proxy.Type.HTTP, DEAD_END));
+    }
+
+    /** select() declares no checked exception, but its callers handle IOException. */
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> void sneakyThrow(Throwable t) throws T {
+        throw (T) t;
+    }
+
     public static void install() {
         if (installed) {
             return;
@@ -110,11 +142,17 @@ public final class ProxyRouter {
                     if (host != null && (host.equals("localhost") || host.equals("127.0.0.1"))) {
                         return Collections.singletonList(Proxy.NO_PROXY);
                     }
+                    if (host != null && TrackerBlocker.blocksProxied(host)) {
+                        return blockedRoute(host);
+                    }
                     return route;
                 }
 
                 @Override
                 public void connectFailed(URI uri, SocketAddress address, IOException e) {
+                    if (DEAD_END.equals(address)) {
+                        return; // a blocked host, not a proxy failure
+                    }
                     Log.w(TAG, "proxy connection failed for " + (uri == null ? "?" : uri.getHost()) + ": " + e);
                 }
             });

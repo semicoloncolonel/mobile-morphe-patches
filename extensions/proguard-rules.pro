@@ -13,6 +13,7 @@
     public static boolean keepBraze();
     public static boolean blockResumeTracking();
     public static boolean incognitoReading();
+    public static boolean blocksAtDns();
     public static *** openConnection(java.net.URL);
     public static java.net.InetAddress[] lookup(java.lang.String);
     public static void install(okhttp3.OkHttpClient$Builder);

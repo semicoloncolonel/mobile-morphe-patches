@@ -1,3 +1,17 @@
+# [1.3.0-dev.22](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.21...v1.3.0-dev.22) (2026-12-01)
+
+
+### Bug Fixes
+
+* **release:** hold back semantic-release major bumps in Dependabot ([4b725a3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4b725a3dfeef710192122bf070735aa17b521bf8))
+* **release:** pin semantic-release to ^25 ([7764bb6](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7764bb609802d094729c8996d8598dcd6fe655c5))
+* **release:** use the correct Dependabot semver-major ignore type ([5826942](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5826942577902520fe9dfd7205723bf545918b60))
+
+
+### Features
+
+* **yonhap:** add Skip cookies patch ([aef302f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/aef302f085d0d1d15598921d402292eb342c22d0))
+
 # [1.3.0-dev.21](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.20...v1.3.0-dev.21) (2026-12-01)
 
 

@@ -1,3 +1,11 @@
+# [1.3.0-dev.16](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.15...v1.3.0-dev.16) (2026-12-01)
+
+
+### Bug Fixes
+
+* **CNA:** collapse leftover ad slots on 4.5.2 ([4bf86d5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4bf86d5f6b522d587274386f84a1478e2cf9d00f)), closes [#244](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/244)
+* **Privacy:** keep blocked hosts off the proxy ([8703435](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8703435e0f776bb2dede32ea01510ab39a87dd41))
+
 # [1.3.0-dev.15](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.14...v1.3.0-dev.15) (2026-12-01)
 
 

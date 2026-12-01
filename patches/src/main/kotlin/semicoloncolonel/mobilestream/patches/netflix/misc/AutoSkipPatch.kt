@@ -30,13 +30,19 @@ import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 //   - the method, by the stable string "skipCreditsButtonTestTag";
 //   - the lambda, by its constructor shape (_, Ljava/lang/Object;, B);
 //   - the intro and recap state classes, by the singleton loaded right before
-//     each label resource (SKIP INTRO 0x7f140902, SKIP RECAP 0x7f140903);
+//     each label resource (SKIP INTRO, SKIP RECAP);
 //   - the lambda's state field, as its only Object field.
+//
+// The SKIP INTRO / SKIP RECAP string-resource IDs shift when Netflix adds or
+// removes resources (0x7f140902 / 0x7f140903 on 9.92.0 and 9.93.0, 0x7f140905 /
+// 0x7f140906 on 9.94.0), and Netflix strips resource names, so there is no name
+// to resolve them by. Each is matched against the IDs seen so far, newest build
+// last; add the new pair here when a build shifts them again.
 private const val SKIPPER =
     "Lsemicoloncolonel/mobilestream/extension/netflix/misc/NetflixAutoSkipper;"
 
-private const val SKIP_INTRO_LABEL = 0x7f140902L
-private const val SKIP_RECAP_LABEL = 0x7f140903L
+private val SKIP_INTRO_LABELS = listOf(0x7f140902L, 0x7f140905L)
+private val SKIP_RECAP_LABELS = listOf(0x7f140903L, 0x7f140906L)
 
 internal object SkipButtonFingerprint : Fingerprint(
     strings = listOf("skipCreditsButtonTestTag"),
@@ -102,23 +108,28 @@ val autoSkipPatch = bytecodePatch(
                 "$SKIPPER->onSkipCta(Ljava/lang/Object;)V",
         )
 
-        // The intro/recap state classes: the ->INSTANCE singleton loaded right
-        // before each skip label. Converted to a dotted runtime class name.
-        fun stateClassFor(label: Long): String {
+        // The intro/recap state classes: the Kotlin-object singleton loaded
+        // right before each skip label, found by its self-typed static field
+        // (named INSTANCE on 9.92/9.93, R8-renamed to a letter on 9.94). The
+        // nearest such field before the label is the state object. Converted to
+        // a dotted runtime class name.
+        fun stateClassFor(labels: List<Long>): String {
             val labelIndex = instructions.indexOfFirst {
-                it is WideLiteralInstruction && it.wideLiteral == label
+                it is WideLiteralInstruction && it.wideLiteral in labels
             }
-            if (labelIndex < 0) throw PatchException("Netflix skip label ${label.toString(16)} not found")
+            if (labelIndex < 0) {
+                throw PatchException("Netflix skip label ${labels.joinToString { it.toString(16) }} not found")
+            }
             for (i in labelIndex downTo 0) {
                 val instruction = instructions[i]
                 if (instruction.opcode == Opcode.SGET_OBJECT) {
                     val field = (instruction as ReferenceInstruction).reference as FieldReference
-                    if (field.name == "INSTANCE") {
+                    if (field.type == field.definingClass) {
                         return field.definingClass.removePrefix("L").removeSuffix(";").replace('/', '.')
                     }
                 }
             }
-            throw PatchException("Netflix skip state class for ${label.toString(16)} not found")
+            throw PatchException("Netflix skip state class not found near label")
         }
 
         // The lambda's state field: its only Object-typed field.
@@ -138,8 +149,8 @@ val autoSkipPatch = bytecodePatch(
 
         bool("skipIntros", intros)
         bool("skipRecaps", recaps)
-        text("introClass", stateClassFor(SKIP_INTRO_LABEL))
-        text("recapClass", stateClassFor(SKIP_RECAP_LABEL))
+        text("introClass", stateClassFor(SKIP_INTRO_LABELS))
+        text("recapClass", stateClassFor(SKIP_RECAP_LABELS))
         text("stateField", stateFieldName)
     }
 }

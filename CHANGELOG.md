@@ -1,3 +1,10 @@
+# [1.3.0-dev.10](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.9...v1.3.0-dev.10) (2026-12-01)
+
+
+### Bug Fixes
+
+* testing Plex 2026.23.1, South China Morning Post 7.2.10 ([e8e04fd](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/e8e04fdb719b2f5aacdb0ab48df938144ea7786e))
+
 # [1.3.0-dev.9](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.8...v1.3.0-dev.9) (2026-11-30)
 
 

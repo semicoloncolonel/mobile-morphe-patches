@@ -1,3 +1,10 @@
+# [1.3.0-dev.15](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.14...v1.3.0-dev.15) (2026-12-01)
+
+
+### Bug Fixes
+
+* **Netflix:** target 9.94.0 build 2 and make four patches version-resilient ([9e41052](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9e410520e7befb74a7798dc13f7fd8cb0660164b))
+
 # [1.3.0-dev.14](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.13...v1.3.0-dev.14) (2026-12-01)
 
 

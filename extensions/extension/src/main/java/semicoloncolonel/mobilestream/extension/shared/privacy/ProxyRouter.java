@@ -12,9 +12,11 @@ import java.net.ProxySelector;
 import java.net.SocketAddress;
 import java.net.URI;
 import java.net.URLDecoder;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * "Route traffic through a proxy".
@@ -25,6 +27,12 @@ import java.util.Locale;
  * covers the app's native and JavaScript traffic. If the proxy cannot be
  * reached, connections fail instead of going out directly. WebViews do not
  * use it.
+ *
+ * HttpURLConnection needs two things for that. Android runs it on its own copy
+ * of OkHttp, which adds a direct connection after whatever select() returns,
+ * so that copy also gets {@link #NO_DIRECT}. It then remembers a proxy that
+ * failed and would skip it from then on, which {@code Selector.hashCode()}
+ * prevents.
  *
  * With "Block analytics & tracking" in an app that blocks at DNS, a blocked
  * host is not sent to the proxy; see {@link #blockedRoute}.
@@ -40,6 +48,26 @@ public final class ProxyRouter {
 
     /** A closed local port, where blocked hosts are sent instead of the proxy. */
     private static final InetSocketAddress DEAD_END = InetSocketAddress.createUnresolved("127.0.0.1", 9);
+
+    /**
+     * Listed after the proxy for Android's OkHttp, so that it comes before the
+     * direct connection. When the proxy fails, Android moves on to this entry,
+     * asks for its address, and the request ends there. It must throw a
+     * ProtocolException, which Android does not retry.
+     */
+    private static final Proxy NO_DIRECT = new Proxy(Proxy.Type.HTTP, DEAD_END) {
+        @Override
+        public SocketAddress address() {
+            ProxyRouter.<RuntimeException>sneakyThrow(
+                    new ProtocolException("The proxy failed, and a direct connection is not allowed"));
+            return null;
+        }
+
+        @Override
+        public String toString() {
+            return "no direct connection";
+        }
+    };
 
     private ProxyRouter() {
     }
@@ -90,6 +118,16 @@ public final class ProxyRouter {
         }
     }
 
+    /** Whether the caller is Android's OkHttp, which runs HttpURLConnection. */
+    private static boolean calledByAndroidHttp() {
+        for (StackTraceElement frame : new Throwable().getStackTrace()) {
+            if (frame.getClassName().startsWith("com.android.okhttp.")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * The route for a blocked host. An app's own OkHttp gets a closed local
      * port, so the request fails like an offline one and never leaves the
@@ -100,11 +138,9 @@ public final class ProxyRouter {
      * select() again without end.
      */
     private static List<Proxy> blockedRoute(String host) {
-        for (StackTraceElement frame : new Throwable().getStackTrace()) {
-            if (frame.getClassName().startsWith("com.android.okhttp.")) {
-                ProxyRouter.<RuntimeException>sneakyThrow(
-                        new ProtocolException("Blocked by Morphe privacy patch: " + host));
-            }
+        if (calledByAndroidHttp()) {
+            ProxyRouter.<RuntimeException>sneakyThrow(
+                    new ProtocolException("Blocked by Morphe privacy patch: " + host));
         }
         return Collections.singletonList(new Proxy(Proxy.Type.HTTP, DEAD_END));
     }
@@ -122,7 +158,6 @@ public final class ProxyRouter {
         installed = true;
         try {
             final Proxy proxy = parse(proxySpec());
-            final List<Proxy> route = Collections.singletonList(proxy);
             if (user != null) {
                 final InetSocketAddress address = (InetSocketAddress) proxy.address();
                 Authenticator.setDefault(new Authenticator() {
@@ -135,30 +170,57 @@ public final class ProxyRouter {
                     }
                 });
             }
-            ProxySelector.setDefault(new ProxySelector() {
-                @Override
-                public List<Proxy> select(URI uri) {
-                    String host = uri == null ? null : uri.getHost();
-                    if (host != null && (host.equals("localhost") || host.equals("127.0.0.1"))) {
-                        return Collections.singletonList(Proxy.NO_PROXY);
-                    }
-                    if (host != null && TrackerBlocker.blocksProxied(host)) {
-                        return blockedRoute(host);
-                    }
-                    return route;
-                }
-
-                @Override
-                public void connectFailed(URI uri, SocketAddress address, IOException e) {
-                    if (DEAD_END.equals(address)) {
-                        return; // a blocked host, not a proxy failure
-                    }
-                    Log.w(TAG, "proxy connection failed for " + (uri == null ? "?" : uri.getHost()) + ": " + e);
-                }
-            });
+            ProxySelector.setDefault(new Selector(proxy));
             Log.i(TAG, "routing traffic through " + proxy);
         } catch (Throwable t) {
             Log.e(TAG, "proxy not installed: " + t);
+        }
+    }
+
+    private static final class Selector extends ProxySelector {
+        private final List<Proxy> route;
+        /** For Android's OkHttp: the proxy, then {@link #NO_DIRECT}. */
+        private final List<Proxy> guardedRoute;
+        private final AtomicInteger hashes = new AtomicInteger();
+
+        Selector(Proxy proxy) {
+            route = Collections.singletonList(proxy);
+            guardedRoute = Collections.unmodifiableList(Arrays.asList(proxy, NO_DIRECT));
+        }
+
+        @Override
+        public List<Proxy> select(URI uri) {
+            String host = uri == null ? null : uri.getHost();
+            if (host != null && (host.equals("localhost") || host.equals("127.0.0.1"))) {
+                return Collections.singletonList(Proxy.NO_PROXY);
+            }
+            if (host != null && TrackerBlocker.blocksProxied(host)) {
+                return blockedRoute(host);
+            }
+            return calledByAndroidHttp() ? guardedRoute : route;
+        }
+
+        @Override
+        public void connectFailed(URI uri, SocketAddress address, IOException e) {
+            if (DEAD_END.equals(address)) {
+                return; // a blocked host, not a proxy failure
+            }
+            Log.w(TAG, "proxy connection failed for " + (uri == null ? "?" : uri.getHost()) + ": " + e);
+        }
+
+        /**
+         * Never the same twice for Android's OkHttp. It keeps the routes that
+         * failed in a hash set and tries them after all others, here after
+         * NO_DIRECT, so the proxy would not be used again until the app
+         * restarts. This selector's hash code is part of each route's, so a
+         * failed route is never found there. The cost is that the set gains an
+         * entry for every failed connection instead of one per route, until
+         * the app restarts. An app's own OkHttp gets a stable hash code, and
+         * equals() stays identity, which connection reuse relies on.
+         */
+        @Override
+        public int hashCode() {
+            return calledByAndroidHttp() ? hashes.incrementAndGet() : super.hashCode();
         }
     }
 }

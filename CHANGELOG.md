@@ -1,3 +1,10 @@
+# [1.3.0-dev.18](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.17...v1.3.0-dev.18) (2026-12-01)
+
+
+### Bug Fixes
+
+* **Zedge:** port Unlock Zedge Plus to the Morphe patcher API ([04e238f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/04e238fa2793e361377846869499ce817045b701))
+
 # [1.3.0-dev.17](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.16...v1.3.0-dev.17) (2026-12-01)
 
 

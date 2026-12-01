@@ -1,6 +1,7 @@
 package semicoloncolonel.mobilestream.patches.cna.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.Opcode
@@ -14,9 +15,16 @@ import semicoloncolonel.mobilestream.patches.shared.misc.forEachMatchingMethod
 // view CnaAdsView: the banners and native ads in the home feed and sections,
 // and the ads on program and video pages. Its two show methods, p and q (each
 // takes an Advertisement first), now hide the view and return before they ask
-// Google Ad Manager or AppLovin for an ad, so no ad loads and the slot
-// collapses. CnaAdsView extends ConstraintLayout, so setVisibility(GONE) leaves
-// no empty box.
+// Google Ad Manager or AppLovin for an ad, so no ad loads.
+//
+// Hiding is not enough on its own. The home feed leaderboard (item_leader_ad)
+// and the in-article inline ad (item_ads) are each a bare CnaAdsView used as a
+// RecyclerView item's root. A RecyclerView measures every item by its layout
+// params and does not honour setVisibility(GONE) on the item root the way a
+// normal ViewGroup does, so a hidden CnaAdsView still reserves its measured
+// height and leaves an empty band. So p and q also zero the view's layout
+// height, which collapses the row; for an ad nested in a parent that does
+// honour GONE the extra height change is harmless.
 //
 // The home feed builds its rows from entities in EntityToModelKt.toComponent,
 // and two of those rows are ads: AdsComponent (the in-feed ad block) and
@@ -44,9 +52,10 @@ val skipAdsPatch = bytecodePatch(
     compatibleWith(Constants.COMPATIBILITY)
 
     execute {
-        // Every ad slot renders through CnaAdsView. Hiding the view and
-        // returning at the top of its show methods removes the ad and stops
-        // the ad request, wherever the slot sits.
+        // Every ad slot renders through CnaAdsView. Hiding the view, zeroing
+        // its layout height, and returning at the top of its show methods
+        // removes the ad, collapses the slot, and stops the ad request,
+        // wherever the slot sits.
         val collapsed = forEachMatchingMethod(
             { it.type == CNA_ADS_VIEW },
             {
@@ -56,14 +65,23 @@ val skipAdsPatch = bytecodePatch(
             },
         ) {
             // move-object/from16 copies "this" into a low register, so the
-            // invoke-virtual encodes even when the method's parameter register
-            // is above v15 (q has eighteen locals, so p0 is v18).
-            it.addInstructions(
+            // instructions encode even when the method's parameter register is
+            // above v15 (q has eighteen locals, so p0 is v18). Setting the
+            // layout height to 0 collapses the RecyclerView row; the null
+            // guard skips it if the view is not laid out yet.
+            it.addInstructionsWithLabels(
                 0,
                 """
                     move-object/from16 v0, p0
                     const/16 v1, 0x8
-                    invoke-virtual { v0, v1 }, Landroid/view/View;->setVisibility(I)V
+                    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+                    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup${'$'}LayoutParams;
+                    move-result-object v1
+                    if-eqz v1, :no_params
+                    const/4 v2, 0x0
+                    iput v2, v1, Landroid/view/ViewGroup${'$'}LayoutParams;->height:I
+                    invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup${'$'}LayoutParams;)V
+                    :no_params
                     return-void
                 """,
             )

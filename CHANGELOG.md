@@ -1,3 +1,10 @@
+# [1.3.0-dev.11](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.10...v1.3.0-dev.11) (2026-12-01)
+
+
+### Bug Fixes
+
+* **Plex:** remove the beta label from 2026.23.1 ([c450230](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c450230c5a2e22c6e80a2301f3223e8b9b26303d))
+
 # [1.3.0-dev.10](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.9...v1.3.0-dev.10) (2026-12-01)
 
 

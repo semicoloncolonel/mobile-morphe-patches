@@ -18,11 +18,13 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xE50914,
         // Netflix embeds the build number and version code in its version
-        // name, so the full string must match exactly: "9.93.0 build 8 74808".
-        // 9.92.0 build 9 and 9.93.0 build 8 are the public builds.
+        // name, so the full string must match exactly: "9.94.0 build 2 74816".
+        // 9.92.0 build 9, 9.93.0 build 8, and 9.94.0 build 2 are the public
+        // builds.
         targets = listOf(
             AppTarget("9.92.0 build 9 74772", versionCode = 74772),
             AppTarget("9.93.0 build 8 74808", versionCode = 74808),
+            AppTarget("9.94.0 build 2 74816", versionCode = 74816),
         ),
     )
 }

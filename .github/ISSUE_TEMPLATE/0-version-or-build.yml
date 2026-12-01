@@ -136,7 +136,7 @@ body:
         - "Yahoo News"
         - "Yonhap News English"
         - "YouTube TV"
-        - "Zedge"
+        - "Zedge Wallpapers & Ringtones"
         - "Other (name it in the description)"
     validations:
       required: true

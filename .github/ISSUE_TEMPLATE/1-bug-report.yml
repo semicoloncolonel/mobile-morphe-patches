@@ -153,6 +153,7 @@ body:
         - "Yahoo News"
         - "Yonhap News English"
         - "YouTube TV"
+        - "Zedge"
         - "Other (name it in the description)"
     validations:
       required: true

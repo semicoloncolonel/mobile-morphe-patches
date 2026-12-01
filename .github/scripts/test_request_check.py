@@ -86,6 +86,14 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(len(records), 1)
         self.assertEqual(len(new), 1)
         self.assertEqual(records[0]["first_seen"], "now")
+        self.assertFalse(records[0]["notified"], "a new row is not yet announced")
+
+    def test_notified_flag_persists(self):
+        state, _ = request_check.merge([], [self.match("request-1")], set(), "t1")
+        state[0]["notified"] = True  # a successful comment would set this
+        records, new = request_check.merge(state, [self.match("request-1")], set(), "t2")
+        self.assertTrue(records[0]["notified"], "notified survives a later run")
+        self.assertEqual(new, [])
 
     def test_persistent_match_not_readded(self):
         state, _ = request_check.merge([], [self.match("request-1")], set(), "t1")

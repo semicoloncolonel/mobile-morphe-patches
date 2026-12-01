@@ -167,7 +167,8 @@ def merge(state, open_matches, done_guids, now):
     for guid, match in current.items():
         record = by_guid.get(guid)
         if record is None:
-            record = {**match, "first_seen": now, "resolved": False, "resolved_at": None}
+            record = {**match, "first_seen": now, "resolved": False, "resolved_at": None,
+                      "notified": False}
             by_guid[guid] = record
             new.append(record)
         elif not record["resolved"]:
@@ -324,25 +325,41 @@ def main():
         print("No matches to track and no existing issue; nothing to do.")
         return 0
 
-    body = render_body(records, now)
+    # The notification is the comment, and it is only recorded as sent once it
+    # has been sent. A row stays unnotified until its comment succeeds, so a
+    # transient API failure means the alert is retried on the next run rather
+    # than lost. This can repeat a comment if the process dies between the
+    # comment and the body save, but a repeated alert is better than a dropped
+    # one.
+    to_notify = [r for r in records if not r["resolved"] and not r.get("notified")]
+
     if issue:
-        if body != issue["body"]:
-            gh("issue", "edit", str(issue["number"]), "--body-file", "-", stdin=body)
-            print(f"Updated issue #{issue['number']}.")
-        else:
-            print(f"Issue #{issue['number']} already current.")
         number = issue["number"]
+        saved = issue["body"]
     else:
+        # Create first, so there is an issue to comment on. New rows are not yet
+        # marked notified, so a failed comment below leaves them to retry.
         url = gh("issue", "create", "--title", ISSUE_TITLE, "--label", ISSUE_LABEL,
-                 "--body-file", "-", stdin=body)
+                 "--body-file", "-", stdin=render_body(records, now))
         number = url.rstrip("/").rsplit("/", 1)[-1]
+        saved = render_body(records, now)
         print(f"Created issue {url}.")
 
-    if new:
-        # One comment on the runs that actually add a match gives a
-        # notification when action is warranted, and silence otherwise.
-        gh("issue", "comment", str(number), "--body-file", "-", stdin=comment_for(new))
-        print(f"Commented about {len(new)} new match(es).")
+    if to_notify:
+        try:
+            gh("issue", "comment", str(number), "--body-file", "-", stdin=comment_for(to_notify))
+            for record in to_notify:
+                record["notified"] = True
+            print(f"Commented about {len(to_notify)} match(es).")
+        except RuntimeError as error:
+            print(f"Comment failed; will retry next run: {error}", file=sys.stderr)
+
+    body = render_body(records, now)
+    if body != saved:
+        gh("issue", "edit", str(number), "--body-file", "-", stdin=body)
+        print(f"Updated issue #{number}.")
+    else:
+        print(f"Issue #{number} already current.")
     return 0
 
 

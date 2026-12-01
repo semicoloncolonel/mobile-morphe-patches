@@ -13,6 +13,9 @@ object Constants {
         // a single base APK is refused. Patch the full bundle.
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xED1C24,
-        targets = listOf(AppTarget("1.81.24", versionCode = 2000, isExperimental = true)),
+        targets = listOf(
+            AppTarget("1.81.24", versionCode = 2000, isExperimental = true),
+            AppTarget("1.81.27", versionCode = 2007, isExperimental = true),
+        ),
     )
 }

@@ -97,7 +97,7 @@ Whatever the source, check that the version and version code match the table. Th
 
 | App | Patches | Tested version | Get it from | Last updated |
 |-----|---------|----------------|-------------|--------------|
-| DrawNames | Strip affiliate links (experimental)<br>GmsCore support (experimental, off by default)<br>Block analytics & tracking (experimental, off by default) | `1.81.24` (experimental) | Google Play, or a full bundle | 11/28/26 |
+| DrawNames | Strip affiliate links (experimental)<br>GmsCore support (experimental, off by default)<br>Block analytics & tracking (experimental, off by default) | `1.81.27` (experimental)<br>`1.81.24` (experimental) | Google Play, or a full bundle | 12/01/26 |
 | Truth Social | Disable AI<br>Disable forced updates<br>Disable update and review prompts<br>Fix pictures shown as videos<br>Hide crypto and prediction markets<br>Hide Truth+<br>Save videos<br>Skip ads<br>Block analytics & tracking (off by default)<br>Route traffic through a proxy (off by default)<br>Show poll results (off by default)<br>Show sensitive media (off by default) | `1.28.4`<br>`1.28.3` | Google Play, or a full bundle. Not APKPure | 11/24/26 |
 
 ## Government

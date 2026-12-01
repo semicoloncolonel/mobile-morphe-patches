@@ -1,3 +1,15 @@
+# [1.3.0-dev.12](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.11...v1.3.0-dev.12) (2026-12-01)
+
+
+### Bug Fixes
+
+* Retry the request-match comment if it fails ([7cced8b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7cced8b1a2923e5f578c95661efcce594c99fc96))
+
+
+### Features
+
+* Add a community requests check against the feed ([14a4965](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/14a496528230a8fc5e75104038634125f65357cd))
+
 # [1.3.0-dev.11](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.10...v1.3.0-dev.11) (2026-12-01)
 
 

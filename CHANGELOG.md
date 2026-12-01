@@ -1,3 +1,10 @@
+# [1.3.0-dev.17](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.16...v1.3.0-dev.17) (2026-12-01)
+
+
+### Features
+
+* **Netflix:** experimental Skip ads patch ([440190a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/440190a1e1c4f7cea34df4d8531f56b3ae661721))
+
 # [1.3.0-dev.16](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.15...v1.3.0-dev.16) (2026-12-01)
 
 

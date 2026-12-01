@@ -182,6 +182,12 @@
 # injected smali in the bottom bar's view model.
 -keep class semicoloncolonel.mobilestream.extension.washingtonpost.AskTabFilter { public static *; }
 
+# CNA — "Hide games". hide() is called only from injected smali in each
+# in-article game-card view holder's bind method (invoke-static).
+-keep class semicoloncolonel.mobilestream.extension.cna.GameCardHider {
+    public static void hide(android.view.View);
+}
+
 # CBS News — "Skip ads". hide() is called only from injected smali in
 # StickyBannerAds.startAdRequest.
 -keep class semicoloncolonel.mobilestream.extension.cbsnews.StickyBannerHider { public static *; }

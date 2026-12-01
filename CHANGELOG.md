@@ -1,3 +1,10 @@
+# [1.3.0-dev.20](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.19...v1.3.0-dev.20) (2026-12-01)
+
+
+### Features
+
+* **CNA:** add Hide games patch ([6d5012d](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/6d5012de4e981fe1719a542174c750302c913fb1)), closes [#251](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/251)
+
 # [1.3.0-dev.19](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.18...v1.3.0-dev.19) (2026-12-01)
 
 

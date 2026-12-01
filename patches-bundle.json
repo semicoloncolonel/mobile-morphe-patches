@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-01T10:04:21",
-  "description": "# [1.3.0-dev.18](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.17...v1.3.0-dev.18) (2026-12-01)\n\n\n### Bug Fixes\n\n* **Zedge:** port Unlock Zedge Plus to the Morphe patcher API ([04e238f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/04e238fa2793e361377846869499ce817045b701))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.3.0-dev.18/patches-1.3.0-dev.18.mpp",
+  "created_at": "2026-12-01T10:15:15",
+  "description": "# [1.3.0-dev.19](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.18...v1.3.0-dev.19) (2026-12-01)\n\n\n### Features\n\n* **Zedge:** add PairIP bypass and Skip ads, Block analytics, Hide device identifiers ([5e3de0d](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5e3de0dc27eda80baec3dfafd8ec347eeed80e0b))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.3.0-dev.19/patches-1.3.0-dev.19.mpp",
   "signature_download_url": "",
-  "version": "1.3.0-dev.18",
+  "version": "1.3.0-dev.19",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

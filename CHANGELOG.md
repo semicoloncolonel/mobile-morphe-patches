@@ -1,3 +1,10 @@
+# [1.3.0-dev.19](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.18...v1.3.0-dev.19) (2026-12-01)
+
+
+### Features
+
+* **Zedge:** add PairIP bypass and Skip ads, Block analytics, Hide device identifiers ([5e3de0d](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5e3de0dc27eda80baec3dfafd8ec347eeed80e0b))
+
 # [1.3.0-dev.18](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.17...v1.3.0-dev.18) (2026-12-01)
 
 

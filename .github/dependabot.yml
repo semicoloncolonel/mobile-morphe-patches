@@ -25,7 +25,7 @@ updates:
       # only, so a major bump breaks "npm ci" and the release. Hold it back
       # until the plugin supports the newer major.
       - dependency-name: "semantic-release"
-        update-types: ["version-update:semantic-release-major"]
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: gradle
     directory: /

@@ -1,3 +1,11 @@
+# [1.3.0-dev.21](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.20...v1.3.0-dev.21) (2026-12-01)
+
+
+### Bug Fixes
+
+* **Privacy:** never connect directly when the proxy fails ([aeab247](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/aeab24708b7047db37c2958accca141ed7686276))
+* **Zedge:** compile the entitlement patch against the current Fingerprint API ([d8eb441](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d8eb441b091a923f822fe0ae6608f250f3c377f1))
+
 # [1.3.0-dev.20](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.19...v1.3.0-dev.20) (2026-12-01)
 
 

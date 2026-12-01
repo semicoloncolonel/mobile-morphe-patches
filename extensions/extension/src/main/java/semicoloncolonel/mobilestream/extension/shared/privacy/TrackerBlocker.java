@@ -412,6 +412,26 @@ public final class TrackerBlocker {
         }
     }
 
+    /**
+     * Whether this app relies on {@link #lookup} to block hosts. False here;
+     * blockTrackersAtDns() makes it return true.
+     */
+    public static boolean blocksAtDns() {
+        return false;
+    }
+
+    /**
+     * For ProxyRouter: whether lookup() would have blocked this host. A proxy
+     * resolves hostnames itself, so lookup() never sees a proxied one.
+     */
+    static boolean blocksProxied(String host) {
+        if (!blocksAtDns() || !isBlocked(host)) {
+            return false;
+        }
+        logBlocked("proxy", host);
+        return true;
+    }
+
     /** Replaces URL.openConnection() at every app call site. */
     public static URLConnection openConnection(URL url) throws IOException {
         String host = url.getHost();

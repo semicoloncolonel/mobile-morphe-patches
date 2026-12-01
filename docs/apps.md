@@ -153,4 +153,4 @@ Whatever the source, check that the version and version code match the table. Th
 |-----|---------|----------------|-------------|--------------|
 | Beta Maniac | Disable Pairip license check<br>Unlocks Premium<br>GmsCore support (off by default) | `0.17.0` | Google Play, or a full bundle | 11/29/26 |
 | Settings Home | Block ads<br>Disable Pairip license check<br>Block analytics & tracking (off by default)<br>Hide device identifiers (off by default) | `1.6.7`<br>`1.6.6`<br>`1.6.4` | Google Play, or a full bundle | 11/27/26 |
-| Zedge Wallpapers & Ringtones | Unlock Zedge Plus locally | `9.46.1` | Google Play, or a full bundle | 12/01/26 |
+| Zedge | Unlock Zedge Plus locally | `9.46.1` | Google Play, or a full bundle | 12/01/26 |

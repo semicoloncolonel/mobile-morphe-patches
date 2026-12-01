@@ -91,7 +91,7 @@ Whatever the source, check that the version and version code match the table. Th
 | Xinhua News | Block analytics & tracking (experimental, off by default) | `5.4.2` (experimental) | Google Play, or a full bundle | 11/27/26 |
 | Yahoo Finance | Disable AI (experimental)<br>Hide Plus upsells (experimental)<br>Hide prompts and pop-ups (experimental)<br>Skip ads (experimental)<br>Block analytics & tracking (off by default)<br>GmsCore support (off by default)<br>Route traffic through a proxy (experimental, off by default) | `26.23.0`<br>`26.22.2` | Google Play, or a full bundle. Not APKPure | 11/12/26 |
 | Yahoo News | Disable AI<br>Disable video autoplay<br>Hide prompts and pop-ups (experimental)<br>Hide reading streaks<br>Skip ads (experimental)<br>Block analytics & tracking (off by default)<br>GmsCore support (off by default)<br>Customize bottom bar (off by default)<br>Show unreleased features (experimental, off by default)<br>Route traffic through a proxy (experimental, off by default) | `100.1.1` | Google Play, or a full bundle | 11/12/26 |
-| Yonhap News English | Block analytics & tracking (experimental, off by default)<br>Route traffic through a proxy (experimental, off by default) | `1.1.01` (experimental) | Any | 11/27/26 |
+| Yonhap News English | Skip cookies (experimental)<br>Block analytics & tracking (experimental, off by default)<br>Route traffic through a proxy (experimental, off by default) | `1.1.01` (experimental) | Any | 12/01/26 |
 
 ## Social
 

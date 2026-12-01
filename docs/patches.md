@@ -30,6 +30,7 @@ Everything runs on the device, inside the patched app. The patches do not send d
 - MLB: ads before on-demand videos (highlights and classic games). Live-game ads are covered by the Mask live ad breaks option, which is experimental and off by default.
 - NBA: ads in videos, games, NBA TV, and article videos.
 - NBC News: ads in videos, and display ads on the home and section pages.
+- Netflix: the ad breaks in on-demand videos on ad-supported plans. Experimental and off by default, and not yet confirmed on a device.
 - NewsBreak: ads in the feed, the app-open and full-screen ads, and the ads in articles and local-alert pages.
 - NewsNation: the banner, native, and full-screen ads, Teads video ads in articles, Taboola recommendations, Nativo sponsored cards, and the pre-roll before videos. Ads in the live channels are not affected.
 - NFL: ads in clips and highlights, including the clips on article pages. The banner ads on article pages are not affected.

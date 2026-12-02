@@ -22,7 +22,7 @@ Whatever the source, check that the version and version code match the table. Th
 | App | Patches | Tested version | Get it from | Last updated |
 |-----|---------|----------------|-------------|--------------|
 | AMC+ | Skip ads (experimental)<br>Skip launch video<br>Block analytics & tracking (experimental, off by default) | `1.8.62.1` | Google Play, or a full bundle | 10/31/26 |
-| Apple TV | Auto-skip (experimental)<br>Hide prompts and pop-ups (experimental)<br>Show release times (experimental)<br>Skip ads (experimental)<br>Block analytics & tracking (experimental, off by default)<br>Disable up next (experimental, off by default)<br>Hide player overlays (experimental, off by default) | `3.0.0` | Google Play, or a full bundle | 11/08/26 |
+| Apple TV | Auto-skip (experimental)<br>Hide prompts and pop-ups (experimental)<br>Show release times (experimental)<br>Skip ads (experimental)<br>Block analytics & tracking (experimental, off by default)<br>Disable up next (experimental, off by default)<br>Hide player overlays (experimental, off by default)<br>Force highest quality (experimental, off by default) | `3.0.0` | Google Play, or a full bundle | 11/08/26 |
 | Disney+ | Skip ads<br>Skip launch video<br>Block analytics & tracking (experimental, off by default) | `26.21.0+rc3-2026.11.17`<br>`26.20.0+rc3-2026.11.02`<br>`26.20.0+rc2-2026.10.28` | Google Play, or a full bundle. Not APKPure | 11/20/26 |
 | ESPN | Hide betting<br>Skip ads (experimental)<br>Block analytics & tracking (experimental, off by default) | `8.30.1`<br>`8.30.0`<br>`8.29.0`<br>`8.27.0` | Google Play, or a full bundle. Not APKPure | 11/25/26 |
 | Fandango at Home | Mask ads<br>Block analytics & tracking (off by default) | `10.24.r009.179279954` | Any | 11/02/26 |

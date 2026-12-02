@@ -1,3 +1,10 @@
+# [1.3.0-dev.29](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.28...v1.3.0-dev.29) (2026-12-02)
+
+
+### Bug Fixes
+
+* **all:** Spoof signature no longer recurses into itself (StackOverflow) ([0fd432e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0fd432e319f4bfe884d657c4a77c1ec5f2c0a060))
+
 # [1.3.0-dev.28](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.27...v1.3.0-dev.28) (2026-12-02)
 
 

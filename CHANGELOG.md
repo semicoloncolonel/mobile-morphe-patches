@@ -1,3 +1,10 @@
+# [1.3.0-dev.26](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.25...v1.3.0-dev.26) (2026-12-02)
+
+
+### Bug Fixes
+
+* **Visible:** target the Play versionCode for 3.0.7 ([57619f8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/57619f85a14a8fedcb3c8851b9bf421d1e2b4ca7))
+
 # [1.3.0-dev.25](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.24...v1.3.0-dev.25) (2026-12-02)
 
 

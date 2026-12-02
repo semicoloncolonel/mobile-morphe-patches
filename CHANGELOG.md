@@ -1,3 +1,10 @@
+# [1.3.0-dev.31](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.30...v1.3.0-dev.31) (2026-12-02)
+
+
+### Bug Fixes
+
+* testing NewsBreak 26.46.2, Recreation.gov 2.2.70, Starz 6.12.3, Substack 3.16.0, Tubi 10.48.0, Yahoo News 101.0.0 ([5aa024e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5aa024e099079138e116d7a5d8fd57fa59b4b927))
+
 # [1.3.0-dev.30](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.29...v1.3.0-dev.30) (2026-12-02)
 
 

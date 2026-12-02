@@ -48,6 +48,15 @@ public class SpoofSignature extends Application {
     /** The package whose own PackageInfo is spoofed. The app's actual running package. */
     private static volatile String ownPackage;
 
+    /**
+     * The framework's real PackageInfo creator, captured before the swap and
+     * read back by the spoofing creator. It is volatile and set from a
+     * reflective (opaque) read so R8 cannot prove it equals PackageInfo.CREATOR
+     * and inline it into a read of that field — which, after the swap, is our
+     * own creator, giving infinite self-recursion (StackOverflowError).
+     */
+    private static volatile Parcelable.Creator<PackageInfo> frameworkCreator;
+
     // When this class is set as the app's own Application (apps that declare no
     // custom one), its static initializer and attachBaseContext install the
     // swap. Apps that have a custom Application instead get injected
@@ -117,34 +126,22 @@ public class SpoofSignature extends Application {
             return;
         }
 
+        // Capture the framework's real creator REFLECTIVELY and keep it in a
+        // volatile static. A plain `PackageInfo.CREATOR` read here lets R8 prove
+        // the delegate equals that field and inline it into a read of the field
+        // inside createFromParcel; after the swap below that field is our own
+        // creator, so every unmarshal recurses into itself until
+        // StackOverflowError. A reflective read is opaque to R8, and a volatile
+        // read is not inlined, so the delegate stays the real framework creator.
+        // The instanceof guard also stops us wrapping an already-installed spoof.
+        Parcelable.Creator<PackageInfo> real = readPackageInfoCreator();
+        if (real == null || real instanceof SpoofingCreator) {
+            return;
+        }
+        frameworkCreator = real;
+
         final Signature original = new Signature(Base64.decode(certificate, Base64.DEFAULT));
-        final Parcelable.Creator<PackageInfo> delegate = PackageInfo.CREATOR;
-
-        Parcelable.Creator<PackageInfo> spoofing = new Parcelable.Creator<PackageInfo>() {
-            @Override
-            @SuppressWarnings("deprecation")
-            public PackageInfo createFromParcel(Parcel source) {
-                PackageInfo info = delegate.createFromParcel(source);
-                String own = ownPackage;
-                if (info != null && own != null && own.equals(info.packageName)) {
-                    if (info.signatures != null && info.signatures.length > 0) {
-                        info.signatures[0] = original;
-                    }
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && info.signingInfo != null) {
-                        Signature[] signers = info.signingInfo.getApkContentsSigners();
-                        if (signers != null && signers.length > 0) {
-                            signers[0] = original;
-                        }
-                    }
-                }
-                return info;
-            }
-
-            @Override
-            public PackageInfo[] newArray(int size) {
-                return delegate.newArray(size);
-            }
-        };
+        Parcelable.Creator<PackageInfo> spoofing = new SpoofingCreator(original);
 
         // CREATOR is a public field, so this needs no hidden-API access. Every
         // PackageInfo the system hands back is unmarshalled through it, so the
@@ -190,6 +187,63 @@ public class SpoofSignature extends Application {
         } catch (Throwable ignored) {
             // Field absent on this version, or hidden-API access blocked.
         }
+    }
+
+    /**
+     * Wraps the framework's PackageInfo creator and overwrites the first
+     * signature with the original certificate. It delegates to the creator
+     * captured when it was installed, never to the live PackageInfo.CREATOR, so
+     * it can never delegate to itself. It is a named class (not anonymous) so
+     * swap() can recognise an already-installed instance and refuse to wrap it
+     * again, which is what prevents the self-delegating chain that overflowed
+     * the stack.
+     */
+    private static final class SpoofingCreator implements Parcelable.Creator<PackageInfo> {
+        private final Signature original;
+
+        SpoofingCreator(Signature original) {
+            this.original = original;
+        }
+
+        @Override
+        @SuppressWarnings("deprecation")
+        public PackageInfo createFromParcel(Parcel source) {
+            // Read the volatile static (set from a reflective value) so R8 does
+            // not replace this with PackageInfo.CREATOR, which would be us.
+            PackageInfo info = frameworkCreator.createFromParcel(source);
+            String own = ownPackage;
+            if (info != null && own != null && own.equals(info.packageName)) {
+                if (info.signatures != null && info.signatures.length > 0) {
+                    info.signatures[0] = original;
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && info.signingInfo != null) {
+                    Signature[] signers = info.signingInfo.getApkContentsSigners();
+                    if (signers != null && signers.length > 0) {
+                        signers[0] = original;
+                    }
+                }
+            }
+            return info;
+        }
+
+        @Override
+        public PackageInfo[] newArray(int size) {
+            return frameworkCreator.newArray(size);
+        }
+    }
+
+    /** Reads PackageInfo.CREATOR reflectively so R8 cannot track the value. */
+    @SuppressWarnings("unchecked")
+    private static Parcelable.Creator<PackageInfo> readPackageInfoCreator() {
+        try {
+            Object value = findField(PackageInfo.class, "CREATOR").get(null);
+            if (value instanceof Parcelable.Creator) {
+                return (Parcelable.Creator<PackageInfo>) value;
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "could not read PackageInfo.CREATOR: " + t);
+        }
+        return null;
     }
 
     private static Field findField(Class<?> type, String name) throws NoSuchFieldException {

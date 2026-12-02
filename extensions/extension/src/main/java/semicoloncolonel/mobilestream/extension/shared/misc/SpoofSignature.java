@@ -13,8 +13,10 @@
  *     bin.mt.signature.KillerApplication.
  * Changes here: the original package name and certificate are not hard-coded;
  * the patch captures them from the input APK at build time and rewrites
- * targetPackageName() and certificateBase64(). ALL CREDIT FOR THE DESIGN GOES
- * TO THE AUTHORS ABOVE.
+ * targetPackageName() and certificateBase64(). The package matched at runtime
+ * is the app's ACTUAL running package (so it still matches when "GmsCore
+ * support" + "Clone app" renames the package), falling back to the original.
+ * ALL CREDIT FOR THE DESIGN GOES TO THE AUTHORS ABOVE.
  *
  * What this does NOT do: it does not change the app's identity to Google, FCM,
  * or any remote server (those see the re-signed certificate, or the original
@@ -25,6 +27,7 @@
 package semicoloncolonel.mobilestream.extension.shared.misc;
 
 import android.app.Application;
+import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
@@ -41,13 +44,15 @@ import java.util.Map;
 public class SpoofSignature extends Application {
     private static final String TAG = "MSP-SIGNATURE";
 
-    private static volatile boolean installed;
+    private static volatile boolean swapInstalled;
+    /** The package whose own PackageInfo is spoofed. The app's actual running package. */
+    private static volatile String ownPackage;
 
     // When this class is set as the app's own Application (apps that declare no
-    // custom one), its static initializer installs the swap. Apps that have a
-    // custom Application instead get an injected invoke-static install() call at
-    // the top of their Application.<init> and onCreate; install() is idempotent
-    // so running from either path, or both, is safe.
+    // custom one), its static initializer and attachBaseContext install the
+    // swap. Apps that have a custom Application instead get injected
+    // invoke-static install() calls (see SpoofSignaturePatch). Every path is
+    // idempotent, so running from one or several is safe.
     static {
         install();
     }
@@ -62,11 +67,43 @@ public class SpoofSignature extends Application {
         return "";
     }
 
+    /** No-context entry: the original package name, from the app's Application &lt;init&gt;. */
     public static void install() {
-        if (installed) {
+        if (ownPackage == null) {
+            String original = targetPackageName();
+            if (!original.isEmpty()) {
+                ownPackage = original;
+            }
+        }
+        ensureSwap();
+    }
+
+    /**
+     * Context-aware entry: matches the app's ACTUAL running package, so the
+     * spoof still applies when "Clone app" has renamed it. Called from the app's
+     * onCreate / attachBaseContext, where a valid context exists.
+     */
+    public static void install(Context context) {
+        if (context != null) {
+            String running = context.getPackageName();
+            if (running != null && !running.isEmpty()) {
+                ownPackage = running;
+            }
+        }
+        ensureSwap();
+    }
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        install(base);
+    }
+
+    private static void ensureSwap() {
+        if (swapInstalled) {
             return;
         }
-        installed = true;
+        swapInstalled = true;
         try {
             swap();
         } catch (Throwable t) {
@@ -75,9 +112,8 @@ public class SpoofSignature extends Application {
     }
 
     private static void swap() {
-        final String targetPackage = targetPackageName();
         final String certificate = certificateBase64();
-        if (targetPackage.isEmpty() || certificate.isEmpty()) {
+        if (certificate.isEmpty()) {
             return;
         }
 
@@ -89,7 +125,8 @@ public class SpoofSignature extends Application {
             @SuppressWarnings("deprecation")
             public PackageInfo createFromParcel(Parcel source) {
                 PackageInfo info = delegate.createFromParcel(source);
-                if (info != null && targetPackage.equals(info.packageName)) {
+                String own = ownPackage;
+                if (info != null && own != null && own.equals(info.packageName)) {
                     if (info.signatures != null && info.signatures.length > 0) {
                         info.signatures[0] = original;
                     }
@@ -111,8 +148,8 @@ public class SpoofSignature extends Application {
 
         // CREATOR is a public field, so this needs no hidden-API access. Every
         // PackageInfo the system hands back is unmarshalled through it, so the
-        // swap takes effect on the app's next getPackageInfo() call. The static
-        // block runs at Application load, before the app's own signature check.
+        // swap takes effect on the app's next getPackageInfo() call. The hooks
+        // run at Application start, before the app's own signature check.
         setStaticField(PackageInfo.class, "CREATOR", spoofing);
 
         // Best effort: drop anything already cached before the swap. These are

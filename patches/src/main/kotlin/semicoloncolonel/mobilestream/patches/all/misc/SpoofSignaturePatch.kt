@@ -37,7 +37,10 @@ import java.util.Base64
 
 private const val EXTENSION = "Lsemicoloncolonel/mobilestream/extension/shared/misc/SpoofSignature;"
 private const val EXTENSION_DOTTED = "semicoloncolonel.mobilestream.extension.shared.misc.SpoofSignature"
+// install() with the app's original package; install(Context) with the actual
+// running package, so the spoof still matches after "Clone app" renames it.
 private const val INSTALL = "$EXTENSION->install()V"
+private const val INSTALL_CONTEXT = "$EXTENSION->install(Landroid/content/Context;)V"
 
 // The app's own Application class, read from the manifest by the setup patch
 // below and consumed by the main patch. Null when the app declares no custom
@@ -111,35 +114,62 @@ val spoofSignaturePatch = bytecodePatch(
         val appClass = applicationClass ?: return@execute
 
         // Otherwise run the swap from the app's own Application class by injecting
-        // an invoke-static into its <init> (right after the super() call, the
-        // earliest hook, like RouteThroughProxyPatch) and its onCreate, without
-        // touching the class hierarchy. install() is idempotent.
+        // invoke-static calls, without touching the class hierarchy. install() is
+        // idempotent. <init> (right after the super() call) is the earliest hook,
+        // like RouteThroughProxyPatch. onCreate and attachBaseContext pass a valid
+        // context to install(Context), which matches the app's actual running
+        // package, so the spoof still applies when "Clone app" renames it.
         mutableClassDefByOrNull(appClass)
             ?: throw PatchException(
                 "The app's Application class ($appClass) is not in this input, so the signature spoof " +
                     "cannot be installed. Patch the full bundle or the installed app rather than a base.apk.",
             )
 
-        val inits = forEachMatchingMethod(
+        // Count real insertions, not matched methods: a matched <init> whose
+        // super() call is not found inserts nothing, and onCreate may be inherited.
+        var installed = 0
+
+        forEachMatchingMethod(
             { it.type == appClass },
             { it.name == "<init>" && it.implementation != null },
         ) { method ->
+            // The super() call: invoke-direct, or its /range form for a
+            // constructor with many registers.
             val superCall = method.implementation!!.instructions.indexOfFirst {
-                it.opcode == Opcode.INVOKE_DIRECT &&
+                (it.opcode == Opcode.INVOKE_DIRECT || it.opcode == Opcode.INVOKE_DIRECT_RANGE) &&
                     ((it as ReferenceInstruction).reference as MethodReference).name == "<init>"
             }
             if (superCall != -1) {
                 method.addInstruction(superCall + 1, "invoke-static {}, $INSTALL")
+                installed++
             }
         }
 
-        val creates = forEachMatchingMethod(
+        forEachMatchingMethod(
             { it.type == appClass },
             { it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V" },
-        ) { it.addInstructions(0, "invoke-static {}, $INSTALL") }
+        ) {
+            it.addInstructions(0, "invoke-static { p0 }, $INSTALL_CONTEXT")
+            installed++
+        }
 
-        if (inits == 0 && creates == 0) {
-            throw PatchException("Found the Application class $appClass but no <init> or onCreate to install the signature spoof into.")
+        forEachMatchingMethod(
+            { it.type == appClass },
+            {
+                it.name == "attachBaseContext" &&
+                    it.parameterTypes.map { p -> p.toString() } == listOf("Landroid/content/Context;") &&
+                    it.returnType == "V"
+            },
+        ) {
+            it.addInstructions(0, "invoke-static { p1 }, $INSTALL_CONTEXT")
+            installed++
+        }
+
+        if (installed == 0) {
+            throw PatchException(
+                "Found the Application class $appClass but could not install the signature spoof: no <init> " +
+                    "with a super() call, onCreate(), or attachBaseContext(Context) to hook.",
+            )
         }
     }
 }

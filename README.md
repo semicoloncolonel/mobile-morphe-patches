@@ -45,6 +45,8 @@ Morphe patches that remove ads and block tracking in the phone versions of strea
 
 > YouTube TV, Moviebase, and DrawNames sign in with Google through MicroG RE, so install it first. The patched YouTube TV installs beside the official app and asks to see MicroG RE's accounts, which Android lists under Contacts. It cannot read your contacts. The patched Moviebase replaces the official app unless you turn on the Clone app option. DrawNames has GmsCore support off by default, so turn it on when you patch. The patched app installs beside the official one.
 
+> Patched apps are re-signed with Morphe's key rather than the developer's, which is detectable. Most apps do not act on it. A few run server-side integrity or anti-fraud checks, mainly dating, finance, and some streaming and ride-share apps, that can notice the re-signed app and restrict or ban the account you sign in with. Use patched builds at your own risk, and keep them off accounts you cannot afford to lose. [Known issues](docs/known-issues.md) notes the apps where this risk is real.
+
 For an Android TV app, use the [TV patch source](docs/android-tv.md) instead.
 
 ## Apps

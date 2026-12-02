@@ -4,6 +4,8 @@ These problems are already known. Each row gives the cause, or a workaround when
 
 Ad blockers and DNS filters, such as AdGuard, Control D, NextDNS, and Pi-hole, cause many playback and sign-in problems on their own. Before you report a problem, try again with them turned off.
 
+Patched apps are re-signed, not signed with the developer's key, which is detectable. Most apps do not act on it. Apps with server-side integrity or anti-fraud checks, such as dating and finance apps, can restrict or ban the account you sign in with. Use patched builds at your own risk, and keep them off accounts you cannot afford to lose. The app-specific entries below note where this risk is known to be real.
+
 | App | Issue | Cause or workaround |
 |-----|-------|---------------------|
 | Apple TV | If you rewind into a recap or intro within about 3 seconds of Auto-skip skipping it, it can be skipped again. | Rewind a few seconds later, or use "Watch Recap" or "Watch Intro". |

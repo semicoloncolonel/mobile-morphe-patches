@@ -49,6 +49,8 @@ val blockAnalyticsPatch = bytecodePatch(
 
     dependsOn(analyticsKillSwitchesPatch)
 
+    extendWith("extensions/extension.mpe")
+
     execute {
         // AppsFlyer never starts collecting/uploading (host list also blocks it).
         killAppsFlyer()

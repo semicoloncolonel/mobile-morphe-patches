@@ -16,6 +16,6 @@ object Constants {
         // Matched by version name alone: Google Play gives each ABI its own
         // version code, so pinning one would miss the arm64 build most phones
         // install.
-        targets = listOf(AppTarget("9.3.7", isExperimental = true)),
+        targets = listOf(AppTarget("9.3.8", isExperimental = true), AppTarget("9.3.7", isExperimental = true)),
     )
 }

@@ -1,3 +1,17 @@
+# [1.3.0-dev.27](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.26...v1.3.0-dev.27) (2026-12-02)
+
+
+### Bug Fixes
+
+* **all:** address Codex review on Spoof signature ([00d7eb3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/00d7eb3f05dced28bde1f40e6e646f3bc8e77a76))
+* **all:** address second Codex review on Spoof signature ([31f9469](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/31f9469ef5fb5078fc801b6adea9fab42c947bcd))
+* **all:** address third Codex review on Spoof signature ([bc4b91b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/bc4b91be25df8404fb51b4492f52cd77873a0ef8))
+
+
+### Features
+
+* **all:** add universal "Spoof signature" patch ([e852bc0](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/e852bc0607e7291c95228852b194238f691953d9))
+
 # [1.3.0-dev.26](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.25...v1.3.0-dev.26) (2026-12-02)
 
 

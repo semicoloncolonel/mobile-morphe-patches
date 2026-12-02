@@ -41,12 +41,15 @@ import java.util.Map;
 public class SpoofSignature extends Application {
     private static final String TAG = "MSP-SIGNATURE";
 
+    private static volatile boolean installed;
+
+    // When this class is set as the app's own Application (apps that declare no
+    // custom one), its static initializer installs the swap. Apps that have a
+    // custom Application instead get an injected invoke-static install() call at
+    // the top of their Application.<init> and onCreate; install() is idempotent
+    // so running from either path, or both, is safe.
     static {
-        try {
-            install();
-        } catch (Throwable t) {
-            Log.w(TAG, "spoof signature not installed: " + t);
-        }
+        install();
     }
 
     /** The original package name. Body replaced by the patch. */
@@ -59,7 +62,19 @@ public class SpoofSignature extends Application {
         return "";
     }
 
-    private static void install() {
+    public static void install() {
+        if (installed) {
+            return;
+        }
+        installed = true;
+        try {
+            swap();
+        } catch (Throwable t) {
+            Log.w(TAG, "spoof signature not installed: " + t);
+        }
+    }
+
+    private static void swap() {
         final String targetPackage = targetPackageName();
         final String certificate = certificateBase64();
         if (targetPackage.isEmpty() || certificate.isEmpty()) {

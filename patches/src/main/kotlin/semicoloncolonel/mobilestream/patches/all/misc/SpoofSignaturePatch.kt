@@ -22,10 +22,14 @@
 
 package semicoloncolonel.mobilestream.patches.all.misc
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 import semicoloncolonel.mobilestream.patches.shared.misc.forEachMatchingMethod
 import semicoloncolonel.mobilestream.patches.shared.privacy.smaliEscaped
@@ -33,17 +37,17 @@ import java.util.Base64
 
 private const val EXTENSION = "Lsemicoloncolonel/mobilestream/extension/shared/misc/SpoofSignature;"
 private const val EXTENSION_DOTTED = "semicoloncolonel.mobilestream.extension.shared.misc.SpoofSignature"
-private const val APPLICATION = "Landroid/app/Application;"
+private const val INSTALL = "$EXTENSION->install()V"
 
 // The app's own Application class, read from the manifest by the setup patch
 // below and consumed by the main patch. Null when the app declares no custom
-// Application class (the extension is set as the Application instead).
+// Application class (the extension is set as the Application instead, and its
+// static initializer installs the swap).
 private var applicationClass: String? = null
 
-// Sets up how the extension's static block reaches app start: either by naming
-// the extension as the app's Application class (when there is none), or by
-// recording the existing one so the main patch can slot the extension into its
-// superclass chain.
+// Decides how the extension's install() reaches app start: either by naming the
+// extension as the app's Application class (when there is none), or by recording
+// the existing one so the main patch can inject an install() call into it.
 private val spoofSignatureSetupPatch = resourcePatch {
     execute {
         document("AndroidManifest.xml").use { document ->
@@ -53,8 +57,14 @@ private val spoofSignatureSetupPatch = resourcePatch {
                 application.setAttribute("android:name", EXTENSION_DOTTED)
                 applicationClass = null
             } else {
-                // A leading dot is shorthand for the app's package.
-                val fqn = if (declared.startsWith(".")) packageMetadata.packageName + declared else declared
+                // Android resolves a name beginning with a dot, or with no dot
+                // at all, against the app's package (PackageParser.buildClassName).
+                val pkg = packageMetadata.packageName
+                val fqn = when {
+                    declared.startsWith(".") -> pkg + declared
+                    !declared.contains(".") -> "$pkg.$declared"
+                    else -> declared
+                }
                 applicationClass = "L" + fqn.replace('.', '/') + ";"
             }
         }
@@ -95,23 +105,41 @@ val spoofSignaturePatch = bytecodePatch(
             { it.name == "certificateBase64" },
         ) { it.addInstructions(0, "const-string v0, \"${certificateBase64.smaliEscaped()}\"\nreturn-object v0") }
 
-        // Slot the extension into the app's Application class so its static
-        // block runs at app start. The extension extends android.app.Application;
-        // keep the app's original superclass chain by pointing the extension at
-        // it (preserving, for example, MultiDexApplication). One app is patched
-        // per run, so setting the shared extension's superclass here is safe.
+        // When the app declares no custom Application class, the extension is set
+        // as the Application (see the setup patch) and its static initializer
+        // installs the swap, so there is nothing to inject here.
         val appClass = applicationClass ?: return@execute
-        val mutableApp = mutableClassDefByOrNull(appClass)
+
+        // Otherwise run the swap from the app's own Application class by injecting
+        // an invoke-static into its <init> (right after the super() call, the
+        // earliest hook, like RouteThroughProxyPatch) and its onCreate, without
+        // touching the class hierarchy. install() is idempotent.
+        mutableClassDefByOrNull(appClass)
             ?: throw PatchException(
                 "The app's Application class ($appClass) is not in this input, so the signature spoof " +
                     "cannot be installed. Patch the full bundle or the installed app rather than a base.apk.",
             )
-        val originalSuperclass = mutableApp.superclass
-        if (originalSuperclass != null && originalSuperclass != EXTENSION) {
-            if (originalSuperclass != APPLICATION) {
-                mutableClassDefBy(EXTENSION).setSuperClass(originalSuperclass)
+
+        val inits = forEachMatchingMethod(
+            { it.type == appClass },
+            { it.name == "<init>" && it.implementation != null },
+        ) { method ->
+            val superCall = method.implementation!!.instructions.indexOfFirst {
+                it.opcode == Opcode.INVOKE_DIRECT &&
+                    ((it as ReferenceInstruction).reference as MethodReference).name == "<init>"
             }
-            mutableApp.setSuperClass(EXTENSION)
+            if (superCall != -1) {
+                method.addInstruction(superCall + 1, "invoke-static {}, $INSTALL")
+            }
+        }
+
+        val creates = forEachMatchingMethod(
+            { it.type == appClass },
+            { it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V" },
+        ) { it.addInstructions(0, "invoke-static {}, $INSTALL") }
+
+        if (inits == 0 && creates == 0) {
+            throw PatchException("Found the Application class $appClass but no <init> or onCreate to install the signature spoof into.")
         }
     }
 }

@@ -1,3 +1,14 @@
+# [1.3.0-dev.24](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.23...v1.3.0-dev.24) (2026-12-02)
+
+
+### Features
+
+* **Apple TV:** add Force highest quality ([38a89e3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/38a89e340d36c0d1f6ce98f4e219ada33c1551e6))
+* **MLB:** add Force highest quality patch ([7f8b023](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7f8b0231bc31d91e9820f2d0b79eb2fe0d26512a))
+* **NBA:** add Force highest quality ([1fb7d0e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1fb7d0ece2d4fe3b9e0463d783c4d6f668cdd957))
+* **Pluto TV:** add Force highest quality patch ([686fb19](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/686fb19d9d283b8c06a5d7ee4c26b6b69f091f15))
+* **Viki:** add Force highest quality ([053c957](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/053c95746c81fd205650b69e34a2e6a8915860e7))
+
 # [1.3.0-dev.23](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.22...v1.3.0-dev.23) (2026-12-02)
 
 

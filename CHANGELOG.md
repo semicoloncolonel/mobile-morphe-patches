@@ -1,3 +1,10 @@
+# [1.3.0-dev.32](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.31...v1.3.0-dev.32) (2026-12-02)
+
+
+### Features
+
+* **gowish:** add 9.3.8 target and record signing certificate ([7465c10](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7465c10ebb90992e149480df8a613bfe8989d90e))
+
 # [1.3.0-dev.31](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.30...v1.3.0-dev.31) (2026-12-02)
 
 

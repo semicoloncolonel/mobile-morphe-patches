@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-01T22:03:26",
-  "description": "# [1.3.0-dev.22](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.21...v1.3.0-dev.22) (2026-12-01)\n\n\n### Bug Fixes\n\n* **release:** hold back semantic-release major bumps in Dependabot ([4b725a3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4b725a3dfeef710192122bf070735aa17b521bf8))\n* **release:** pin semantic-release to ^25 ([7764bb6](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7764bb609802d094729c8996d8598dcd6fe655c5))\n* **release:** use the correct Dependabot semver-major ignore type ([5826942](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5826942577902520fe9dfd7205723bf545918b60))\n\n\n### Features\n\n* **yonhap:** add Skip cookies patch ([aef302f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/aef302f085d0d1d15598921d402292eb342c22d0))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.3.0-dev.22/patches-1.3.0-dev.22.mpp",
+  "created_at": "2026-12-02T00:55:06",
+  "description": "# [1.3.0-dev.23](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.22...v1.3.0-dev.23) (2026-12-02)\n\n\n### Bug Fixes\n\n* **Paramount+:** lift self-imposed bitrate cap in Force highest quality ([3da12b8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3da12b80477cfd1318ae854498bf644664ae48fd))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.3.0-dev.23/patches-1.3.0-dev.23.mpp",
   "signature_download_url": "",
-  "version": "1.3.0-dev.22",
+  "version": "1.3.0-dev.23",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

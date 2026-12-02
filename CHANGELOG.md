@@ -1,3 +1,10 @@
+# [1.3.0-dev.23](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.22...v1.3.0-dev.23) (2026-12-02)
+
+
+### Bug Fixes
+
+* **Paramount+:** lift self-imposed bitrate cap in Force highest quality ([3da12b8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3da12b80477cfd1318ae854498bf644664ae48fd))
+
 # [1.3.0-dev.22](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.21...v1.3.0-dev.22) (2026-12-01)
 
 

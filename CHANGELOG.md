@@ -1,3 +1,10 @@
+# [1.3.0-dev.30](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.29...v1.3.0-dev.30) (2026-12-02)
+
+
+### Features
+
+* **apnews:** add Skip ad personalization patch ([a934c95](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a934c95ebd528e772366bc6c5f25fa391173407d))
+
 # [1.3.0-dev.29](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.28...v1.3.0-dev.29) (2026-12-02)
 
 

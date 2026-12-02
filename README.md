@@ -31,7 +31,7 @@ Morphe patches that remove ads and block tracking in the phone versions of strea
 </p>
 
 > [!NOTE]
-> **The Android TV patches are in their own source, [TV Morphe Patches](https://github.com/semicoloncolonel/tv-morphe-patches).** Starting version 1.2.0, this source patches phone apps only. Version 1.1.0 is the last release that includes the Android TV apps.
+> **The Android TV patches are in their own source, [TV Morphe Patches](https://github.com/semicoloncolonel/tv-morphe-patches).**
 >
 > This project focuses on phone apps that no other patch source covers. The [Morphe patches site](https://morphe-patches.software/) lists the patches from every source, so search it to see what else exists before you request an app. If another source already patches the app you want, please ask its author for updates or new patches.
 >
@@ -44,6 +44,8 @@ Morphe patches that remove ads and block tracking in the phone versions of strea
 3. Select the file and apply the patches.
 
 > YouTube TV, Moviebase, and DrawNames sign in with Google through MicroG RE, so install it first. The patched YouTube TV installs beside the official app and asks to see MicroG RE's accounts, which Android lists under Contacts. It cannot read your contacts. The patched Moviebase replaces the official app unless you turn on the Clone app option. DrawNames has GmsCore support off by default, so turn it on when you patch. The patched app installs beside the official one.
+
+> Patched apps are re-signed with Morphe's key rather than the developer's, which is detectable. Most apps do not act on it. A few run server-side integrity or anti-fraud checks, mainly dating, finance, and some streaming and ride-share apps, that can notice the re-signed app and restrict or ban the account you sign in with. Use patched builds at your own risk, and keep them off accounts you cannot afford to lose. [Known issues](docs/known-issues.md) notes the apps where this risk is real.
 
 For an Android TV app, use the [TV patch source](docs/android-tv.md) instead.
 

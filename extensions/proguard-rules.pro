@@ -444,3 +444,9 @@
 # Libby — "Volume buttons turn pages". onKeyDown() is called only from injected
 # smali in Activity_Main.
 -keep class semicoloncolonel.mobilestream.extension.libby.VolumePageTurner { public static *; }
+
+# Universal "Spoof signature". The patch names this class as the app's
+# Application superclass (so its static initializer runs at app start) and
+# overwrites targetPackageName() and certificateBase64(), so R8 must keep the
+# class, its static block, and those methods, and not fold their results.
+-keep class semicoloncolonel.mobilestream.extension.shared.misc.SpoofSignature { *; }

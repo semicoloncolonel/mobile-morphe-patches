@@ -1,3 +1,15 @@
+# [1.3.0-dev.28](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.27...v1.3.0-dev.28) (2026-12-02)
+
+
+### Bug Fixes
+
+* **Bumble, Hinge:** bundle extension in analytics patches; register apps ([58262eb](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/58262ebac8a5fb0d287a6232e3ee5d3fc2e8b490)), closes [#277](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/277)
+
+
+### Features
+
+* **Bumble, Hinge:** add privacy patches, Bumble ad removal, Hinge GmsCore support ([8181763](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8181763072b25f10f4f25c6dd0cf4011ec04e5ba))
+
 # [1.3.0-dev.27](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.26...v1.3.0-dev.27) (2026-12-02)
 
 

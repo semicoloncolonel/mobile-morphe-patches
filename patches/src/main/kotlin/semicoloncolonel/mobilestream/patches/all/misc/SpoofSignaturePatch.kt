@@ -56,7 +56,9 @@ private val spoofSignatureSetupPatch = resourcePatch {
         document("AndroidManifest.xml").use { document ->
             val application = document.getElementsByTagName("application").item(0) as Element
             val declared = application.getAttribute("android:name")
-            if (declared.isNullOrBlank()) {
+            if (declared.isNullOrBlank() || declared == "android.app.Application") {
+                // No custom Application, or the framework class named explicitly
+                // (which is not in the APK): set the extension as the Application.
                 application.setAttribute("android:name", EXTENSION_DOTTED)
                 applicationClass = null
             } else {
@@ -149,7 +151,9 @@ val spoofSignaturePatch = bytecodePatch(
             { it.type == appClass },
             { it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V" },
         ) {
-            it.addInstructions(0, "invoke-static { p0 }, $INSTALL_CONTEXT")
+            // /range: a 4-bit invoke cannot encode a parameter register above v15,
+            // which onCreate may use, and the patcher silently drops it.
+            it.addInstructions(0, "invoke-static/range { p0 .. p0 }, $INSTALL_CONTEXT")
             installed++
         }
 
@@ -161,7 +165,8 @@ val spoofSignaturePatch = bytecodePatch(
                     it.returnType == "V"
             },
         ) {
-            it.addInstructions(0, "invoke-static { p1 }, $INSTALL_CONTEXT")
+            // /range, for the same reason as onCreate above.
+            it.addInstructions(0, "invoke-static/range { p1 .. p1 }, $INSTALL_CONTEXT")
             installed++
         }
 

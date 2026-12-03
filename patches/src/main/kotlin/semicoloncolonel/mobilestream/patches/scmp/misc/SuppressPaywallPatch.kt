@@ -4,6 +4,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.scmp.shared.Constants
+import semicoloncolonel.mobilestream.patches.shared.misc.returnUnitSmali
 
 // SCMP 7.2.9.
 //
@@ -64,10 +65,7 @@ val suppressPianoPaywallPatch = bytecodePatch(
             PianoPaywallTemplateFingerprint,
             PianoApplicationTemplateFingerprint,
         ).forEach { fingerprint ->
-            fingerprint.method.addInstructions(
-                0,
-                "sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;\nreturn-object v0",
-            )
+            fingerprint.method.addInstructions(0, returnUnitSmali())
         }
     }
 }

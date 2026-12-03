@@ -7,61 +7,34 @@ import semicoloncolonel.mobilestream.patches.scmp.shared.Constants
 
 // SCMP 7.2.9.
 //
-// Piano Composer injects the metering / paywall template after the GraphQL
-// response has already delivered the full article body.
+// The paywall bottom sheet is shown by ArticlesActivity.initDataBinding$lambda$1,
+// which creates and shows PlusPaywallBSDFragment.
 //
-// Three methods apply the template:
-//  - o8/i0.J  → [piano-composer-Metering] show template
-//  - o8/i0.N  → [piano-composer-Paywall] show template
-//  - SCMPApplication.u2 → [piano-composer] show template to UI
-//
-// Returning early from all three stops the template from being applied.
+// Returning early from that method stops the fragment from being shown.
 // Article loading is unchanged.
 
-private const val PIANO_HANDLER = "Lo8/i0;"
-
-internal object PianoMeteringTemplateFingerprint : Fingerprint(
-    definingClass = PIANO_HANDLER,
-    name = "J",
-    returnType = "Lkotlin/Unit;",
-    parameters = listOf("Lo8/M;", "Z", "Lid/d;"),
-)
-
-internal object PianoPaywallTemplateFingerprint : Fingerprint(
-    definingClass = PIANO_HANDLER,
-    name = "N",
-    returnType = "Lkotlin/Unit;",
-    parameters = listOf("Lo8/M;", "Lid/d;"),
-)
-
-internal object PianoApplicationTemplateFingerprint : Fingerprint(
-    definingClass = "Lcom/scmp/scmpapp/common/application/SCMPApplication;",
-    name = "u2",
+internal object ShowPaywallFragmentFingerprint : Fingerprint(
+    definingClass = "Lcom/scmp/scmpapp/article/view/activity/ArticlesActivity;",
+    name = "initDataBinding\$lambda\$1",
     returnType = "Lkotlin/Unit;",
     parameters = listOf(
-        "Lcom/scmp/scmpapp/common/application/SCMPApplication;",
-        "Lid/d;",
+        "Lcom/scmp/scmpapp/article/view/activity/ArticlesActivity;",
+        "LAc/A;",
     ),
 )
 
 @Suppress("unused")
 val suppressPianoPaywallPatch = bytecodePatch(
     name = "Suppress Piano paywall",
-    description = "Stops Piano from applying the metering and paywall templates after the article body has loaded.",
+    description = "Stops the paywall bottom sheet from being shown after the article body has loaded.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)
 
     execute {
-        listOf(
-            PianoMeteringTemplateFingerprint,
-            PianoPaywallTemplateFingerprint,
-            PianoApplicationTemplateFingerprint,
-        ).forEach { fingerprint ->
-            fingerprint.method.addInstructions(
-                0,
-                "sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;\nreturn-object v0",
-            )
-        }
+        ShowPaywallFragmentFingerprint.method.addInstructions(
+            0,
+            "sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;\nreturn-object v0",
+        )
     }
 }

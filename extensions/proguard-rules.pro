@@ -200,6 +200,10 @@
 # BreakEventProcessor and ComponentActivity.onCreate.
 -keep class semicoloncolonel.mobilestream.extension.abcnews.LiveBreakMask { public static *; }
 
+# CNN — "Mask in-video ads". onState() is called only from injected smali in
+# BoltUIVideoOverlay.setState and UIVideoOverlay.setState.
+-keep class semicoloncolonel.mobilestream.extension.cnn.BoltAdMask { public static *; }
+
 # Moviebase — "Hide Premium upsell". isAutomatic() is called only from injected
 # smali in the Premium screen opener.
 -keep class semicoloncolonel.mobilestream.extension.moviebase.UpsellFilter {

@@ -77,8 +77,13 @@ public final class BoltAdMask {
             cover.bringToFront();
             if (!muted && audioContext != null) {
                 AudioManager audio = (AudioManager) audioContext.getSystemService(Context.AUDIO_SERVICE);
-                audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_MUTE, 0);
-                muted = true;
+                // Only mute, and only remember to unmute later, when the user had
+                // not already muted the media stream themselves. Otherwise hide()
+                // would turn their audio back on at the end of the break.
+                if (!audio.isStreamMute(AudioManager.STREAM_MUSIC)) {
+                    audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_MUTE, 0);
+                    muted = true;
+                }
             }
             Log.i(TAG, "Video ad covered");
         } catch (Exception ex) {

@@ -1,3 +1,15 @@
+# [1.3.0-dev.38](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.37...v1.3.0-dev.38) (2026-12-03)
+
+
+### Bug Fixes
+
+* **cnn:** keep the user's own mute when masking in-video ads ([ab456a6](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ab456a601878b700066f07396ba30bb2371a4478))
+
+
+### Features
+
+* **cnn:** mask the in-video ads on on-demand clips ([2282a99](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/2282a994216d78b7e438ec30e50c23b519e977ac)), closes [#294](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/294)
+
 # [1.3.0-dev.37](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.36...v1.3.0-dev.37) (2026-12-03)
 
 

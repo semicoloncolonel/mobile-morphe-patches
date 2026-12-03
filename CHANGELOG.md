@@ -1,3 +1,10 @@
+# [1.3.0-dev.37](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.36...v1.3.0-dev.37) (2026-12-03)
+
+
+### Features
+
+* **cnn:** add Disable autoplay patch ([15e2c74](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/15e2c745c9a1816bd94c66ef2f91cbb1b41ef394)), closes [#293](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/293)
+
 # [1.3.0-dev.36](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.35...v1.3.0-dev.36) (2026-12-03)
 
 

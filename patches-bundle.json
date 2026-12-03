@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-02T22:57:00",
-  "description": "# [1.3.0-dev.32](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.31...v1.3.0-dev.32) (2026-12-02)\n\n\n### Features\n\n* **gowish:** add 9.3.8 target and record signing certificate ([7465c10](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7465c10ebb90992e149480df8a613bfe8989d90e))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.3.0-dev.32/patches-1.3.0-dev.32.mpp",
+  "created_at": "2026-12-03T00:31:14",
+  "description": "# [1.3.0-dev.33](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.32...v1.3.0-dev.33) (2026-12-03)\n\n\n### Features\n\n* **scmp:** suppress Piano paywall template (experimental) ([93ee86a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/93ee86a9ad6ce3d89965114a03e4b5172e3eda94))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.3.0-dev.33/patches-1.3.0-dev.33.mpp",
   "signature_download_url": "",
-  "version": "1.3.0-dev.32",
+  "version": "1.3.0-dev.33",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

@@ -1,3 +1,10 @@
+# [1.3.0-dev.34](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.33...v1.3.0-dev.34) (2026-12-03)
+
+
+### Features
+
+* **scmp:** suppress Piano paywall template (experimental) ([f0115bc](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f0115bcd89d19c16103069ed32fab54731a68ccd))
+
 # [1.3.0-dev.33](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.32...v1.3.0-dev.33) (2026-12-03)
 
 

@@ -1,3 +1,10 @@
+# [1.3.0-dev.36](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.35...v1.3.0-dev.36) (2026-12-03)
+
+
+### Bug Fixes
+
+* **scmp:** suppress paywall sheet and web template (experimental) ([63405f8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/63405f868dea6f15ceacbfd6485ed1bd5916ee1a))
+
 # [1.3.0-dev.35](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.34...v1.3.0-dev.35) (2026-12-03)
 
 

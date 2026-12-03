@@ -10,11 +10,12 @@ import semicoloncolonel.mobilestream.patches.scmp.shared.Constants
 // Piano Composer injects the metering / paywall template after the GraphQL
 // response has already delivered the full article body.
 //
-// The two methods that apply the template live in o8/i0 (file i0.1.smali):
-//  - J(Lo8/M;ZLid/d;)Lkotlin/Unit;   → [piano-composer-Metering] show template
-//  - N(Lo8/M;Lid/d;)Lkotlin/Unit;     → [piano-composer-Paywall] show template
+// Three methods apply the template:
+//  - o8/i0.J  → [piano-composer-Metering] show template
+//  - o8/i0.N  → [piano-composer-Paywall] show template
+//  - SCMPApplication.u2 → [piano-composer] show template to UI
 //
-// Returning early from both stops the template from being applied.
+// Returning early from all three stops the template from being applied.
 // Article loading is unchanged.
 
 private const val PIANO_HANDLER = "Lo8/i0;"
@@ -33,6 +34,16 @@ internal object PianoPaywallTemplateFingerprint : Fingerprint(
     parameters = listOf("Lo8/M;", "Lid/d;"),
 )
 
+internal object PianoApplicationTemplateFingerprint : Fingerprint(
+    definingClass = "Lcom/scmp/scmpapp/common/application/SCMPApplication;",
+    name = "u2",
+    returnType = "Lkotlin/Unit;",
+    parameters = listOf(
+        "Lcom/scmp/scmpapp/common/application/SCMPApplication;",
+        "Lid/d;",
+    ),
+)
+
 @Suppress("unused")
 val suppressPianoPaywallPatch = bytecodePatch(
     name = "Suppress Piano paywall",
@@ -42,13 +53,15 @@ val suppressPianoPaywallPatch = bytecodePatch(
     compatibleWith(Constants.COMPATIBILITY)
 
     execute {
-        PianoMeteringTemplateFingerprint.method.addInstructions(
-            0,
-            "sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;\nreturn-object v0",
-        )
-        PianoPaywallTemplateFingerprint.method.addInstructions(
-            0,
-            "sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;\nreturn-object v0",
-        )
+        listOf(
+            PianoMeteringTemplateFingerprint,
+            PianoPaywallTemplateFingerprint,
+            PianoApplicationTemplateFingerprint,
+        ).forEach { fingerprint ->
+            fingerprint.method.addInstructions(
+                0,
+                "sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;\nreturn-object v0",
+            )
+        }
     }
 }

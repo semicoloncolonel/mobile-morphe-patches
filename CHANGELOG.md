@@ -1,3 +1,10 @@
+# [1.3.0-dev.40](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.39...v1.3.0-dev.40) (2026-12-03)
+
+
+### Bug Fixes
+
+* **Slickdeals:** Look up the renamed kotlin.Unit field instead of hardcoding INSTANCE ([1bc53ab](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1bc53ab0e1a65c92538318a2618cac77f912494f))
+
 # [1.3.0-dev.39](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.38...v1.3.0-dev.39) (2026-12-03)
 
 

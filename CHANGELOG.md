@@ -1,3 +1,10 @@
+# [1.3.0-dev.39](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.38...v1.3.0-dev.39) (2026-12-03)
+
+
+### Bug Fixes
+
+* testing Fox One 1.28.0, Kanopy 6.33.0, NBA 1.5.0, NewsBreak 26.49.0, Paramount+ 17.5.0, Peacock 7.11.25, The New York Times 12.2.0, Visible 3.0.8 ([ad3f281](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ad3f2815aee8ec280f988b9dbebbe604a9b6446c))
+
 # [1.3.0-dev.38](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.37...v1.3.0-dev.38) (2026-12-03)
 
 

@@ -1,3 +1,11 @@
+# [1.3.0-dev.53](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.52...v1.3.0-dev.53) (2026-12-04)
+
+
+### Bug Fixes
+
+* **Netflix:** Target 9.95.0 build 3 and fix Auto-skip and Keep playing in the background ([883109c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/883109ca9ec510ca54f8ebfe64a920bbe4fb8071))
+* **Yahoo Finance:** Target 26.24.0 and fix Skip ads and Hide prompts and pop-ups ([59d0c3f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/59d0c3f10c366e5fbec07e4cb940ce6e2c1f1b9e))
+
 # [1.3.0-dev.52](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.51...v1.3.0-dev.52) (2026-12-04)
 
 

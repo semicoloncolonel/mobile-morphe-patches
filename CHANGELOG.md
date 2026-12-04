@@ -1,3 +1,10 @@
+# [1.3.0-dev.57](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.56...v1.3.0-dev.57) (2026-12-04)
+
+
+### Features
+
+* **Medscape, WebMD:** Skip ads through the shared WebMD ad SDK ([428e7c4](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/428e7c452e9159f08241ffa41b7943bfba78591a))
+
 # [1.3.0-dev.56](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.55...v1.3.0-dev.56) (2026-12-04)
 
 

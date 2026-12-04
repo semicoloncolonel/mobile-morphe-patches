@@ -1,3 +1,17 @@
+# [1.3.0-dev.41](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.40...v1.3.0-dev.41) (2026-12-04)
+
+
+### Bug Fixes
+
+* **WSJ:** Support 15.14.0 and find Airship's relocated in-app feed ([43b9ab9](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/43b9ab9c22bb0cda7164410c0592bb49d6f84453)), closes [#321](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/321)
+* **Yahoo Finance:** Remove the ad slots above and below the quote page chart ([361e9fa](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/361e9fa8d1297b8d3e5980373579fb64f1dd061a)), closes [#308](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/308)
+
+
+### Features
+
+* **Pluto TV:** add 17.5.0 target ([3c36339](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3c3633952623b7d969aa6f3d81280ad961a728af)), closes [#319](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/319)
+* **SCMP:** Skip the app tracking notice on launch ([b0c571e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b0c571e2cf4fbd077f3e75868481df4e66d6e1c0))
+
 # [1.3.0-dev.40](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.39...v1.3.0-dev.40) (2026-12-03)
 
 

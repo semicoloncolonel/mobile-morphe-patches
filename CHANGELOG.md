@@ -1,3 +1,10 @@
+# [1.3.0-dev.47](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.46...v1.3.0-dev.47) (2026-12-04)
+
+
+### Bug Fixes
+
+* **SCMP:** Match the paywall sheet lambda by its field name ([a53b967](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a53b967d8351aec428fd05c0a6652c10f0f32b7b))
+
 # [1.3.0-dev.46](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.45...v1.3.0-dev.46) (2026-12-04)
 
 

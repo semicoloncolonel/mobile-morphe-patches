@@ -192,7 +192,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 - Xfinity: the Xfinity Assistant. Support steps that open it can stop working.
 
 - Yahoo News: Ask Scout, Yahoo's AI answer engine, with its tab, button, prompts, and announcement, the AI "Key takeaways" on stories, and the AI comment summaries.
-- Yahoo Finance: Yahoo Scout, with its chat, tab, search entry, and onboarding, Ask AI on selected text, Article Dig Deeper chat, the AI Analyst on quote pages, and the AI insight cards.
+- Yahoo Finance: Yahoo Scout, with its chat, tab, search entry, and onboarding, Ask AI on selected text, Article Dig Deeper chat, the AI Analyst on quote pages, the AI insight cards, and the AI-written "Your daily brief" on Home.
 </details>
 
 ## Privacy

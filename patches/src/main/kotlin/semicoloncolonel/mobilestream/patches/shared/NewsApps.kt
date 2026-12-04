@@ -4,6 +4,7 @@ import semicoloncolonel.mobilestream.patches.abcnews.shared.Constants as AbcNews
 import semicoloncolonel.mobilestream.patches.aljazeera.shared.Constants as AlJazeera
 import semicoloncolonel.mobilestream.patches.apnews.shared.Constants as ApNews
 import semicoloncolonel.mobilestream.patches.bbcnews.shared.Constants as BbcNews
+import semicoloncolonel.mobilestream.patches.businesstimes.shared.Constants as BusinessTimes
 import semicoloncolonel.mobilestream.patches.cbsnews.shared.Constants as CbsNews
 import semicoloncolonel.mobilestream.patches.cna.shared.Constants as Cna
 import semicoloncolonel.mobilestream.patches.cnbc.shared.Constants as Cnbc
@@ -41,6 +42,7 @@ internal val NEWS_APPS = arrayOf(
     AlJazeera.COMPATIBILITY,
     ApNews.COMPATIBILITY,
     BbcNews.COMPATIBILITY,
+    BusinessTimes.COMPATIBILITY,
     CbsNews.COMPATIBILITY,
     Cna.COMPATIBILITY,
     Cnbc.COMPATIBILITY,

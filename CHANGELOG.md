@@ -1,3 +1,17 @@
+# [1.3.0-dev.49](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.48...v1.3.0-dev.49) (2026-12-04)
+
+
+### Bug Fixes
+
+* **Reuters:** Keep hidden bottom tabs reachable from the Menu ([4313a22](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4313a2263cf55ce7958d5c7a45ca837094e531ca))
+* **The Business Times:** Remove the Taboola recommendations at the end of articles ([9ef9e46](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9ef9e46b461e2fee99c9dfae2cc6f4818d11d1c8)), closes [#274](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/274)
+* **The Straits Times:** Collapse the Recommended buys shopping widget ([d0de08b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d0de08bac28f67b9d91868bf7fbbc3b063ff8d6e))
+
+
+### Features
+
+* **SCMP:** Hide the subscribe card at the end of locked articles ([a1d9db8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a1d9db82e22fbd2ccf55c607bb49209e5d6c6b36))
+
 # [1.3.0-dev.48](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.47...v1.3.0-dev.48) (2026-12-04)
 
 

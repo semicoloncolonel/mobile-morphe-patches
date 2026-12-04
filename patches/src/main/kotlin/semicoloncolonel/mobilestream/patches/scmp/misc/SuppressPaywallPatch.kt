@@ -3,69 +3,83 @@ package semicoloncolonel.mobilestream.patches.scmp.misc
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import semicoloncolonel.mobilestream.patches.scmp.shared.Constants
-import semicoloncolonel.mobilestream.patches.shared.misc.returnUnitSmali
 
-// SCMP 7.2.9.
+// SCMP 7.2.9 and 7.2.10.
 //
-// Two paths show the paywall:
-// 1. ArticlesActivity.initDataBinding$lambda$1 shows PlusPaywallBSDFragment (native sheet).
-// 2. o8/i0.J, o8/i0.N, and SCMPApplication.u2 apply the Piano web template.
+// Piano Composer injects the metering / paywall template after the GraphQL
+// response has already delivered the full article body.
 //
-// Returning early from all four stops both.
-
-private const val PIANO_HANDLER = "Lo8/i0;"
-
-internal object ShowPaywallFragmentFingerprint : Fingerprint(
-    definingClass = "Lcom/scmp/scmpapp/article/view/activity/ArticlesActivity;",
-    name = "initDataBinding\$lambda\$1",
-    returnType = "Lkotlin/Unit;",
-    parameters = listOf(
-        "Lcom/scmp/scmpapp/article/view/activity/ArticlesActivity;",
-        "LAc/A;",
-    ),
-)
+// The methods that apply the template emit the log strings
+// "[piano-composer-Metering] show template to UI" and
+// "[piano-composer-Paywall] show template to UI".
+// They live in o8/i0 on 7.2.9 and o8/j0 on 7.2.10; the continuation type
+// also changed. Matching on the log string makes the fingerprint version-agnostic.
+//
+// The native sheet is shown from a lambda in ArticlesActivity (the exact
+// name changed between versions). We match any method in that class that
+// references PlusPaywallBSDFragment and returns Unit.
 
 internal object PianoMeteringTemplateFingerprint : Fingerprint(
-    definingClass = PIANO_HANDLER,
-    name = "J",
     returnType = "Lkotlin/Unit;",
-    parameters = listOf("Lo8/M;", "Z", "Lid/d;"),
+    custom = { method, _ ->
+        method.implementation?.instructions?.any { instruction ->
+            instruction.opcode == Opcode.CONST_STRING &&
+                (instruction as? ReferenceInstruction)?.reference is StringReference &&
+                ((instruction as ReferenceInstruction).reference as StringReference)
+                    .string.contains("[piano-composer-Metering] show template to UI")
+        } == true
+    },
 )
 
 internal object PianoPaywallTemplateFingerprint : Fingerprint(
-    definingClass = PIANO_HANDLER,
-    name = "N",
     returnType = "Lkotlin/Unit;",
-    parameters = listOf("Lo8/M;", "Lid/d;"),
+    custom = { method, _ ->
+        method.implementation?.instructions?.any { instruction ->
+            instruction.opcode == Opcode.CONST_STRING &&
+                (instruction as? ReferenceInstruction)?.reference is StringReference &&
+                ((instruction as ReferenceInstruction).reference as StringReference)
+                    .string.contains("[piano-composer-Paywall] show template to UI")
+        } == true
+    },
 )
 
-internal object PianoApplicationTemplateFingerprint : Fingerprint(
-    definingClass = "Lcom/scmp/scmpapp/common/application/SCMPApplication;",
-    name = "u2",
+internal object ShowPaywallFragmentFingerprint : Fingerprint(
+    definingClass = "Lcom/scmp/scmpapp/article/view/activity/ArticlesActivity;",
     returnType = "Lkotlin/Unit;",
-    parameters = listOf(
-        "Lcom/scmp/scmpapp/common/application/SCMPApplication;",
-        "Lid/d;",
-    ),
+    custom = { method, _ ->
+        method.implementation?.instructions?.any { instruction ->
+            val ref = (instruction as? ReferenceInstruction)?.reference
+            ref is MethodReference &&
+                ref.definingClass.contains("PlusPaywallBSDFragment")
+        } == true
+    },
 )
 
 @Suppress("unused")
 val suppressPianoPaywallPatch = bytecodePatch(
     name = "Suppress Piano paywall",
-    description = "Stops the paywall bottom sheet and Piano web template from being shown after the article body has loaded.",
+    description = "Stops Piano from applying the metering and paywall templates after the article body has loaded.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)
 
     execute {
-        listOf(
-            ShowPaywallFragmentFingerprint,
-            PianoMeteringTemplateFingerprint,
-            PianoPaywallTemplateFingerprint,
-            PianoApplicationTemplateFingerprint,
-        ).forEach { fingerprint ->
-            fingerprint.method.addInstructions(0, returnUnitSmali())
-        }
+        PianoMeteringTemplateFingerprint.method.addInstructions(
+            0,
+            "sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;\nreturn-object v0",
+        )
+        PianoPaywallTemplateFingerprint.method.addInstructions(
+            0,
+            "sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;\nreturn-object v0",
+        )
+        ShowPaywallFragmentFingerprint.method.addInstructions(
+            0,
+            "sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;\nreturn-object v0",
+        )
     }
 }

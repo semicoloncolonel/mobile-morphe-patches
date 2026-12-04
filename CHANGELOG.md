@@ -1,3 +1,10 @@
+# [1.3.0-dev.56](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.55...v1.3.0-dev.56) (2026-12-04)
+
+
+### Bug Fixes
+
+* **CBS News:** Hide the sticky banner box on section tabs ([2dde8a1](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/2dde8a175374bcdcdfd8dfa62c8a776b8c964aee))
+
 # [1.3.0-dev.55](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.54...v1.3.0-dev.55) (2026-12-04)
 
 

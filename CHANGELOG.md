@@ -1,3 +1,10 @@
+# [1.3.0-dev.42](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.41...v1.3.0-dev.42) (2026-12-04)
+
+
+### Bug Fixes
+
+* **amc:** Target AMC+ 3.10.0 for the generic patches ([ba659e9](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ba659e92f95484024d5672c622319bb05383df00)), closes [#312](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/312)
+
 # [1.3.0-dev.41](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.40...v1.3.0-dev.41) (2026-12-04)
 
 

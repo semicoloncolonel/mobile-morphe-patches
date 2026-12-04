@@ -27,6 +27,7 @@ Everything runs on the device, inside the patched app. The patches do not send d
 - Fox News: banner, feed, sponsored, and full-screen ads, and ad breaks in videos.
 - Fox One: ads in on-demand videos. On live TV, the ad tracking and the limits on skipping ahead during breaks.
 - Hulu: ads in on-demand videos. Live TV is not changed.
+- Medscape: the banner, native, and full-screen ads. Each ad slot is told its ad failed, as it is when no ad is available. Not yet confirmed on a device.
 - MLB: ads before on-demand videos (highlights and classic games). Live-game ads are covered by the Mask live ad breaks option, which is experimental and off by default.
 - NBA: ads in videos, games, NBA TV, and article videos.
 - NBC News: ads in videos, and display ads on the home and section pages.
@@ -47,6 +48,7 @@ Everything runs on the device, inside the patched app. The patches do not send d
 - The Washington Post: the ads and their "Advertisement" slots in the section fronts and in articles. The ad rows are left out of the feed, so no blank space remains where they were. Subscriber articles stay locked.
 - Truth Social: sponsored Truths, boosted posts (paid promotions marked "Boosted"), the other ads placed in the feeds, Google ads, the top banner ad, and the ad on a post's detail page.
 - USA TODAY: the ads in the section fronts, articles, galleries, and videos, Taboola recommendations, and the ad-free upsells. It turns on the app's own ad-free mode, so premium articles stay locked and Settings may show you as ad-free.
+- WebMD: the banner, native, and full-screen ads. Each ad slot is told its ad failed, as it is when no ad is available. Not yet confirmed on a device.
 - Xumo Play: pre-roll and mid-roll ads in on-demand videos. Live breaks are covered by the Mask live ad breaks option, which is experimental and off by default.
 - YouTube TV: ads inserted into on-demand videos and DVR recordings, and overlay and pause ads. With Mask live ad breaks, the ads YouTube TV inserts into live breaks are covered instead.
 

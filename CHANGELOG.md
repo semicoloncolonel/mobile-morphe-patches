@@ -1,3 +1,10 @@
+# [1.3.0-dev.51](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.50...v1.3.0-dev.51) (2026-12-04)
+
+
+### Features
+
+* **issues:** Label bug reports and enhancement requests by priority ([5cf3f81](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5cf3f8164136013b57b0da434be5bbd467f35b46))
+
 # [1.3.0-dev.50](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.49...v1.3.0-dev.50) (2026-12-04)
 
 

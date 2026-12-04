@@ -1,3 +1,10 @@
+# [1.3.0-dev.58](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.57...v1.3.0-dev.58) (2026-12-04)
+
+
+### Features
+
+* **Paramount+:** Support the international app (com.cbs.ca) ([68f37e9](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/68f37e907a9b55b3b4b484b9b093aff9fce6932c))
+
 # [1.3.0-dev.57](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.56...v1.3.0-dev.57) (2026-12-04)
 
 

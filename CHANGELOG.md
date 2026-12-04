@@ -1,3 +1,10 @@
+# [1.3.0-dev.48](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.47...v1.3.0-dev.48) (2026-12-04)
+
+
+### Features
+
+* **The Business Times:** Add Skip ads and Hide device identifiers ([a26027d](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a26027d9ccd178f6a53f685df0fa652bbbaedd7a)), closes [#274](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/274)
+
 # [1.3.0-dev.47](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.46...v1.3.0-dev.47) (2026-12-04)
 
 

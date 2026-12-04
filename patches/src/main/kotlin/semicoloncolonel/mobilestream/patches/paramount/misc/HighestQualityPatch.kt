@@ -64,7 +64,7 @@ val highestQualityPatch = bytecodePatch(
         "the measured connection speed. Turn it off if videos buffer.",
 ) {
     category("Playback")
-    compatibleWith(Constants.COMPATIBILITY)
+    compatibleWith(Constants.COMPATIBILITY, Constants.INTERNATIONAL_COMPATIBILITY)
 
     execute {
         val format = ShouldIncludeFingerprint.method.parameterTypes.single()

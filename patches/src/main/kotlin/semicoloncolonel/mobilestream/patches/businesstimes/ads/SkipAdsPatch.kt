@@ -42,6 +42,10 @@ import semicoloncolonel.mobilestream.patches.shared.misc.forEachMatchingMethod
 //      build, so its loadUrl and loadDataWithBaseURL proxy methods are found
 //      by shape. ArticleBanners swaps a banner URL for about:blank and banner
 //      HTML for an empty page that reports a height of zero.
+//   4. The Taboola "Recommendations" grid at the end of an article. It is a
+//      block of HTML that loads Taboola's script from cdn.taboola.com/libtrc/,
+//      shown in the same WebView, so ArticleBanners swaps it for the same
+//      empty page.
 
 private const val ARTICLE_BANNERS = "Lsemicoloncolonel/mobilestream/extension/businesstimes/ArticleBanners;"
 private const val EXTENSION_PACKAGE = "Lsemicoloncolonel/mobilestream/extension/"
@@ -92,7 +96,7 @@ private fun Method.instructionList() = implementation?.instructions?.toList().or
 @Suppress("unused")
 val skipAdsPatch = bytecodePatch(
     name = "Skip ads",
-    description = "Removes the ad and promotional banners in articles and the full-screen ad shown on launch.",
+    description = "Removes the ad and promotional banners in articles, the Taboola recommendations, and the full-screen ad shown on launch.",
 ) {
     category("Ads")
     compatibleWith(Constants.COMPATIBILITY)

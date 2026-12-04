@@ -1,3 +1,10 @@
+# [1.3.0-dev.45](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.44...v1.3.0-dev.45) (2026-12-04)
+
+
+### Features
+
+* **BBC: World News & Stories:** skip the privacy screen with Reject all ([51c0999](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/51c0999b06cdb08c87a090df098265677fb7ac20))
+
 # [1.3.0-dev.44](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.43...v1.3.0-dev.44) (2026-12-04)
 
 

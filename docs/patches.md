@@ -346,6 +346,7 @@ These patches are off by default.
 | Skip ad personalization | AP News | Opts out of ad personalization and skips the Welcome screen that AP News shows on the first launch. The screen otherwise asks you to allow or opt out of personalized ads, and to accept, before you can read anything. Your choice is recorded as opted out, and you can change it later in the app's own privacy settings. |
 | Skip cookie settings | NHK WORLD-JAPAN | Answers the cookie screen with Decline when it opens, so it does not appear and analytics cookies stay off. The app then keeps your language, caption language, and playback speed, which it otherwise forgets each time it closes, so the Functional Cookies switch stays on. It also fixes the error "your request was not approved", which in 9.0.2 stops Accept and Decline from working. |
 | Skip cookie settings | Al Jazeera | Answers the cookie banner with Reject all before it appears, then turns Functional cookies back on, so embedded posts, such as those from X, still load. You can change the choice later under Profile > Settings > Privacy Preferences. |
+| Skip tracking notice | South China Morning Post | Skips the "We use app tracking" notice that the app shows on launch. The notice offers no choice, so tracking is not changed. Block analytics & tracking turns the tracking off. |
 
 ## Needed for the app to run
 

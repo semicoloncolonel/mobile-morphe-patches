@@ -5,7 +5,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import semicoloncolonel.mobilestream.patches.scmp.shared.Constants
 
@@ -20,9 +20,10 @@ import semicoloncolonel.mobilestream.patches.scmp.shared.Constants
 // They live in o8/i0 on 7.2.9 and o8/j0 on 7.2.10; the continuation type
 // also changed. Matching on the log string makes the fingerprint version-agnostic.
 //
-// The native sheet is shown from a lambda in ArticlesActivity (the exact
-// name changed between versions). We match any method in that class that
-// references PlusPaywallBSDFragment and returns Unit.
+// The native sheet is shown from a lambda in ArticlesActivity. The sheet
+// class is obfuscated (ea/d0) and the lambda's parameter type changes between
+// versions, but the activity keeps the field name plusPaywallBSDFragment.
+// We match the Unit-returning method in that class that reads or writes it.
 
 internal object PianoMeteringTemplateFingerprint : Fingerprint(
     returnType = "Lkotlin/Unit;",
@@ -54,8 +55,7 @@ internal object ShowPaywallFragmentFingerprint : Fingerprint(
     custom = { method, _ ->
         method.implementation?.instructions?.any { instruction ->
             val ref = (instruction as? ReferenceInstruction)?.reference
-            ref is MethodReference &&
-                ref.definingClass.contains("PlusPaywallBSDFragment")
+            ref is FieldReference && ref.name == "plusPaywallBSDFragment"
         } == true
     },
 )

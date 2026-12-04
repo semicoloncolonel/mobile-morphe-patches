@@ -35,14 +35,20 @@ import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 //
 // The SKIP INTRO / SKIP RECAP string-resource IDs shift when Netflix adds or
 // removes resources (0x7f140902 / 0x7f140903 on 9.92.0 and 9.93.0, 0x7f140905 /
-// 0x7f140906 on 9.94.0), and Netflix strips resource names, so there is no name
-// to resolve them by. Each is matched against the IDs seen so far, newest build
-// last; add the new pair here when a build shifts them again.
+// 0x7f140906 on 9.94.0, 0x7f140904 / 0x7f140905 on 9.95.0), and Netflix strips
+// resource names, so there is no name to resolve them by. The pairs overlap
+// (0x7f140905 is SKIP INTRO on 9.94.0 and SKIP RECAP on 9.95.0), so a build's
+// pair is the one whose two IDs both appear in the skip button method. Add the
+// new pair here when a build shifts them again.
 private const val SKIPPER =
     "Lsemicoloncolonel/mobilestream/extension/netflix/misc/NetflixAutoSkipper;"
 
-private val SKIP_INTRO_LABELS = listOf(0x7f140902L, 0x7f140905L)
-private val SKIP_RECAP_LABELS = listOf(0x7f140903L, 0x7f140906L)
+/** SKIP INTRO and SKIP RECAP label IDs, one pair per build. */
+private val SKIP_LABEL_PAIRS = listOf(
+    0x7f140902L to 0x7f140903L,
+    0x7f140905L to 0x7f140906L,
+    0x7f140904L to 0x7f140905L,
+)
 
 internal object SkipButtonFingerprint : Fingerprint(
     strings = listOf("skipCreditsButtonTestTag"),
@@ -113,12 +119,15 @@ val autoSkipPatch = bytecodePatch(
         // (named INSTANCE on 9.92/9.93, R8-renamed to a letter on 9.94). The
         // nearest such field before the label is the state object. Converted to
         // a dotted runtime class name.
-        fun stateClassFor(labels: List<Long>): String {
+        val literals = instructions.mapNotNull { (it as? WideLiteralInstruction)?.wideLiteral }.toSet()
+        val (introLabel, recapLabel) = SKIP_LABEL_PAIRS
+            .filter { (intro, recap) -> intro in literals && recap in literals }
+            .singleOrNull()
+            ?: throw PatchException("Netflix skip labels: expected one known pair in the skip button method")
+
+        fun stateClassFor(label: Long): String {
             val labelIndex = instructions.indexOfFirst {
-                it is WideLiteralInstruction && it.wideLiteral in labels
-            }
-            if (labelIndex < 0) {
-                throw PatchException("Netflix skip label ${labels.joinToString { it.toString(16) }} not found")
+                it is WideLiteralInstruction && it.wideLiteral == label
             }
             for (i in labelIndex downTo 0) {
                 val instruction = instructions[i]
@@ -149,8 +158,8 @@ val autoSkipPatch = bytecodePatch(
 
         bool("skipIntros", intros)
         bool("skipRecaps", recaps)
-        text("introClass", stateClassFor(SKIP_INTRO_LABELS))
-        text("recapClass", stateClassFor(SKIP_RECAP_LABELS))
+        text("introClass", stateClassFor(introLabel))
+        text("recapClass", stateClassFor(recapLabel))
         text("stateField", stateFieldName)
     }
 }

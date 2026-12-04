@@ -20,7 +20,7 @@ import semicoloncolonel.mobilestream.patches.yahoofinance.shared.offFlags
 import semicoloncolonel.mobilestream.patches.yahoofinance.shared.onArticlePageFinished
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Yahoo Finance 26.22.2 and 26.23.0 — Skip ads.
+// Yahoo Finance 26.22.2, 26.23.0, and 26.24.0 — Skip ads.
 //
 // Every ad slot (the Home pencil, the Markets and quote page slots, Key Stats,
 // More News, the Inception and React Native slots, and the Taboola stream ads)
@@ -38,7 +38,8 @@ import semicoloncolonel.mobilestream.patches.yahoofinance.shared.onArticlePageFi
 //   i(String, int, callback)
 //                    the Taboola request: both return at once.
 //   v(String, callback)
-//                    "is an ad ready" answers false, and
+//                    "is an ad ready" answers false (named w in 26.24.0,
+//                    so it is found by its signature alone), and
 //   m(String, callback)
 //                    the cache serves no ad.
 //
@@ -57,7 +58,8 @@ import semicoloncolonel.mobilestream.patches.yahoofinance.shared.onArticlePageFi
 // The other ad slots draw a pulsing placeholder while they wait for an ad, and
 // some keep waiting. Their composables now return before drawing: the Inception
 // ad slot (b, c, and d in inception/ads/compose, the 300x250 and banner slots
-// on Home, News, and quote pages), and the Home pencil ad (a and b in
+// on Home, News, and quote pages; c and d are d and e in 26.24.0, so those two
+// are found by their signatures alone), and the Home pencil ad (a and b in
 // home/ad/compose).
 //
 // The quote page (Summary, News, Analysis, and Financials tabs) is a list of
@@ -217,7 +219,7 @@ val skipAdsPatch = bytecodePatch(
         methodByShape(FETCHER, "h", listOf("Ljava/lang/String;", FETCHER), "V").addInstructions(0, "return-void")
         methodByShape(FETCHER, "i", listOf("Ljava/lang/String;", "I", FETCHER), "V")
             .addInstructions(0, "return-void")
-        methodByShape(FETCHER, "v", listOf("Ljava/lang/String;", FETCHER), "Z").addInstructions(
+        methodByShape(FETCHER, null, listOf("Ljava/lang/String;", FETCHER), "Z").addInstructions(
             0,
             """
                 const/4 v0, 0x0
@@ -260,11 +262,11 @@ val skipAdsPatch = bytecodePatch(
                 listOf(INCEPTION_COMPOSE, INCEPTION, FUNCTION0, MODIFIER, COMPOSABLE_LAMBDA, COMPOSER, "I", "I"), "V",
             ),
             methodByShape(
-                INCEPTION_COMPOSE, "c",
+                INCEPTION_COMPOSE, null,
                 listOf(INCEPTION, FUNCTION1, FUNCTION0, FUNCTION0, MODIFIER, COMPOSER, "I", "I"), "V",
             ),
             methodByShape(
-                INCEPTION_COMPOSE, "d",
+                INCEPTION_COMPOSE, null,
                 listOf(INCEPTION, FUNCTION1, FUNCTION0, FUNCTION0, MODIFIER, COMPOSER, "I"), "V",
             ),
             // The Home pencil ad.

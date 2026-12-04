@@ -1,3 +1,10 @@
+# [1.3.0-dev.54](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.53...v1.3.0-dev.54) (2026-12-04)
+
+
+### Bug Fixes
+
+* **GmsCore support:** Send Credential Manager sign-in to GmsCore when R8 strips its log text ([d39e128](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d39e128ba7457e23499f597169695fe00c45c256))
+
 # [1.3.0-dev.53](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.52...v1.3.0-dev.53) (2026-12-04)
 
 

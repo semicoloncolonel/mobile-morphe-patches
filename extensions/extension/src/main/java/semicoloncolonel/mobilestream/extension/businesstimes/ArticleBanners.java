@@ -4,12 +4,14 @@ package semicoloncolonel.mobilestream.extension.businesstimes;
  * The Business Times draws its screens in Flutter, but the promotional banners in an
  * article are web pages under graphics.businesstimes.com.sg/bt_files/mobile_banner/, shown
  * in a Flutter WebView. The app either loads a banner page directly or loads a block of
- * article HTML that frames one. The Skip ads patch sends both through here before the
- * WebView gets them.
+ * article HTML that frames one. The Taboola "Recommendations" grid at the end of an article
+ * is another block of HTML that loads Taboola's script. The Skip ads patch sends all of
+ * them through here before the WebView gets them.
  */
 @SuppressWarnings("unused")
 public final class ArticleBanners {
     private static final String BANNERS = "graphics.businesstimes.com.sg/bt_files/mobile_banner/";
+    private static final String TABOOLA = "cdn.taboola.com/libtrc/";
     private static final String BLANK = "about:blank";
     // The app sizes the WebView from the heights the page posts to its ContentHeight
     // channel, so the empty page reports a height of zero.
@@ -26,9 +28,9 @@ public final class ArticleBanners {
         return url;
     }
 
-    /** Returns an empty page in place of article HTML that frames a promotional banner. */
+    /** Returns an empty page in place of a promotional banner or the Taboola grid. */
     public static String filterHtml(String html) {
-        if (html != null && html.contains(BANNERS)) return EMPTY_PAGE;
+        if (html != null && (html.contains(BANNERS) || html.contains(TABOOLA))) return EMPTY_PAGE;
         return html;
     }
 }

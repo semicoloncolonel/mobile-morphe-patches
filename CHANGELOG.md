@@ -1,3 +1,10 @@
+# [1.3.0-dev.44](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.43...v1.3.0-dev.44) (2026-12-04)
+
+
+### Bug Fixes
+
+* **aljazeera:** Remove the news live-blog ad between live updates ([85defe5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/85defe5bb985815e3bc15e91182816b01b7184f0))
+
 # [1.3.0-dev.43](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.42...v1.3.0-dev.43) (2026-12-04)
 
 

@@ -1,6 +1,6 @@
 # Mobile Morphe Patches
 
-[![Latest release](https://img.shields.io/github/v/release/semicoloncolonel/mobile-morphe-patches?label=release&color=4f46e5)](https://github.com/semicoloncolonel/mobile-morphe-patches/releases/latest) [![105 supported apps](https://img.shields.io/badge/apps-105-0ea5e9)](docs/apps.md) [![License: GPL-3.0](https://img.shields.io/github/license/semicoloncolonel/mobile-morphe-patches?color=64748b)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/semicoloncolonel/mobile-morphe-patches?label=release&color=4f46e5)](https://github.com/semicoloncolonel/mobile-morphe-patches/releases/latest) [![106 supported apps](https://img.shields.io/badge/apps-106-0ea5e9)](docs/apps.md) [![License: GPL-3.0](https://img.shields.io/github/license/semicoloncolonel/mobile-morphe-patches?color=64748b)](LICENSE)
 
 Morphe patches that remove ads and block tracking in the phone versions of streaming, news, social, shopping, carrier, and government apps.
 
@@ -54,7 +54,7 @@ For an Android TV app, use the [TV patch source](docs/android-tv.md) instead.
 | Category | Apps |
 |----------|------|
 | [Streaming](docs/apps.md#streaming) | 34 |
-| [News](docs/apps.md#news) | 32 |
+| [News](docs/apps.md#news) | 33 |
 | [Social](docs/apps.md#social) | 4 |
 | [Government](docs/apps.md#government) | 6 |
 | [Shopping](docs/apps.md#shopping) | 19 |

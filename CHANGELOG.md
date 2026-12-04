@@ -1,3 +1,10 @@
+# [1.3.0-dev.59](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.58...v1.3.0-dev.59) (2026-12-04)
+
+
+### Bug Fixes
+
+* testing DrawNames 1.81.28, JustWatch 26.48.1 ([61ea40c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/61ea40ca3f7a874fd1fb0797a522eadc256ebeee))
+
 # [1.3.0-dev.58](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.57...v1.3.0-dev.58) (2026-12-04)
 
 

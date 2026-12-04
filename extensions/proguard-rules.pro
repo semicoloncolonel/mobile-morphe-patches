@@ -458,3 +458,4 @@
 # The Straits Times — "Hide article sections" and "Hide subscribe banner".
 # Called only from injected smali in the Flutter WebView plugins.
 -keep class semicoloncolonel.mobilestream.extension.straitstimes.ArticleSections { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.businesstimes.ArticleBanners { public static *; }

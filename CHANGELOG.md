@@ -1,3 +1,10 @@
+# [1.3.0-dev.43](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.42...v1.3.0-dev.43) (2026-12-04)
+
+
+### Features
+
+* **The Straits Times:** Hide the Taboola and Recommended buys sections, and blank the subscribe banner ([76db4d3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/76db4d3aad44aea4eb28f10d6faea6ecc4393cd6)), closes [#307](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/307)
+
 # [1.3.0-dev.42](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.41...v1.3.0-dev.42) (2026-12-04)
 
 

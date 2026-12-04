@@ -1,3 +1,10 @@
+# [1.3.0-dev.46](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.45...v1.3.0-dev.46) (2026-12-04)
+
+
+### Bug Fixes
+
+* **Yahoo Finance:** Remove the ad cards in the quote page News tab ([b8cc715](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b8cc7158501d32bd05ae7c2a26de2a9f0df806a3)), closes [#333](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/333)
+
 # [1.3.0-dev.45](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.44...v1.3.0-dev.45) (2026-12-04)
 
 

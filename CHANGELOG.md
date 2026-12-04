@@ -1,3 +1,10 @@
+# [1.3.0-dev.55](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.54...v1.3.0-dev.55) (2026-12-04)
+
+
+### Features
+
+* **Yahoo Finance:** Disable AI removes the daily brief ([c59a655](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c59a655b2e7c915dbcc4edf770343bbaa5ac54fa))
+
 # [1.3.0-dev.54](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.53...v1.3.0-dev.54) (2026-12-04)
 
 

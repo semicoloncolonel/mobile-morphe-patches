@@ -458,6 +458,9 @@
 # The Straits Times — "Hide article sections" and "Hide subscribe banner".
 # Called only from injected smali in the Flutter WebView plugins.
 -keep class semicoloncolonel.mobilestream.extension.straitstimes.ArticleSections { public static *; }
+
+# process() is called only from injected smali via invoke-static, so R8 must keep it.
+-keep class semicoloncolonel.mobilestream.extension.straitstimes.RemoteConfigGate { public static *; }
 -keep class semicoloncolonel.mobilestream.extension.businesstimes.ArticleBanners { public static *; }
 
 # Reuters "Skip cookies". Called only from injected smali in the OneTrust

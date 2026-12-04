@@ -1,3 +1,10 @@
+# [1.3.0-dev.50](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.49...v1.3.0-dev.50) (2026-12-04)
+
+
+### Features
+
+* **Reuters:** Add Skip cookies ([49bc399](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/49bc3997b11ba2c896043527a8677a36fecee265))
+
 # [1.3.0-dev.49](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.48...v1.3.0-dev.49) (2026-12-04)
 
 

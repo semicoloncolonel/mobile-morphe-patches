@@ -122,19 +122,22 @@ internal object AnyPlayServicesGetCredentialFingerprint : Fingerprint(
 )
 
 // CredentialProviderFrameworkImpl.isAvailableOnDevice, the system Credential
-// Manager provider. Its class keeps its log text even where R8 renamed it.
+// Manager provider. Its class usually keeps its log text even where R8 renamed
+// it. Where R8 also removed the log text (Yahoo Finance 26.24.0), it is the
+// class that holds the system android.credentials.CredentialManager.
 internal object FrameworkCredentialProviderAvailableFingerprint : Fingerprint(
     name = "isAvailableOnDevice",
     returnType = "Z",
     parameters = listOf(),
     custom = { _, classDef ->
-        classDef.methods.any { method ->
-            method.implementation?.instructions?.any { insn ->
-                insn.opcode == Opcode.CONST_STRING &&
-                    ((insn as ReferenceInstruction).reference as StringReference).string
-                        .startsWith("In CredentialProviderFrameworkImpl")
-            } == true
-        }
+        classDef.fields.any { it.type == "Landroid/credentials/CredentialManager;" } ||
+            classDef.methods.any { method ->
+                method.implementation?.instructions?.any { insn ->
+                    insn.opcode == Opcode.CONST_STRING &&
+                        ((insn as ReferenceInstruction).reference as StringReference).string
+                            .startsWith("In CredentialProviderFrameworkImpl")
+                } == true
+            }
     },
 )
 
@@ -429,9 +432,11 @@ internal fun gmsCoreSupportPatch(
                     }
                 }
             }
-            // Older androidx.credentials versions, where neither of the above
+            // Older androidx.credentials versions, and builds where R8 merged
+            // the provider choice into getCredential without the leanback
+            // check (Yahoo Finance 26.24.0), where neither of the above
             // matches: the system provider reports itself unavailable, so the
-            // factory falls back to the Play services provider.
+            // Play services provider is used.
             FrameworkCredentialProviderAvailableFingerprint.methodOrNull?.returnEarly(false)
 
             AnyPlayServicesGetCredentialFingerprint.methodOrNull?.apply {

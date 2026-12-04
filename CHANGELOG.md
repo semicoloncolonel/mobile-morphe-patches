@@ -1,4 +1,450 @@
-## [1.2.1](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.2.0...v1.2.1) (2026-11-29)
+# [1.3.0-dev.56](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.55...v1.3.0-dev.56) (2026-12-04)
+
+
+### Bug Fixes
+
+* **CBS News:** Hide the sticky banner box on section tabs ([2dde8a1](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/2dde8a175374bcdcdfd8dfa62c8a776b8c964aee))
+
+# [1.3.0-dev.55](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.54...v1.3.0-dev.55) (2026-12-04)
+
+
+### Features
+
+* **Yahoo Finance:** Disable AI removes the daily brief ([c59a655](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c59a655b2e7c915dbcc4edf770343bbaa5ac54fa))
+
+# [1.3.0-dev.54](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.53...v1.3.0-dev.54) (2026-12-04)
+
+
+### Bug Fixes
+
+* **GmsCore support:** Send Credential Manager sign-in to GmsCore when R8 strips its log text ([d39e128](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d39e128ba7457e23499f597169695fe00c45c256))
+
+# [1.3.0-dev.53](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.52...v1.3.0-dev.53) (2026-12-04)
+
+
+### Bug Fixes
+
+* **Netflix:** Target 9.95.0 build 3 and fix Auto-skip and Keep playing in the background ([883109c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/883109ca9ec510ca54f8ebfe64a920bbe4fb8071))
+* **Yahoo Finance:** Target 26.24.0 and fix Skip ads and Hide prompts and pop-ups ([59d0c3f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/59d0c3f10c366e5fbec07e4cb940ce6e2c1f1b9e))
+
+# [1.3.0-dev.52](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.51...v1.3.0-dev.52) (2026-12-04)
+
+
+### Bug Fixes
+
+* testing AP News 6.33 PROD, Disney+ 26.22.0+rc3-2026.12.02, Hulu 6.36.0+19534463-google, NFL 61.0.23, The Daily Wire 3.5.25, theScore 26.17.0, Xfinity 6.16.1-4 ([c2d8607](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c2d860744e234c2ab351a17f247e41a643c190a8))
+* **The Washington Post:** Leave no gaps where feed ads were ([1159cb2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1159cb2cf91fa11ce55514174134e750ee9556c3)), closes [#344](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/344)
+
+# [1.3.0-dev.51](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.50...v1.3.0-dev.51) (2026-12-04)
+
+
+### Features
+
+* **issues:** Label bug reports and enhancement requests by priority ([5cf3f81](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5cf3f8164136013b57b0da434be5bbd467f35b46))
+
+# [1.3.0-dev.50](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.49...v1.3.0-dev.50) (2026-12-04)
+
+
+### Features
+
+* **Reuters:** Add Skip cookies ([49bc399](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/49bc3997b11ba2c896043527a8677a36fecee265))
+
+# [1.3.0-dev.49](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.48...v1.3.0-dev.49) (2026-12-04)
+
+
+### Bug Fixes
+
+* **Reuters:** Keep hidden bottom tabs reachable from the Menu ([4313a22](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4313a2263cf55ce7958d5c7a45ca837094e531ca))
+* **The Business Times:** Remove the Taboola recommendations at the end of articles ([9ef9e46](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9ef9e46b461e2fee99c9dfae2cc6f4818d11d1c8)), closes [#274](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/274)
+* **The Straits Times:** Collapse the Recommended buys shopping widget ([d0de08b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d0de08bac28f67b9d91868bf7fbbc3b063ff8d6e))
+
+
+### Features
+
+* **SCMP:** Hide the subscribe card at the end of locked articles ([a1d9db8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a1d9db82e22fbd2ccf55c607bb49209e5d6c6b36))
+
+# [1.3.0-dev.48](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.47...v1.3.0-dev.48) (2026-12-04)
+
+
+### Features
+
+* **The Business Times:** Add Skip ads and Hide device identifiers ([a26027d](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a26027d9ccd178f6a53f685df0fa652bbbaedd7a)), closes [#274](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/274)
+
+# [1.3.0-dev.47](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.46...v1.3.0-dev.47) (2026-12-04)
+
+
+### Bug Fixes
+
+* **SCMP:** Match the paywall sheet lambda by its field name ([a53b967](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a53b967d8351aec428fd05c0a6652c10f0f32b7b))
+
+# [1.3.0-dev.46](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.45...v1.3.0-dev.46) (2026-12-04)
+
+
+### Bug Fixes
+
+* **Yahoo Finance:** Remove the ad cards in the quote page News tab ([b8cc715](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b8cc7158501d32bd05ae7c2a26de2a9f0df806a3)), closes [#333](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/333)
+
+# [1.3.0-dev.45](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.44...v1.3.0-dev.45) (2026-12-04)
+
+
+### Features
+
+* **BBC: World News & Stories:** skip the privacy screen with Reject all ([51c0999](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/51c0999b06cdb08c87a090df098265677fb7ac20))
+
+# [1.3.0-dev.44](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.43...v1.3.0-dev.44) (2026-12-04)
+
+
+### Bug Fixes
+
+* **aljazeera:** Remove the news live-blog ad between live updates ([85defe5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/85defe5bb985815e3bc15e91182816b01b7184f0))
+
+# [1.3.0-dev.43](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.42...v1.3.0-dev.43) (2026-12-04)
+
+
+### Features
+
+* **The Straits Times:** Hide the Taboola and Recommended buys sections, and blank the subscribe banner ([76db4d3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/76db4d3aad44aea4eb28f10d6faea6ecc4393cd6)), closes [#307](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/307)
+
+# [1.3.0-dev.42](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.41...v1.3.0-dev.42) (2026-12-04)
+
+
+### Bug Fixes
+
+* **amc:** Target AMC+ 3.10.0 for the generic patches ([ba659e9](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ba659e92f95484024d5672c622319bb05383df00)), closes [#312](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/312)
+
+# [1.3.0-dev.41](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.40...v1.3.0-dev.41) (2026-12-04)
+
+
+### Bug Fixes
+
+* **WSJ:** Support 15.14.0 and find Airship's relocated in-app feed ([43b9ab9](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/43b9ab9c22bb0cda7164410c0592bb49d6f84453)), closes [#321](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/321)
+* **Yahoo Finance:** Remove the ad slots above and below the quote page chart ([361e9fa](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/361e9fa8d1297b8d3e5980373579fb64f1dd061a)), closes [#308](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/308)
+
+
+### Features
+
+* **Pluto TV:** add 17.5.0 target ([3c36339](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3c3633952623b7d969aa6f3d81280ad961a728af)), closes [#319](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/319)
+* **SCMP:** Skip the app tracking notice on launch ([b0c571e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b0c571e2cf4fbd077f3e75868481df4e66d6e1c0))
+
+# [1.3.0-dev.40](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.39...v1.3.0-dev.40) (2026-12-03)
+
+
+### Bug Fixes
+
+* **Slickdeals:** Look up the renamed kotlin.Unit field instead of hardcoding INSTANCE ([1bc53ab](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1bc53ab0e1a65c92538318a2618cac77f912494f))
+
+# [1.3.0-dev.39](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.38...v1.3.0-dev.39) (2026-12-03)
+
+
+### Bug Fixes
+
+* testing Fox One 1.28.0, Kanopy 6.33.0, NBA 1.5.0, NewsBreak 26.49.0, Paramount+ 17.5.0, Peacock 7.11.25, The New York Times 12.2.0, Visible 3.0.8 ([ad3f281](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ad3f2815aee8ec280f988b9dbebbe604a9b6446c))
+
+# [1.3.0-dev.38](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.37...v1.3.0-dev.38) (2026-12-03)
+
+
+### Bug Fixes
+
+* **cnn:** keep the user's own mute when masking in-video ads ([ab456a6](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ab456a601878b700066f07396ba30bb2371a4478))
+
+
+### Features
+
+* **cnn:** mask the in-video ads on on-demand clips ([2282a99](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/2282a994216d78b7e438ec30e50c23b519e977ac)), closes [#294](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/294)
+
+# [1.3.0-dev.37](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.36...v1.3.0-dev.37) (2026-12-03)
+
+
+### Features
+
+* **cnn:** add Disable autoplay patch ([15e2c74](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/15e2c745c9a1816bd94c66ef2f91cbb1b41ef394)), closes [#293](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/293)
+
+# [1.3.0-dev.36](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.35...v1.3.0-dev.36) (2026-12-03)
+
+
+### Bug Fixes
+
+* **scmp:** suppress paywall sheet and web template (experimental) ([63405f8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/63405f868dea6f15ceacbfd6485ed1bd5916ee1a))
+
+# [1.3.0-dev.35](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.34...v1.3.0-dev.35) (2026-12-03)
+
+
+### Bug Fixes
+
+* **scmp:** suppress paywall bottom sheet (experimental) ([c9329a9](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c9329a9062546b0d536392bae1252d55ddcd6dd6))
+
+# [1.3.0-dev.34](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.33...v1.3.0-dev.34) (2026-12-03)
+
+
+### Features
+
+* **scmp:** suppress Piano paywall template (experimental) ([f0115bc](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f0115bcd89d19c16103069ed32fab54731a68ccd))
+
+# [1.3.0-dev.33](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.32...v1.3.0-dev.33) (2026-12-03)
+
+
+### Features
+
+* **scmp:** suppress Piano paywall template (experimental) ([93ee86a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/93ee86a9ad6ce3d89965114a03e4b5172e3eda94))
+
+# [1.3.0-dev.32](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.31...v1.3.0-dev.32) (2026-12-02)
+
+
+### Features
+
+* **gowish:** add 9.3.8 target and record signing certificate ([7465c10](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7465c10ebb90992e149480df8a613bfe8989d90e))
+
+# [1.3.0-dev.31](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.30...v1.3.0-dev.31) (2026-12-02)
+
+
+### Bug Fixes
+
+* testing NewsBreak 26.46.2, Recreation.gov 2.2.70, Starz 6.12.3, Substack 3.16.0, Tubi 10.48.0, Yahoo News 101.0.0 ([5aa024e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5aa024e099079138e116d7a5d8fd57fa59b4b927))
+
+# [1.3.0-dev.30](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.29...v1.3.0-dev.30) (2026-12-02)
+
+
+### Features
+
+* **apnews:** add Skip ad personalization patch ([a934c95](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a934c95ebd528e772366bc6c5f25fa391173407d))
+
+# [1.3.0-dev.29](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.28...v1.3.0-dev.29) (2026-12-02)
+
+
+### Bug Fixes
+
+* **all:** Spoof signature no longer recurses into itself (StackOverflow) ([0fd432e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0fd432e319f4bfe884d657c4a77c1ec5f2c0a060))
+
+# [1.3.0-dev.28](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.27...v1.3.0-dev.28) (2026-12-02)
+
+
+### Bug Fixes
+
+* **Bumble, Hinge:** bundle extension in analytics patches; register apps ([58262eb](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/58262ebac8a5fb0d287a6232e3ee5d3fc2e8b490)), closes [#277](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/277)
+
+
+### Features
+
+* **Bumble, Hinge:** add privacy patches, Bumble ad removal, Hinge GmsCore support ([8181763](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8181763072b25f10f4f25c6dd0cf4011ec04e5ba))
+
+# [1.3.0-dev.27](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.26...v1.3.0-dev.27) (2026-12-02)
+
+
+### Bug Fixes
+
+* **all:** address Codex review on Spoof signature ([00d7eb3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/00d7eb3f05dced28bde1f40e6e646f3bc8e77a76))
+* **all:** address second Codex review on Spoof signature ([31f9469](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/31f9469ef5fb5078fc801b6adea9fab42c947bcd))
+* **all:** address third Codex review on Spoof signature ([bc4b91b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/bc4b91be25df8404fb51b4492f52cd77873a0ef8))
+
+
+### Features
+
+* **all:** add universal "Spoof signature" patch ([e852bc0](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/e852bc0607e7291c95228852b194238f691953d9))
+
+# [1.3.0-dev.26](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.25...v1.3.0-dev.26) (2026-12-02)
+
+
+### Bug Fixes
+
+* **Visible:** target the Play versionCode for 3.0.7 ([57619f8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/57619f85a14a8fedcb3c8851b9bf421d1e2b4ca7))
+
+# [1.3.0-dev.25](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.24...v1.3.0-dev.25) (2026-12-02)
+
+
+### Bug Fixes
+
+* **Viki:** target the Play versionCode for 26.23.0 ([3282eaa](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3282eaa0c0555d42c827ebf3229273c1677b4632))
+
+# [1.3.0-dev.24](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.23...v1.3.0-dev.24) (2026-12-02)
+
+
+### Features
+
+* **Apple TV:** add Force highest quality ([38a89e3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/38a89e340d36c0d1f6ce98f4e219ada33c1551e6))
+* **MLB:** add Force highest quality patch ([7f8b023](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7f8b0231bc31d91e9820f2d0b79eb2fe0d26512a))
+* **NBA:** add Force highest quality ([1fb7d0e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1fb7d0ece2d4fe3b9e0463d783c4d6f668cdd957))
+* **Pluto TV:** add Force highest quality patch ([686fb19](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/686fb19d9d283b8c06a5d7ee4c26b6b69f091f15))
+* **Viki:** add Force highest quality ([053c957](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/053c95746c81fd205650b69e34a2e6a8915860e7))
+
+# [1.3.0-dev.23](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.22...v1.3.0-dev.23) (2026-12-02)
+
+
+### Bug Fixes
+
+* **Paramount+:** lift self-imposed bitrate cap in Force highest quality ([3da12b8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3da12b80477cfd1318ae854498bf644664ae48fd))
+
+# [1.3.0-dev.22](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.21...v1.3.0-dev.22) (2026-12-01)
+
+
+### Bug Fixes
+
+* **release:** hold back semantic-release major bumps in Dependabot ([4b725a3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4b725a3dfeef710192122bf070735aa17b521bf8))
+* **release:** pin semantic-release to ^25 ([7764bb6](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7764bb609802d094729c8996d8598dcd6fe655c5))
+* **release:** use the correct Dependabot semver-major ignore type ([5826942](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5826942577902520fe9dfd7205723bf545918b60))
+
+
+### Features
+
+* **yonhap:** add Skip cookies patch ([aef302f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/aef302f085d0d1d15598921d402292eb342c22d0))
+
+# [1.3.0-dev.21](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.20...v1.3.0-dev.21) (2026-12-01)
+
+
+### Bug Fixes
+
+* **Privacy:** never connect directly when the proxy fails ([aeab247](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/aeab24708b7047db37c2958accca141ed7686276))
+* **Zedge:** compile the entitlement patch against the current Fingerprint API ([d8eb441](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d8eb441b091a923f822fe0ae6608f250f3c377f1))
+
+# [1.3.0-dev.20](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.19...v1.3.0-dev.20) (2026-12-01)
+
+
+### Features
+
+* **CNA:** add Hide games patch ([6d5012d](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/6d5012de4e981fe1719a542174c750302c913fb1)), closes [#251](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/251)
+
+# [1.3.0-dev.19](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.18...v1.3.0-dev.19) (2026-12-01)
+
+
+### Features
+
+* **Zedge:** add PairIP bypass and Skip ads, Block analytics, Hide device identifiers ([5e3de0d](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5e3de0dc27eda80baec3dfafd8ec347eeed80e0b))
+
+# [1.3.0-dev.18](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.17...v1.3.0-dev.18) (2026-12-01)
+
+
+### Bug Fixes
+
+* **Zedge:** port Unlock Zedge Plus to the Morphe patcher API ([04e238f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/04e238fa2793e361377846869499ce817045b701))
+
+# [1.3.0-dev.17](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.16...v1.3.0-dev.17) (2026-12-01)
+
+
+### Features
+
+* **Netflix:** experimental Skip ads patch ([440190a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/440190a1e1c4f7cea34df4d8531f56b3ae661721))
+
+# [1.3.0-dev.16](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.15...v1.3.0-dev.16) (2026-12-01)
+
+
+### Bug Fixes
+
+* **CNA:** collapse leftover ad slots on 4.5.2 ([4bf86d5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4bf86d5f6b522d587274386f84a1478e2cf9d00f)), closes [#244](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/244)
+* **Privacy:** keep blocked hosts off the proxy ([8703435](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8703435e0f776bb2dede32ea01510ab39a87dd41))
+
+# [1.3.0-dev.15](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.14...v1.3.0-dev.15) (2026-12-01)
+
+
+### Bug Fixes
+
+* **Netflix:** target 9.94.0 build 2 and make four patches version-resilient ([9e41052](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9e410520e7befb74a7798dc13f7fd8cb0660164b))
+
+# [1.3.0-dev.14](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.13...v1.3.0-dev.14) (2026-12-01)
+
+
+### Bug Fixes
+
+* testing DrawNames 1.81.27 ([8fbeae3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8fbeae32fbfecfc6e41e44147b0b09e48235ea00))
+
+
+### Features
+
+* **Libby:** add Volume buttons turn pages ([6e4c5a0](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/6e4c5a0a6bf047156057c381eee2cd065148e5bc))
+
+# [1.3.0-dev.13](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.12...v1.3.0-dev.13) (2026-12-01)
+
+
+### Bug Fixes
+
+* **Prime Video:** apply Disable AI on 3.0.483.1847 ([ee18cf9](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ee18cf91165f152092f8e5dbf18d7b33b029c2f2))
+
+# [1.3.0-dev.12](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.11...v1.3.0-dev.12) (2026-12-01)
+
+
+### Bug Fixes
+
+* Retry the request-match comment if it fails ([7cced8b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7cced8b1a2923e5f578c95661efcce594c99fc96))
+
+
+### Features
+
+* Add a community requests check against the feed ([14a4965](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/14a496528230a8fc5e75104038634125f65357cd))
+
+# [1.3.0-dev.11](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.10...v1.3.0-dev.11) (2026-12-01)
+
+
+### Bug Fixes
+
+* **Plex:** remove the beta label from 2026.23.1 ([c450230](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c450230c5a2e22c6e80a2301f3223e8b9b26303d))
+
+# [1.3.0-dev.10](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.9...v1.3.0-dev.10) (2026-12-01)
+
+
+### Bug Fixes
+
+* testing Plex 2026.23.1, South China Morning Post 7.2.10 ([e8e04fd](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/e8e04fdb719b2f5aacdb0ab48df938144ea7786e))
+
+# [1.3.0-dev.9](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.8...v1.3.0-dev.9) (2026-11-30)
+
+
+### Bug Fixes
+
+* **CBS News:** keep the root-check bypass on mount installs ([cb384fd](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/cb384fd3c2411af1c1228aa45a0ceb9d9d19256b))
+* **GoWish:** block trackers at the DNS layer too ([5ebafb1](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5ebafb13eceb13a185e5bfbafe6d6232cc1b40cf))
+* make Pairip and signature boot patches mandatory ([c21f434](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c21f434dc8ef2b6d6402103b2d5760a30f4e67ef))
+* **Netflix:** make Bypass tamper protection mandatory ([3349ebe](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3349ebe57a9235cd0c517ad0ae228dc831f1c839))
+
+
+### Features
+
+* **Beta Maniac, GoWish:** GmsCore support and Beta Maniac Pairip bypass ([6ea34ad](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/6ea34adb51d4826c0ea6f31ce2b2f5fc21886ab6))
+* **DrawNames:** strip affiliate links from gift finder and webshop redirects ([11c22bb](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/11c22bb8e06c47901886d047933e59316fe75cd4))
+* **FreeDrama:** add GmsCore support ([1d5169f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1d5169f54c9c97642e8554fa047be45d00b4a937))
+* **Libby:** add Block analytics & tracking ([f704b6f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f704b6fddd3989b978de2d6b2e146a14746c4e20))
+
+# [1.3.0-dev.8](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.7...v1.3.0-dev.8) (2026-11-29)
+
+
+### Bug Fixes
+
+* testing Al Jazeera 12.3.0, Prime Video 3.0.482.2447 ([6fd5d06](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/6fd5d06860f436346dc4e5c0e842b8586623183e))
+
+# [1.3.0-dev.7](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.6...v1.3.0-dev.7) (2026-11-29)
+
+
+### Features
+
+* **FreeDrama:** add the app with a static Pairip VM bypass ([399235f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/399235f36da8294fe7acad60d7490282688ceb17))
+
+# [1.3.0-dev.6](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.5...v1.3.0-dev.6) (2026-11-29)
+
+
+### Features
+
+* **Tubi:** support 10.46.1 and drop the phone-build labels ([217f96b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/217f96b885a2c47f0d88293a2722795cfb781c7a))
+
+# [1.3.0-dev.5](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.4...v1.3.0-dev.5) (2026-11-29)
+
+
+### Bug Fixes
+
+* **Netflix:** drop the 9.93.0 build 7 beta target ([359e966](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/359e966467ebf65bb288cdeaadaf477a202c278d))
+
+# [1.3.0-dev.4](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.3...v1.3.0-dev.4) (2026-11-29)
+
+
+### Features
+
+* **news:** add CNA Skip ads, route The Straits Times through the proxy, and fix Application detection ([f0e58fe](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f0e58fe3303cfe2c2fe59b8b70b7ed4139cab621))
+
+# [1.3.0-dev.3](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-11-29)
+
+
+### Features
+
+* **DrawNames:** add the app with GmsCore support and block analytics ([7c8f0e6](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7c8f0e655bbf6c3d5e266d3cd1c3ab06ae29674a))
+* **GoWish:** add the app with a Block analytics & tracking patch ([d5d93e6](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d5d93e6208d3808b61834a113d21973776b425a0))
+
+# [1.3.0-dev.2](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.1...v1.3.0-dev.2) (2026-11-29)
 
 
 ### Bug Fixes
@@ -10,6 +456,13 @@
 * **CNA:** support 4.5.2 ([c16e66e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c16e66e5f50883194774407080c33993cae75e33))
 * **The Straits Times:** remove the full-screen ad shown on launch ([f29de1c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f29de1c37291167d7298c4fb70c9ccf44693c50b))
 * **The Straits Times:** support 11.11.0 ([1c4c47e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1c4c47e47c07ee52f0e78864debca63e3d5d34be))
+
+# [1.3.0-dev.1](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.2.0...v1.3.0-dev.1) (2026-11-28)
+
+
+### Features
+
+* **release:** Begin the 1.3.0 dev line ([b1651c3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b1651c3f36b7b381da451d69000c979019fa046c))
 
 # [1.2.0](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.1.2...v1.2.0) (2026-11-28)
 

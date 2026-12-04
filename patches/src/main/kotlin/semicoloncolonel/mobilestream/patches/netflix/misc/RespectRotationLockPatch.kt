@@ -55,8 +55,8 @@ private fun Instruction.orientationCall(): OrientationCall? {
 @Suppress("unused")
 val respectRotationLockPatch = bytecodePatch(
     name = "Respect rotation lock",
-    description = "Keeps the player on one side of landscape while auto-rotate is off. Without it, " +
-        "Netflix turns the video upside down when you turn the phone, even with rotation locked.",
+    description = "Stops the player from flipping upside down when you rotate the phone with " +
+        "auto-rotate off.",
     default = false,
 ) {
     category("Playback")

@@ -58,10 +58,14 @@ import semicoloncolonel.mobilestream.patches.whitehouse.shared.Constants as Whit
 import semicoloncolonel.mobilestream.patches.recgov.shared.Constants as RecGov
 import semicoloncolonel.mobilestream.patches.nfg.shared.Constants as Nfg
 import semicoloncolonel.mobilestream.patches.reuters.shared.Constants as Reuters
+import semicoloncolonel.mobilestream.patches.zedge.shared.Constants as Zedge
+import semicoloncolonel.mobilestream.patches.bumble.shared.Constants as Bumble
+import semicoloncolonel.mobilestream.patches.hinge.shared.Constants as Hinge
 import semicoloncolonel.mobilestream.patches.nhkworld.shared.Constants as NhkWorld
 import semicoloncolonel.mobilestream.patches.nikkeiasia.shared.Constants as NikkeiAsia
 import semicoloncolonel.mobilestream.patches.aljazeera.shared.Constants as AlJazeera
 import semicoloncolonel.mobilestream.patches.scmp.shared.Constants as Scmp
+import semicoloncolonel.mobilestream.patches.businesstimes.shared.Constants as BusinessTimes
 import semicoloncolonel.mobilestream.patches.bbcnews.shared.Constants as BbcNews
 import semicoloncolonel.mobilestream.patches.tubi.shared.Constants as Tubi
 import semicoloncolonel.mobilestream.patches.viki.shared.Constants as Viki
@@ -284,7 +288,7 @@ val hideDeviceIdentifiersPatch: BytecodePatch = bytecodePatch(
     default = false,
 ) {
     category("Privacy")
-    compatibleWith(Tubi.COMPATIBILITY, Viki.COMPATIBILITY, Disney.COMPATIBILITY, Hulu.COMPATIBILITY, Pluto.COMPATIBILITY, Paramount.COMPATIBILITY, HboMax.COMPATIBILITY, HboMax.STREAM_COMPATIBILITY, Peacock.COMPATIBILITY, PrimeVideo.COMPATIBILITY, Mgm.COMPATIBILITY, FoxOne.COMPATIBILITY, NyTimes.COMPATIBILITY, WashingtonPost.COMPATIBILITY, Wsj.COMPATIBILITY, Amc.COMPATIBILITY, Starz.COMPATIBILITY, Pbs.COMPATIBILITY, FoxNews.COMPATIBILITY, MsNow.COMPATIBILITY, Cnn.COMPATIBILITY, Espn.COMPATIBILITY, Nfl.COMPATIBILITY, Nba.COMPATIBILITY, Fandango.COMPATIBILITY, MoviesAnywhere.COMPATIBILITY, CbsNews.COMPATIBILITY, NbcNews.COMPATIBILITY, FoxLocal.COMPATIBILITY, AbcNews.COMPATIBILITY, Moviebase.COMPATIBILITY, TMobilePlay.COMPATIBILITY, JustWatch.COMPATIBILITY, Mint.COMPATIBILITY, Xfinity.COMPATIBILITY, Att.COMPATIBILITY, Verizon.COMPATIBILITY, Visible.COMPATIBILITY, WhiteHouse.COMPATIBILITY, Nps.COMPATIBILITY, Fema.COMPATIBILITY, RecGov.COMPATIBILITY, *SHOPPING_APPS, AppleTv.COMPATIBILITY, Xumo.COMPATIBILITY, Mlb.COMPATIBILITY, Npr.COMPATIBILITY, ApNews.COMPATIBILITY, NewsBreak.COMPATIBILITY, Shudder.COMPATIBILITY, SundanceNow.COMPATIBILITY, TheScore.COMPATIBILITY, Substack.COMPATIBILITY, Cspan.COMPATIBILITY, NewsNation.COMPATIBILITY, DailyWire.COMPATIBILITY, UsaToday.COMPATIBILITY, TruthSocial.COMPATIBILITY, SettingsHome.COMPATIBILITY, Netflix.COMPATIBILITY, Nfg.COMPATIBILITY, Reuters.COMPATIBILITY, BbcNews.COMPATIBILITY, NhkWorld.COMPATIBILITY, NikkeiAsia.COMPATIBILITY, AlJazeera.COMPATIBILITY, Scmp.COMPATIBILITY)
+    compatibleWith(Tubi.COMPATIBILITY, Viki.COMPATIBILITY, Disney.COMPATIBILITY, Hulu.COMPATIBILITY, Pluto.COMPATIBILITY, Paramount.COMPATIBILITY, HboMax.COMPATIBILITY, HboMax.STREAM_COMPATIBILITY, Peacock.COMPATIBILITY, PrimeVideo.COMPATIBILITY, Mgm.COMPATIBILITY, FoxOne.COMPATIBILITY, NyTimes.COMPATIBILITY, WashingtonPost.COMPATIBILITY, Wsj.COMPATIBILITY, Amc.COMPATIBILITY, Starz.COMPATIBILITY, Pbs.COMPATIBILITY, FoxNews.COMPATIBILITY, MsNow.COMPATIBILITY, Cnn.COMPATIBILITY, Espn.COMPATIBILITY, Nfl.COMPATIBILITY, Nba.COMPATIBILITY, Fandango.COMPATIBILITY, MoviesAnywhere.COMPATIBILITY, CbsNews.COMPATIBILITY, NbcNews.COMPATIBILITY, FoxLocal.COMPATIBILITY, AbcNews.COMPATIBILITY, Moviebase.COMPATIBILITY, TMobilePlay.COMPATIBILITY, JustWatch.COMPATIBILITY, Mint.COMPATIBILITY, Xfinity.COMPATIBILITY, Att.COMPATIBILITY, Verizon.COMPATIBILITY, Visible.COMPATIBILITY, WhiteHouse.COMPATIBILITY, Nps.COMPATIBILITY, Fema.COMPATIBILITY, RecGov.COMPATIBILITY, *SHOPPING_APPS, AppleTv.COMPATIBILITY, Xumo.COMPATIBILITY, Mlb.COMPATIBILITY, Npr.COMPATIBILITY, ApNews.COMPATIBILITY, NewsBreak.COMPATIBILITY, Shudder.COMPATIBILITY, SundanceNow.COMPATIBILITY, TheScore.COMPATIBILITY, Substack.COMPATIBILITY, Cspan.COMPATIBILITY, NewsNation.COMPATIBILITY, DailyWire.COMPATIBILITY, UsaToday.COMPATIBILITY, TruthSocial.COMPATIBILITY, SettingsHome.COMPATIBILITY, Netflix.COMPATIBILITY, Nfg.COMPATIBILITY, Reuters.COMPATIBILITY, BbcNews.COMPATIBILITY, NhkWorld.COMPATIBILITY, NikkeiAsia.COMPATIBILITY, AlJazeera.COMPATIBILITY, Scmp.COMPATIBILITY, BusinessTimes.COMPATIBILITY, Zedge.COMPATIBILITY, Bumble.COMPATIBILITY, Hinge.COMPATIBILITY)
 
     dependsOn(deviceIdentifiersManifestPatch)
 

@@ -13,6 +13,7 @@
     public static boolean keepBraze();
     public static boolean blockResumeTracking();
     public static boolean incognitoReading();
+    public static boolean blocksAtDns();
     public static *** openConnection(java.net.URL);
     public static java.net.InetAddress[] lookup(java.lang.String);
     public static void install(okhttp3.OkHttpClient$Builder);
@@ -181,6 +182,12 @@
 # injected smali in the bottom bar's view model.
 -keep class semicoloncolonel.mobilestream.extension.washingtonpost.AskTabFilter { public static *; }
 
+# CNA — "Hide games". hide() is called only from injected smali in each
+# in-article game-card view holder's bind method (invoke-static).
+-keep class semicoloncolonel.mobilestream.extension.cna.GameCardHider {
+    public static void hide(android.view.View);
+}
+
 # CBS News — "Skip ads". hide() is called only from injected smali in
 # StickyBannerAds.startAdRequest.
 -keep class semicoloncolonel.mobilestream.extension.cbsnews.StickyBannerHider { public static *; }
@@ -192,6 +199,10 @@
 # ABC News — "Mask live ad breaks". Called only from injected smali in
 # BreakEventProcessor and ComponentActivity.onCreate.
 -keep class semicoloncolonel.mobilestream.extension.abcnews.LiveBreakMask { public static *; }
+
+# CNN — "Mask in-video ads". onState() is called only from injected smali in
+# BoltUIVideoOverlay.setState and UIVideoOverlay.setState.
+-keep class semicoloncolonel.mobilestream.extension.cnn.BoltAdMask { public static *; }
 
 # Moviebase — "Hide Premium upsell". isAutomatic() is called only from injected
 # smali in the Premium screen opener.
@@ -433,3 +444,22 @@
     public static void recordLevel(java.lang.Object);
     public static java.lang.String renewUrl();
 }
+
+# Libby — "Volume buttons turn pages". onKeyDown() is called only from injected
+# smali in Activity_Main.
+-keep class semicoloncolonel.mobilestream.extension.libby.VolumePageTurner { public static *; }
+
+# Universal "Spoof signature". The patch names this class as the app's
+# Application superclass (so its static initializer runs at app start) and
+# overwrites targetPackageName() and certificateBase64(), so R8 must keep the
+# class, its static block, and those methods, and not fold their results.
+-keep class semicoloncolonel.mobilestream.extension.shared.misc.SpoofSignature { *; }
+
+# The Straits Times — "Hide article sections" and "Hide subscribe banner".
+# Called only from injected smali in the Flutter WebView plugins.
+-keep class semicoloncolonel.mobilestream.extension.straitstimes.ArticleSections { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.businesstimes.ArticleBanners { public static *; }
+
+# Reuters "Skip cookies". Called only from injected smali in the OneTrust
+# React Native module.
+-keep class semicoloncolonel.mobilestream.extension.reuters.OneTrustConsent { public static *; }

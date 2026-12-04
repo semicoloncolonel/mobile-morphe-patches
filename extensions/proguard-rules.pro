@@ -454,3 +454,7 @@
 # overwrites targetPackageName() and certificateBase64(), so R8 must keep the
 # class, its static block, and those methods, and not fold their results.
 -keep class semicoloncolonel.mobilestream.extension.shared.misc.SpoofSignature { *; }
+
+# The Straits Times — "Hide article sections" and "Hide subscribe banner".
+# Called only from injected smali in the Flutter WebView plugins.
+-keep class semicoloncolonel.mobilestream.extension.straitstimes.ArticleSections { public static *; }

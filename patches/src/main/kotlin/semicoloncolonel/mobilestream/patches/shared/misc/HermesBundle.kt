@@ -421,6 +421,66 @@ internal class HermesBundle(private val bytes: ByteArray) {
         byteArrayOf(0x93.toByte(), label.toByte(), 0x93.toByte(), label.toByte()).copyInto(bytes, put)
     }
 
+    /**
+     * Hides the button of the React Navigation bottom tab [tab] in the one
+     * function named [function] that loads every string in [using] (the
+     * component that lists the Tab.Screen elements), while its route stays
+     * registered, so other screens can still navigate to it. Bytecode version
+     * 96 only.
+     *
+     * Each screen's options get a label closure:
+     *
+     *   CreateClosure  rX, rEnv, <tabBarLabel>     64 rX rEnv <fid u16>
+     *   PutNewOwnById  rO, rX, "tabBarLabel"       40 rO rX <id u16>
+     *
+     * The closure becomes one of a function in the same component that only
+     * returns null (LoadConstNull r0; Ret r0), and it is stored as
+     * tabBarButton, so the tab bar renders nothing for the tab. The tab's
+     * label closure is the one that loads [tab]. When the screen already sets
+     * tabBarButton, that store becomes the tabBarLabel store, so each key is
+     * still stored once.
+     */
+    fun hideTabButton(function: String, using: List<String>, tab: String) {
+        if (version != 96) throw PatchException("Expected Hermes bytecode version 96, found $version")
+        val target = single(function, using)
+        val start = target.offset
+        val end = target.offset + target.size
+        val labelKey = stringId("tabBarLabel")
+        val buttonKey = stringId("tabBarButton")
+        val tabId = stringId(tab)
+        fun u16(at: Int) = u8(at) or (u8(at + 1) shl 8)
+        fun closure(at: Int) = functions.getOrNull(u16(at + 3))
+        fun isClosure(at: Int) = u8(at) == 0x64 && closure(at) != null
+
+        val labels = (start..end - 10).filter { at ->
+            isClosure(at) && u8(at + 5) == 0x40 && u8(at + 7) == u8(at + 1) && u16(at + 8) == labelKey
+        }
+        val site = labels.filter { closure(it)!!.name == "tabBarLabel" && closure(it)!!.mentions(tabId) }.singleOrNull()
+            ?: throw PatchException("Hermes tab \"$tab\" in $function: expected 1 tabBarLabel closure")
+        // Closures stored right away, as headerRight: () => null is.
+        val stored = (start..end - 10).filter { at -> isClosure(at) && u8(at + 5) == 0x40 && u8(at + 7) == u8(at + 1) }
+        val nullFunctions = stored.map { u16(it + 3) }.distinct().filter { id ->
+            val f = functions[id]
+            f.size == 4 && u8(f.offset) == 0x77 && u8(f.offset + 1) == 0 && u8(f.offset + 2) == 0x5C && u8(f.offset + 3) == 0
+        }
+        val nullFunction = nullFunctions.firstOrNull()
+            ?: throw PatchException("Hermes tab \"$tab\" in $function: no null-returning closure found")
+
+        // A tabBarButton the screen already sets, after the previous label.
+        val options = u8(site + 6)
+        val from = labels.filter { it < site }.maxOrNull() ?: start
+        (from until site).firstOrNull { at ->
+            u8(at) == 0x40 && u8(at + 1) == options && u16(at + 3) == buttonKey
+        }?.let { at ->
+            bytes[at + 3] = (labelKey and 0xFF).toByte()
+            bytes[at + 4] = (labelKey ushr 8).toByte()
+        }
+        bytes[site + 3] = (nullFunction and 0xFF).toByte()
+        bytes[site + 4] = (nullFunction ushr 8).toByte()
+        bytes[site + 8] = (buttonKey and 0xFF).toByte()
+        bytes[site + 9] = (buttonKey ushr 8).toByte()
+    }
+
     private fun patch(function: Function, name: String, value: Value) {
         if (function.size < 4 || function.frameSize < 1) {
             throw PatchException("Hermes function $name is too small to patch")

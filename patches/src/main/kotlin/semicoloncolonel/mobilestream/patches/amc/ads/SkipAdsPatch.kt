@@ -16,7 +16,7 @@ val skipAdsPatch = bytecodePatch(
     description = "Removes the ad breaks in AMC+ videos, including the interactive ads.",
 ) {
     category("Ads")
-    compatibleWith(Constants.COMPATIBILITY)
+    compatibleWith(Constants.LEGACY_COMPATIBILITY)
 
     execute {
         SetVideoToPlayerFingerprint.method.addInstructions(

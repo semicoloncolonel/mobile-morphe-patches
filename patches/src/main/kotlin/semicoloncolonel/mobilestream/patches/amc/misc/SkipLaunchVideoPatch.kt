@@ -53,7 +53,7 @@ val skipLaunchVideoPatch = bytecodePatch(
     description = "Opens the app without the AMC+ logo video.",
 ) {
     category("Playback")
-    compatibleWith(Constants.COMPATIBILITY)
+    compatibleWith(Constants.LEGACY_COMPATIBILITY)
 
     execute {
         val complete = SplashVideoCompleteFingerprint.method

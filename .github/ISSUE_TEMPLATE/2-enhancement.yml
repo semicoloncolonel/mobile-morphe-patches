@@ -237,6 +237,18 @@ body:
         - "Not sure"
     validations:
       required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of change
+      description: Pick the one that fits best. Privacy, security, and usability come first, and cosmetic changes are handled when time allows.
+      options:
+        - "Privacy or security"
+        - "Usability, such as something that is hard to use or reach"
+        - "A new option or a change to how a patch behaves"
+        - "Layout, spacing, or another cosmetic change"
+    validations:
+      required: true
   - type: textarea
     id: description
     attributes:

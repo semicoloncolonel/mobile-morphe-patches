@@ -303,6 +303,20 @@ body:
         - Other (name it in the description)
     validations:
       required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      description: Pick the one that fits best. Problems that stop the app from working come first, and cosmetic problems are handled when time allows.
+      options:
+        - "A patch fails to apply, or Morphe Manager does not accept the app"
+        - "The patched app will not install, open, play, or sign in, or it crashes"
+        - "A privacy or security problem"
+        - "A feature of the app or a patch does not work"
+        - "An ad, prompt, or tracker still shows"
+        - "An empty space or another cosmetic problem"
+    validations:
+      required: true
   - type: textarea
     id: description
     attributes:

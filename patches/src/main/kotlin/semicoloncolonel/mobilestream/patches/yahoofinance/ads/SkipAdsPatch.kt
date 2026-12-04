@@ -12,6 +12,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstructio
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.yahoofinance.shared.Constants
 import semicoloncolonel.mobilestream.patches.yahoofinance.shared.methodByShape
@@ -69,6 +70,20 @@ import semicoloncolonel.mobilestream.patches.yahoofinance.shared.onArticlePageFi
 // added. R8 renames these classes, so they are found by the QuoteTabElement
 // value their constructors pass: TOP_CENTER_AD for the top center ad module,
 // and SUMMARY_PENCIL_AD for the pencil ad module's subclass.
+//
+// The quote page's News tab is a news stream with ad positions in it. For each
+// position the page asks the stream ad loader (b(int) in the ads package)
+// for an ad, and drew a card labelled AD that kept loading. The loader gives
+// users of Yahoo Finance Plus without ads an empty result, which adds no row.
+// It now gives that result to everyone. The empty result is the first ads
+// model class b(int) creates.
+//
+// The same stream also has Sponsored Moments ad rows (a class in stream/model
+// with s(FrameLayout, ad view) and v(Context, FrameLayout, Pair)). While the ad
+// loads, v draws a large empty placeholder, and with the fetcher off the ad
+// never arrives. s with no ad view collapses the row to nothing, which is how
+// the app handles a missing ad. s now always runs with no ad view, and v calls
+// it instead of drawing the placeholder.
 //
 // With the ad gone, the 45dp spacer above "Your most actives" (the section
 // header after the ad, home/news/compose/j) left a wide empty band. It is now
@@ -144,6 +159,9 @@ internal object MostActivesHeaderFingerprint : Fingerprint(
     },
 )
 
+private const val FRAME_LAYOUT = "Landroid/widget/FrameLayout;"
+private const val SM_UI = "Lcom/oath/mobile/ads/sponsoredmoments/ui/"
+private const val STREAM_AD_MODELS = "${FINANCE}ads/model/"
 private const val QUOTE_MODEL = "${FINANCE}quote/model/"
 private const val QUOTE_TAB_ELEMENT = "${QUOTE_MODEL}QuoteTabElement;"
 
@@ -283,6 +301,45 @@ val skipAdsPatch = bytecodePatch(
                 """,
             )
         }
+
+        // The stream ad loader answers every ad position with its empty result.
+        methodByShape("${FINANCE}ads/", "b", listOf("I"), STREAM_AD_MODELS).apply {
+            val noAd = implementation!!.instructions.firstNotNullOfOrNull { instruction ->
+                if (instruction.opcode != Opcode.NEW_INSTANCE) return@firstNotNullOfOrNull null
+                ((instruction as ReferenceInstruction).reference as TypeReference).type
+                    .takeIf { STREAM_AD_MODELS.fitsDirectly(it) }
+            } ?: throw PatchException("Stream ad loader: empty result not found")
+            addInstructions(
+                0,
+                """
+                    new-instance v0, $noAd
+                    invoke-direct { v0 }, $noAd-><init>()V
+                    return-object v0
+                """,
+            )
+        }
+
+        // The Sponsored Moments rows in the quote News tab collapse instead of
+        // waiting for an ad.
+        val placeholder = methodByShape(
+            "${FINANCE}stream/model/", "v",
+            listOf("Landroid/content/Context;", FRAME_LAYOUT, "Lkotlin/Pair;"), "V",
+        )
+        val showAd = mutableClassDefBy(placeholder.definingClass).methods.singleOrNull { method ->
+            method.name == "s" && method.returnType == "V" &&
+                method.parameterTypes.map { it.toString() }.let {
+                    it.size == 2 && it[0] == FRAME_LAYOUT && SM_UI.fitsDirectly(it[1])
+                }
+        } ?: throw PatchException("Sponsored Moments stream row: s not found")
+        showAd.addInstructions(0, "const/4 p2, 0x0")
+        placeholder.addInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                invoke-virtual { p0, p2, v0 }, ${showAd.definingClass}->s($FRAME_LAYOUT${showAd.parameterTypes[1]})V
+                return-void
+            """,
+        )
 
         MostActivesHeaderFingerprint.method.apply {
             val index = implementation!!.instructions.indexOfFirst {

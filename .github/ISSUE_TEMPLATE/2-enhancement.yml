@@ -36,7 +36,7 @@ body:
           required: true
         - label: "The patch works. This request asks it to do more, and it is not a report of something that does not work."
           required: true
-        - label: "I understand that a small empty space left where an ad was removed is cosmetic, is fixed when time allows, and that [pull requests](https://github.com/semicoloncolonel/mobile-morphe-patches/pulls) are welcome."
+        - label: "I understand that cosmetic changes and small tweaks are low priority, and that usability, stability, security, and other critical features come first."
           required: true
   - type: dropdown
     id: app

@@ -13,6 +13,7 @@ import semicoloncolonel.mobilestream.patches.cspan.shared.Constants as Cspan
 import semicoloncolonel.mobilestream.patches.dailywire.shared.Constants as DailyWire
 import semicoloncolonel.mobilestream.patches.foxlocal.shared.Constants as FoxLocal
 import semicoloncolonel.mobilestream.patches.foxnews.shared.Constants as FoxNews
+import semicoloncolonel.mobilestream.patches.medscape.shared.Constants as Medscape
 import semicoloncolonel.mobilestream.patches.msnow.shared.Constants as MsNow
 import semicoloncolonel.mobilestream.patches.nbcnews.shared.Constants as NbcNews
 import semicoloncolonel.mobilestream.patches.newsbreak.shared.Constants as NewsBreak
@@ -27,6 +28,7 @@ import semicoloncolonel.mobilestream.patches.straitstimes.shared.Constants as St
 import semicoloncolonel.mobilestream.patches.substack.shared.Constants as Substack
 import semicoloncolonel.mobilestream.patches.usatoday.shared.Constants as UsaToday
 import semicoloncolonel.mobilestream.patches.washingtonpost.shared.Constants as WashingtonPost
+import semicoloncolonel.mobilestream.patches.webmd.shared.Constants as WebMd
 import semicoloncolonel.mobilestream.patches.thescore.shared.Constants as TheScore
 import semicoloncolonel.mobilestream.patches.wsj.shared.Constants as Wsj
 import semicoloncolonel.mobilestream.patches.yahoofinance.shared.Constants as YahooFinance
@@ -50,6 +52,7 @@ internal val NEWS_APPS = arrayOf(
     Cspan.COMPATIBILITY,
     FoxLocal.COMPATIBILITY,
     FoxNews.COMPATIBILITY,
+    Medscape.COMPATIBILITY,
     MsNow.COMPATIBILITY,
     NbcNews.COMPATIBILITY,
     NewsBreak.COMPATIBILITY,
@@ -67,6 +70,7 @@ internal val NEWS_APPS = arrayOf(
     Wsj.COMPATIBILITY,
     WashingtonPost.COMPATIBILITY,
     UsaToday.COMPATIBILITY,
+    WebMd.COMPATIBILITY,
     YahooFinance.COMPATIBILITY,
     YahooNews.COMPATIBILITY,
     Yonhap.COMPATIBILITY,

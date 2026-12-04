@@ -127,6 +127,9 @@
   "com.lowes.android": [
     "19ff963156e7914501c6f87b9281ac85d7ede06b6953abbf45fdc396103adc08"
   ],
+  "com.medscape.android": [
+    "6a6669d6a9a79392ecb32ddd45646b5fe087e49e69bf3a3704d337cd0e1abab9"
+  ],
   "com.meetrixonline.drawnames": [
     "feb79a637cb8b606e318f9f7e2329bef18d8185a46ae9b034ce6ca2d7e6e3a54"
   ],
@@ -230,6 +233,9 @@
   ],
   "com.wbd.stream": [
     "619cbb027b715560b843d15a5599f900485af1cd4294097811a77609bc8273a8"
+  ],
+  "com.webmd.android": [
+    "6a6669d6a9a79392ecb32ddd45646b5fe087e49e69bf3a3704d337cd0e1abab9"
   ],
   "com.whaleshark.retailmenot": [
     "3d2aeb0dc1ad392fa508d3f6f09168e26101c978edcbd8daa8837b4b1077dcbb"

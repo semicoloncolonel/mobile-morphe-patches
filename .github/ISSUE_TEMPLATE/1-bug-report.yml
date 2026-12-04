@@ -27,6 +27,8 @@ body:
           required: true
         - label: "Unless otherwise stated, I understand that none of the patches bypass paywalls or unlock paid content."
           required: true
+        - label: "I understand that a small empty space left where an ad was removed is cosmetic, is fixed when time allows, and that [pull requests](https://github.com/semicoloncolonel/mobile-morphe-patches/pulls) are welcome."
+          required: true
   - type: checkboxes
     id: troubleshooting
     attributes:

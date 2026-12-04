@@ -1,3 +1,11 @@
+# [1.3.0-dev.52](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.51...v1.3.0-dev.52) (2026-12-04)
+
+
+### Bug Fixes
+
+* testing AP News 6.33 PROD, Disney+ 26.22.0+rc3-2026.12.02, Hulu 6.36.0+19534463-google, NFL 61.0.23, The Daily Wire 3.5.25, theScore 26.17.0, Xfinity 6.16.1-4 ([c2d8607](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c2d860744e234c2ab351a17f247e41a643c190a8))
+* **The Washington Post:** Leave no gaps where feed ads were ([1159cb2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1159cb2cf91fa11ce55514174134e750ee9556c3)), closes [#344](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/344)
+
 # [1.3.0-dev.51](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.50...v1.3.0-dev.51) (2026-12-04)
 
 

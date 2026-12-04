@@ -459,3 +459,7 @@
 # Called only from injected smali in the Flutter WebView plugins.
 -keep class semicoloncolonel.mobilestream.extension.straitstimes.ArticleSections { public static *; }
 -keep class semicoloncolonel.mobilestream.extension.businesstimes.ArticleBanners { public static *; }
+
+# Reuters "Skip cookies". Called only from injected smali in the OneTrust
+# React Native module.
+-keep class semicoloncolonel.mobilestream.extension.reuters.OneTrustConsent { public static *; }

@@ -3,11 +3,15 @@ package semicoloncolonel.mobilestream.patches.yahoofinance.ads
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.yahoofinance.shared.Constants
 import semicoloncolonel.mobilestream.patches.yahoofinance.shared.methodByShape
@@ -54,6 +58,17 @@ import semicoloncolonel.mobilestream.patches.yahoofinance.shared.onArticlePageFi
 // ad slot (b, c, and d in inception/ads/compose, the 300x250 and banner slots
 // on Home, News, and quote pages), and the Home pencil ad (a and b in
 // home/ad/compose).
+//
+// The quote page (Summary, News, Analysis, and Financials tabs) is a list of
+// modules, and each module's c(Context, state) returns the row it draws, or
+// null when the user has Yahoo Finance Plus without ads. Its ad slots are the
+// top center ad (TopCenterAdModule, a placeholder that kept appearing and
+// collapsing as the ad was retried) and the pencil ads below the chart and on
+// the other tabs (BasePencilAdModule, a card labelled ADVERTISEMENT with
+// nothing in it). Both c methods now return null, so the slots are never
+// added. R8 renames these classes, so they are found by the QuoteTabElement
+// value their constructors pass: TOP_CENTER_AD for the top center ad module,
+// and SUMMARY_PENCIL_AD for the pencil ad module's subclass.
 //
 // With the ad gone, the 45dp spacer above "Your most actives" (the section
 // header after the ad, home/news/compose/j) left a wide empty band. It is now
@@ -128,6 +143,31 @@ internal object MostActivesHeaderFingerprint : Fingerprint(
         } == true
     },
 )
+
+private const val QUOTE_MODEL = "${FINANCE}quote/model/"
+private const val QUOTE_TAB_ELEMENT = "${QUOTE_MODEL}QuoteTabElement;"
+
+/** Whether [type] is a class directly in this package. */
+private fun String.fitsDirectly(type: String) = type.startsWith(this) && type.indexOf('/', length) < 0
+
+/** The one class directly in quote/model whose constructor reads QuoteTabElement.[element]. */
+private fun BytecodePatchContext.classUsingQuoteElement(element: String): ClassDef {
+    val matches = mutableListOf<ClassDef>()
+    classDefForEach { classDef ->
+        if (!QUOTE_MODEL.fitsDirectly(classDef.type)) return@classDefForEach
+        val reads = classDef.methods.any { method ->
+            method.name == "<init>" && method.implementation?.instructions?.any { instruction ->
+                instruction.opcode == Opcode.SGET_OBJECT &&
+                    ((instruction as ReferenceInstruction).reference as FieldReference).let {
+                        it.definingClass == QUOTE_TAB_ELEMENT && it.name == element
+                    }
+            } == true
+        }
+        if (reads) matches += classDef
+    }
+    return matches.singleOrNull()
+        ?: throw PatchException("QuoteTabElement.$element: expected 1 module, found ${matches.size}")
+}
 
 /** 45.0f and 12.0f as float bits. */
 private const val HEADER_SPACER = 0x42340000
@@ -221,6 +261,28 @@ val skipAdsPatch = bytecodePatch(
             ),
             methodByShape(NEWS_COMPOSE, "n", listOf(COMPOSER, "I"), "V"),
         ).forEach { it.addInstructions(0, "return-void") }
+
+        // The quote page's ad modules: the top center ad module, and the pencil ad
+        // module that SUMMARY_PENCIL_AD's class extends.
+        val topCenterAdModule = classUsingQuoteElement("TOP_CENTER_AD").type
+        val pencilAdModule: String = classUsingQuoteElement("SUMMARY_PENCIL_AD").superclass
+            ?.takeIf { QUOTE_MODEL.fitsDirectly(it) }
+            ?: throw PatchException("Pencil ad module not found")
+        listOf(topCenterAdModule, pencilAdModule).forEach { type ->
+            val buildRow = mutableClassDefBy(type).methods.singleOrNull { method ->
+                method.name == "c" && method.implementation != null &&
+                    method.parameterTypes.map { it.toString() }.let {
+                        it.size == 2 && it[0] == "Landroid/content/Context;" && QUOTE_MODEL.fitsDirectly(it[1])
+                    }
+            } ?: throw PatchException("$type: row builder not found")
+            buildRow.addInstructions(
+                0,
+                """
+                    const/4 v0, 0x0
+                    return-object v0
+                """,
+            )
+        }
 
         MostActivesHeaderFingerprint.method.apply {
             val index = implementation!!.instructions.indexOfFirst {

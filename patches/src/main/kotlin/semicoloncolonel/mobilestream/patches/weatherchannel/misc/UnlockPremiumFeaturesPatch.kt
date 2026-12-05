@@ -49,5 +49,3 @@ val unlockPremiumFeaturesPatch = bytecodePatch(
         )
     }
 }
-"""
-file_path="/workspace/artifacts/UnlockPremiumFeaturesPatch.kt"

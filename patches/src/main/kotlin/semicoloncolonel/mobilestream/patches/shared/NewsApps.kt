@@ -11,6 +11,7 @@ import semicoloncolonel.mobilestream.patches.cnbc.shared.Constants as Cnbc
 import semicoloncolonel.mobilestream.patches.cnn.shared.Constants as Cnn
 import semicoloncolonel.mobilestream.patches.cspan.shared.Constants as Cspan
 import semicoloncolonel.mobilestream.patches.dailywire.shared.Constants as DailyWire
+import semicoloncolonel.mobilestream.patches.economist.shared.Constants as Economist
 import semicoloncolonel.mobilestream.patches.foxlocal.shared.Constants as FoxLocal
 import semicoloncolonel.mobilestream.patches.foxnews.shared.Constants as FoxNews
 import semicoloncolonel.mobilestream.patches.medscape.shared.Constants as Medscape
@@ -50,6 +51,7 @@ internal val NEWS_APPS = arrayOf(
     Cnbc.COMPATIBILITY,
     Cnn.COMPATIBILITY,
     Cspan.COMPATIBILITY,
+    Economist.COMPATIBILITY,
     FoxLocal.COMPATIBILITY,
     FoxNews.COMPATIBILITY,
     Medscape.COMPATIBILITY,

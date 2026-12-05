@@ -10,6 +10,8 @@ Patched apps are re-signed, not signed with the developer's key, which is detect
 
 | App | Issue | Cause or workaround |
 |-----|-------|---------------------|
+| AMC+ | Skip launch video is not offered for 3.10.0, or it fails on 3.10.0 with an older release of the patches. | 3.10.0 opens without the AMC+ logo video, so it does not need the patch. Update the patches, which offer it only for 1.8.62.1. |
+| AMC+ | Subscribing or starting a free trial in the patched app does not work. | Purchases go through Google Play Billing, which does not work in a re-signed app. Subscribe in the official app or on the AMC+ website, then sign in to the patched app. |
 | Apple TV | If you rewind into a recap or intro within about 3 seconds of Auto-skip skipping it, it can be skipped again. | Rewind a few seconds later, or use "Watch Recap" or "Watch Intro". |
 | Best Buy | On some phones, every screen has a white tint and the app can take a minute to start. | The official app does the same on these phones, so the patches do not cause it. This is under review. |
 | Bumble | The patched app may get your account permanently banned. | The patched app is re-signed, and Bumble runs server-side integrity and anti-fraud checks, including Play Integrity, Arkose, and device fingerprinting, that can detect a re-signed build. Whether or when a ban follows is not known, because these checks run on Bumble's servers and have not been tested. Use the patched app only if you accept that risk, and not with an account you would mind losing. |

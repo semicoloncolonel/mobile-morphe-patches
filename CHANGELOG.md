@@ -1,3 +1,16 @@
+# [1.3.0-dev.60](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.59...v1.3.0-dev.60) (2026-12-05)
+
+
+### Bug Fixes
+
+* **Bumble, Hinge:** Stop every AppsFlyer start overload ([8961be7](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8961be795fc407c6f4e48c6523f49f7e897bbdd8))
+
+
+### Features
+
+* **Bumble For Friends:** Add support through the Bumble patches ([66159fe](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/66159fed48b9b4aeef3dbd76fab958c220eb3a9f))
+* **Medscape, WebMD:** Add GmsCore support ([79cb7ce](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/79cb7cec460ff15b067650758e4818249d4a8874))
+
 # [1.3.0-dev.59](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.58...v1.3.0-dev.59) (2026-12-04)
 
 

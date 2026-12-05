@@ -16,7 +16,7 @@ import semicoloncolonel.mobilestream.patches.nytcooking.shared.Constants
 // ─────────────────────────────────────────────────────────────────────────────
 
 internal object IsEntitledForCookingFingerprint : Fingerprint(
-    definingClass = "Lcom/nytimes/android/subauth/core/auth/network/response/NYTEntitlement;",
+    definingClass = "Lcom/nytimes/android/subauth/core/auth/network/response/NYTEntitlementDetail;",
     name = "isEntitledForCooking",
     returnType = "Z",
     parameters = emptyList(),

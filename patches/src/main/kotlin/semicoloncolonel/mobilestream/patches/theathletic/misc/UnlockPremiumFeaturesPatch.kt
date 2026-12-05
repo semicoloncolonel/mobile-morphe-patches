@@ -18,7 +18,7 @@ import semicoloncolonel.mobilestream.patches.theathletic.shared.Constants
 // ─────────────────────────────────────────────────────────────────────────────
 
 internal object IsEntitledForTheAthleticFingerprint : Fingerprint(
-    definingClass = "Lcom/nytimes/android/subauth/core/auth/network/response/NYTEntitlement;",
+    definingClass = "Lcom/nytimes/android/subauth/core/auth/network/response/NYTEntitlementDetail;",
     name = "isEntitledForTheAthletic",
     returnType = "Z",
     parameters = emptyList(),

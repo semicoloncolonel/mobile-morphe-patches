@@ -1,3 +1,10 @@
+# [1.3.0-dev.73](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.72...v1.3.0-dev.73) (2026-12-05)
+
+
+### Bug Fixes
+
+* testing The Home Depot 8.2.9 ([b478620](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b47862072639a59aa533f1804246d42e497f3670))
+
 # [1.3.0-dev.72](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.71...v1.3.0-dev.72) (2026-12-05)
 
 

@@ -1,3 +1,11 @@
+# [1.3.0-dev.64](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.63...v1.3.0-dev.64) (2026-12-05)
+
+
+### Features
+
+* **Watch Duty:** Add local feature unlocks ([8d40dd4](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8d40dd4748f6cd6896ec351c566fb7c425c24fd3))
+* **Watch Duty:** Add support for Watch Duty 2026.11.18 ([ee5d7e2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ee5d7e25e579e0e462fe3e77f17baf791c28fda8))
+
 # [1.3.0-dev.63](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.62...v1.3.0-dev.63) (2026-12-05)
 
 

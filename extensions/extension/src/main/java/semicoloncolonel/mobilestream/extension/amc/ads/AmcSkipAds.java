@@ -4,6 +4,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Map;
@@ -28,7 +29,10 @@ import java.util.WeakHashMap;
 public final class AmcSkipAds {
     private static final String TAG = "AmcSkipAds";
 
-    private static final Map<Object, Object> PLAYERS = new WeakHashMap<>();
+    // Values are weak too: a WeakHashMap holds its values strongly, and each
+    // player references its own handler, which would keep the key alive and
+    // every past player in memory.
+    private static final Map<Object, WeakReference<Object>> PLAYERS = new WeakHashMap<>();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private AmcSkipAds() {
@@ -43,7 +47,7 @@ public final class AmcSkipAds {
                 return;
             }
             synchronized (PLAYERS) {
-                PLAYERS.put(handler, player);
+                PLAYERS.put(handler, new WeakReference<>(player));
             }
         } catch (Throwable t) {
             Log.w(TAG, "register failed: " + t);
@@ -58,7 +62,8 @@ public final class AmcSkipAds {
             }
             final Object player;
             synchronized (PLAYERS) {
-                player = PLAYERS.get(handler);
+                WeakReference<Object> ref = PLAYERS.get(handler);
+                player = ref == null ? null : ref.get();
             }
             if (player == null) {
                 return;

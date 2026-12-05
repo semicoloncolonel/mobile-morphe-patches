@@ -45,4 +45,3 @@ val unlockPremiumFeaturesPatch = bytecodePatch(
         )
     }
 }
-"""

@@ -18,4 +18,20 @@ object Constants {
             AppTarget("5.495.0", versionCode = 4158),
         )
     )
+
+    // Bumble For Friends is built on the same code base as Bumble, with the
+    // same Google ad SDK and analytics services, so the same patches apply.
+    val BFF_COMPATIBILITY = Compatibility(
+        name = "Bumble For Friends",
+        packageName = "com.bumblebff.app",
+        description = "The Bumble For Friends app for meeting new friends. Warning: the patched app is " +
+            "re-signed, which Bumble's security checks can detect and which may get your account " +
+            "permanently banned. These checks run on Bumble's servers and have not been tested, so the " +
+            "risk is real and cannot be ruled out. Do not use an account you would mind losing.",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0xFFC629,
+        targets = listOf(
+            AppTarget("5.439.0", versionCode = 3584),
+        )
+    )
 }

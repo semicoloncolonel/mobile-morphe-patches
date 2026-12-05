@@ -1,3 +1,10 @@
+# [1.3.0-dev.71](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.70...v1.3.0-dev.71) (2026-12-05)
+
+
+### Bug Fixes
+
+* testing The Athletic 13.161.0, White House 47.7.13 ([13bc05f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/13bc05f1c557a9195c853c31443c4d299af6c24d))
+
 # [1.3.0-dev.70](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.69...v1.3.0-dev.70) (2026-12-05)
 
 

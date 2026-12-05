@@ -1,3 +1,16 @@
+# [1.3.0-dev.65](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.64...v1.3.0-dev.65) (2026-12-05)
+
+
+### Bug Fixes
+
+* **The Weather Channel:** remove trailing junk from UnlockPremiumFeaturesPatch ([554c321](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/554c3215fd311abba6f7083b937e920bf8d5a8b1))
+
+
+### Features
+
+* **The Weather Channel:** add experimental Unlock premium features patch ([0503955](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/05039554934c20f6e51f6348f17c14f8c065c8d3))
+* **The Weather Channel:** Add support for The Weather Channel 16.31.0 ([9c9a8df](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9c9a8dfa4c56445802b85c2f3f22d9d22873bcc8))
+
 # [1.3.0-dev.64](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.63...v1.3.0-dev.64) (2026-12-05)
 
 

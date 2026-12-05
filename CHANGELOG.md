@@ -1,3 +1,10 @@
+## [1.2.3](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.2.2...v1.2.3) (2026-12-05)
+
+
+### Reverts
+
+* **The New York Times:** remove Unlock premium features from main ([d37828a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d37828a75da859dc5e75708579a8e54f073015d3))
+
 ## [1.2.2](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.2.1...v1.2.2) (2026-12-05)
 
 

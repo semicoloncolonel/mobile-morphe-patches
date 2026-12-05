@@ -1,3 +1,10 @@
+# [1.3.0-dev.63](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.62...v1.3.0-dev.63) (2026-12-05)
+
+
+### Features
+
+* **Bumble:** Add GmsCore support to Bumble and Bumble For Friends ([683bcc5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/683bcc55ee3b0811a5794e54fcd197515c4ef9e8))
+
 # [1.3.0-dev.62](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.61...v1.3.0-dev.62) (2026-12-05)
 
 

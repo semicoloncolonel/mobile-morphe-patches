@@ -33,7 +33,7 @@ val removeAdsPatch = bytecodePatch(
     default = false,
 ) {
     category("Ads")
-    compatibleWith(Constants.COMPATIBILITY)
+    compatibleWith(Constants.COMPATIBILITY, Constants.BFF_COMPATIBILITY)
 
     execute {
         listOf(

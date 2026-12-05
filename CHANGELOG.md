@@ -1,3 +1,10 @@
+# [1.3.0-dev.62](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.61...v1.3.0-dev.62) (2026-12-05)
+
+
+### Features
+
+* **The Economist:** Add support for The Economist 4.114.0 ([ddb9942](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ddb9942afa8e40903179f8b2a6ca8f256553b36a))
+
 # [1.3.0-dev.61](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.60...v1.3.0-dev.61) (2026-12-05)
 
 

@@ -32,6 +32,7 @@ import semicoloncolonel.mobilestream.patches.hbomax.shared.Constants as HboMax
 import semicoloncolonel.mobilestream.patches.mgm.shared.Constants as Mgm
 import semicoloncolonel.mobilestream.patches.msnow.shared.Constants as MsNow
 import semicoloncolonel.mobilestream.patches.nytimes.shared.Constants as NyTimes
+import semicoloncolonel.mobilestream.patches.nytcooking.shared.Constants as NytCooking
 import semicoloncolonel.mobilestream.patches.nytgames.shared.Constants as NytGames
 import semicoloncolonel.mobilestream.patches.pbs.shared.Constants as Pbs
 import semicoloncolonel.mobilestream.patches.paramount.shared.Constants as Paramount
@@ -54,6 +55,7 @@ import semicoloncolonel.mobilestream.patches.usatoday.shared.Constants as UsaTod
 import semicoloncolonel.mobilestream.patches.newsbreak.shared.Constants as NewsBreak
 import semicoloncolonel.mobilestream.patches.shudder.shared.Constants as Shudder
 import semicoloncolonel.mobilestream.patches.sundancenow.shared.Constants as SundanceNow
+import semicoloncolonel.mobilestream.patches.theathletic.shared.Constants as TheAthletic
 import semicoloncolonel.mobilestream.patches.thescore.shared.Constants as TheScore
 import semicoloncolonel.mobilestream.patches.verizon.shared.Constants as Verizon
 import semicoloncolonel.mobilestream.patches.wsj.shared.Constants as Wsj
@@ -105,6 +107,8 @@ val disableAutoUpdatesPatch = resourcePatch(
         FoxOne.COMPATIBILITY,
         NyTimes.COMPATIBILITY,
         NytGames.COMPATIBILITY,
+        NytCooking.COMPATIBILITY,
+        TheAthletic.COMPATIBILITY,
         Wsj.COMPATIBILITY,
         Amc.COMPATIBILITY,
         AppleTv.COMPATIBILITY,

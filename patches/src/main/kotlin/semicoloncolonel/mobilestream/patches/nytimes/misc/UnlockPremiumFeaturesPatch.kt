@@ -26,6 +26,7 @@ internal object IsEntitledForNewsFingerprint : Fingerprint(
 
 @Suppress("unused")
 val unlockPremiumFeaturesPatch = bytecodePatch(
+    default = false,
     name = "Unlock premium features",
     description = "Experimental. Forces the local isEntitledForNews check to " +
         "return true. The meter still counts free page views, and the server " +

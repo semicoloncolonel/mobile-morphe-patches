@@ -529,3 +529,7 @@
 # Viki — "Picture-in-picture". onUserLeaveHint() is called only from the
 # method the patch adds to VideoActivity.
 -keep class semicoloncolonel.mobilestream.extension.viki.misc.VikiPictureInPicture { public static *; }
+
+# Universal "Reject OneTrust consent" (prototype). Called only from injected
+# smali in OTPublishersHeadlessSDK.
+-keep class semicoloncolonel.mobilestream.extension.shared.privacy.OneTrustConsent { public static *; }

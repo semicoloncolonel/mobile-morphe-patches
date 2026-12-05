@@ -1,3 +1,16 @@
+# [1.3.0-dev.66](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.65...v1.3.0-dev.66) (2026-12-05)
+
+
+### Bug Fixes
+
+* **NYT Games:** remove trailing junk from UnlockPremiumFeaturesPatch ([ddff303](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ddff30389b513e14e081f4b7052dc53661427dce))
+
+
+### Features
+
+* **NYT Games:** add experimental Unlock premium features patch ([52565a0](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/52565a05d084eca72bb2870d32fb15c4dcfcda4b))
+* **NYT Games:** Add support for NYT Games 6.51.0 ([f144b25](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f144b25a89704afd7d62b7488c1e520b49218d73))
+
 # [1.3.0-dev.65](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.64...v1.3.0-dev.65) (2026-12-05)
 
 

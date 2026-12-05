@@ -1,3 +1,11 @@
+# [1.3.0-dev.61](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.60...v1.3.0-dev.61) (2026-12-05)
+
+
+### Bug Fixes
+
+* **AMC+:** Hold registered players weakly ([3716266](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3716266dafe17802ed32d539b62308302f90c06c))
+* **AMC+:** Skip ads supports 3.10.0 ([33647e5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/33647e563d43c112a51fb46b6bf81eb10715eb01))
+
 # [1.3.0-dev.60](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.59...v1.3.0-dev.60) (2026-12-05)
 
 

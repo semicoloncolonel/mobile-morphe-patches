@@ -1,3 +1,10 @@
+# [1.3.0-dev.70](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.69...v1.3.0-dev.70) (2026-12-05)
+
+
+### Reverts
+
+* **NYT Cooking, The Athletic:** remove Unlock premium features ([9499ab7](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9499ab7f73e84b6cc20cbb5ffc47724b86ff1c04))
+
 # [1.3.0-dev.69](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.68...v1.3.0-dev.69) (2026-12-05)
 
 

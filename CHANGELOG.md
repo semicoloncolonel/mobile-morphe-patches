@@ -1,3 +1,10 @@
+# [1.3.0-dev.67](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.66...v1.3.0-dev.67) (2026-12-05)
+
+
+### Features
+
+* **NYT Cooking, The Athletic:** Add support for NYT Cooking 2.144.0 and The Athletic 13.160.0 ([0ba4e95](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0ba4e95ad4f756e026e10fc6a4e4cb0ed7c684b5))
+
 # [1.3.0-dev.66](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.65...v1.3.0-dev.66) (2026-12-05)
 
 

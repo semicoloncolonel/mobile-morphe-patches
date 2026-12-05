@@ -15,9 +15,12 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.killAppsFlyer
 // Sentry (session telemetry), Facebook App Events. The shared host blocklist
 // (BlockTrackers.kt) already covers appsflyer.com/appsflyersdk.com, braze.com +
 // subdomains / appboy.com, Sentry ingest hosts, Statsig event logging
-// (prodregistryv2.org, NOT its flag host), and graph.facebook.com. Bumble keeps
-// OkHttp's public API (createOkHttpClient(...) -> okhttp3.OkHttpClient), so the
-// interceptor layer attaches. The manifest kill switches disable Firebase
+// (prodregistryv2.org, NOT its flag host), and graph.facebook.com. These SDKs
+// all connect through URL.openConnection, which blockTrackers() hooks. Bumble
+// and Bumble For Friends rename OkHttp's Builder, so the OkHttp interceptor
+// layer does not attach; their OkHttp clients carry Bumble's own traffic and
+// images, not trackers. Sentry session replay stays off: no code or manifest
+// value sets its sample rates. The manifest kill switches disable Firebase
 // Analytics + Meta auto-logged events / ad-ID collection.
 //
 // NOT touched: anti-fraud / integrity (Arkose, Veriff, Play Integrity, DexGuard),
@@ -30,10 +33,8 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.killAppsFlyer
 // device ban risk is UNVERIFIED and must be settled by an on-device throwaway
 // test before release. Do not ship untested.
 //
-// NEXT STEPS (not yet wired, need fingerprints verified against the APK):
-//   - AppsFlyerLib start/init -> return-void (network already blocked by host list)
-//   - app-specific first-party event endpoints (api.cloud.bumble.com Jinba) are
-//     inseparable from core function; left alone.
+// First-party event endpoints (api.cloud.bumble.com Jinba) are inseparable
+// from core function and are left alone.
 // ─────────────────────────────────────────────────────────────────────────────
 
 @Suppress("unused")

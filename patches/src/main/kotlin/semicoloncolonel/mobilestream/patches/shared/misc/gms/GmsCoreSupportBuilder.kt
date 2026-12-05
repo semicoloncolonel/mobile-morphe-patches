@@ -208,6 +208,15 @@ internal fun gmsCoreSupportPatch(
                 val ownPrefix = "$packageName."
                 fun own(value: String) = if (value.startsWith(ownPrefix)) target + value.removePrefix(packageName) else value
 
+                // The Facebook SDK's share provider is named after the Facebook
+                // app ID, not the package, so the clone and the stock app would
+                // both claim it and the clone would not install beside it
+                // (Bumble For Friends 5.439.0). Only photo sharing to the Facebook
+                // app looks it up.
+                val facebookProvider = "com.facebook.app.FacebookContentProvider"
+                fun ownAuthority(value: String) =
+                    if (value.startsWith(facebookProvider)) "$value.$target" else own(value)
+
                 // In clone mode, the app's own permissions and authorities.
                 if (target != packageName) {
                     listOf("permission", "uses-permission").forEach { tag ->
@@ -218,7 +227,7 @@ internal fun gmsCoreSupportPatch(
                     for (i in 0 until providers.length) {
                         (providers.item(i) as Element).renameAttribute("android:authorities") { authorities ->
                             authorities.split(';').joinToString(";") { authority ->
-                                own(authority).also { if (it != authority) renamedAuthorities[authority] = it }
+                                ownAuthority(authority).also { if (it != authority) renamedAuthorities[authority] = it }
                             }
                         }
                     }

@@ -64,6 +64,13 @@
     public static *;
 }
 
+# AMC+ — "Skip ads". register / onAdEvent are called only from injected
+# smali in the Doris player via invoke-static.
+-keep class semicoloncolonel.mobilestream.extension.amc.ads.AmcSkipAds {
+    public static void register(java.lang.Object);
+    public static void onAdEvent(java.lang.Object, java.lang.Object);
+}
+
 # Hulu — "Skip ads". filter / adMetadata / mapStreamSeconds are called only
 # from injected smali via invoke-static.
 -keep class semicoloncolonel.mobilestream.extension.hulu.ads.HuluMpdFilter {

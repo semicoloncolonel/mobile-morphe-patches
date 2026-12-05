@@ -67,6 +67,7 @@ import semicoloncolonel.mobilestream.patches.visible.shared.Constants as Visible
 import semicoloncolonel.mobilestream.patches.xfinity.shared.Constants as Xfinity
 import semicoloncolonel.mobilestream.patches.att.shared.Constants as Att
 import semicoloncolonel.mobilestream.patches.economist.shared.Constants as Economist
+import semicoloncolonel.mobilestream.patches.watchduty.shared.Constants as WatchDuty
 
 // There is no manifest switch for Play Store auto-updates: the Store pushes an
 // update whenever its listed versionCode is higher than the installed one. So
@@ -136,6 +137,7 @@ val disableAutoUpdatesPatch = resourcePatch(
         BbcNews.COMPATIBILITY,
         ConsumerReports.COMPATIBILITY,
         Economist.COMPATIBILITY,
+        WatchDuty.COMPATIBILITY,
     )
 
     execute {

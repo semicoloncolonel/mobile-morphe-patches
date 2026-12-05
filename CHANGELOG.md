@@ -1,3 +1,11 @@
+# [1.3.0-dev.68](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.67...v1.3.0-dev.68) (2026-12-05)
+
+
+### Features
+
+* **NYT Cooking, The Athletic:** add experimental Unlock premium features patches ([adf6d6b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/adf6d6b5488a44faf28c74b56ad4c960d8a52e89))
+* **The New York Times:** add experimental Unlock premium features patch ([2048e71](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/2048e71374e3caf45f477465aee8f8e3bdd9f6ae))
+
 # [1.3.0-dev.67](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.66...v1.3.0-dev.67) (2026-12-05)
 
 

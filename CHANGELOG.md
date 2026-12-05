@@ -1,3 +1,10 @@
+# [1.3.0-dev.72](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.71...v1.3.0-dev.72) (2026-12-05)
+
+
+### Bug Fixes
+
+* **CVS:** Find the Hide sponsored listings hooks in 26.11.50 ([5c9273d](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5c9273d74e70c867a99b1d112367cf2270907273))
+
 # [1.3.0-dev.71](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.70...v1.3.0-dev.71) (2026-12-05)
 
 

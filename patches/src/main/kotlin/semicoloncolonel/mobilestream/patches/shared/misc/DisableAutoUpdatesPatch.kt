@@ -32,6 +32,7 @@ import semicoloncolonel.mobilestream.patches.hbomax.shared.Constants as HboMax
 import semicoloncolonel.mobilestream.patches.mgm.shared.Constants as Mgm
 import semicoloncolonel.mobilestream.patches.msnow.shared.Constants as MsNow
 import semicoloncolonel.mobilestream.patches.nytimes.shared.Constants as NyTimes
+import semicoloncolonel.mobilestream.patches.nytgames.shared.Constants as NytGames
 import semicoloncolonel.mobilestream.patches.pbs.shared.Constants as Pbs
 import semicoloncolonel.mobilestream.patches.paramount.shared.Constants as Paramount
 import semicoloncolonel.mobilestream.patches.peacock.shared.Constants as Peacock
@@ -103,6 +104,7 @@ val disableAutoUpdatesPatch = resourcePatch(
         Mgm.COMPATIBILITY,
         FoxOne.COMPATIBILITY,
         NyTimes.COMPATIBILITY,
+        NytGames.COMPATIBILITY,
         Wsj.COMPATIBILITY,
         Amc.COMPATIBILITY,
         AppleTv.COMPATIBILITY,

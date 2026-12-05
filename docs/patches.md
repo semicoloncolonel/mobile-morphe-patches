@@ -36,6 +36,7 @@ Everything runs on the device, inside the patched app. The patches do not send d
 - NewsNation: the banner, native, and full-screen ads, Teads video ads in articles, Taboola recommendations, Nativo sponsored cards, and the pre-roll before videos. Ads in the live channels are not affected.
 - NFL: ads in clips and highlights, including the clips on article pages. The banner ads on article pages are not affected.
 - NPR: sponsor banners in the feed, the ad spaces in stories that open as web pages, and ads before videos. Sponsor credits read in podcasts and the live stream are part of the audio and still play.
+- NYT Games: the banner ads, the sponsor logo on puzzle pages, and the full-screen ad before a game. The app's own ad switch is turned off, so no ad is requested. Not yet confirmed by someone who sees ads.
 - Paramount+: ads in videos. Live sports breaks show Paramount's "Commercial in Progress" card.
 - PBS: sponsor messages before and during videos.
 - Plex: ads in on-demand titles, and pause ads. Live TV is not changed.
@@ -255,6 +256,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 - South China Morning Post: AppsFlyer.
 - NFL: Kochava, Adobe Analytics, Nielsen, Partnerize, and Amplitude. Analytics sent from the app's JavaScript are not covered.
 - NPR: AppsFlyer, Adjust, Branch, mParticle, Segment, comScore, Iterable, Permutive, Quantcast, and Amazon ad analytics.
+- NYT Games: AppsFlyer, Datadog, Iterate surveys, and Firebase Analytics.
 - NPS: Mapbox map usage reports.
 - Paramount+: Braze, Conviva, Nielsen, comScore, Kochava, Adobe Analytics, New Relic, Tealium, and Branch.
 - PBS: AppsFlyer and Mux.
@@ -357,7 +359,7 @@ These patches are off by default.
 | Disable Xfinity auto sign-in | Peacock | Stops automatic sign-in on an Xfinity home network. |
 | Faster launch | CNN 26.21.0 | Opens the app without waiting to download its feature settings from Optimizely. When a DNS blocker blocks that download, the app otherwise waits about 14 seconds on its splash screen. The app starts with the settings it saved last time, and updates them in the background. CNN 26.23.0 already starts this way, so the patch does not apply to it. |
 | Fix launch with DNS blockers | CNBC | Opens the app when a DNS blocker blocks OneTrust, the app's privacy consent service. Without it, the app stays on its splash screen. |
-| GmsCore support | AP News, Bumble, Bumble For Friends, Checkout 51, Flipp, JustWatch, Koupon, Medscape, MLB, Moviebase, NewsBreak, Slickdeals, Substack, The Daily Wire, WebMD, Yahoo Finance, Yahoo News, YouTube TV | Signs in with Google through MicroG RE instead of Google Play services. On AP News, Bumble, Bumble For Friends, Checkout 51, Flipp, JustWatch, Koupon, Medscape, MLB, NewsBreak, Slickdeals, Substack, The Daily Wire, WebMD, and Yahoo Finance it is off by default, because those apps also offer other sign-ins; with it on, push notifications come through MicroG RE too. On Yahoo News it is off by default and moves only push notifications and Firebase, because Yahoo sign-in does not use Google. |
+| GmsCore support | AP News, Bumble, Bumble For Friends, Checkout 51, Flipp, JustWatch, Koupon, Medscape, MLB, Moviebase, NewsBreak, NYT Games, Slickdeals, Substack, The Daily Wire, WebMD, Yahoo Finance, Yahoo News, YouTube TV | Signs in with Google through MicroG RE instead of Google Play services. On AP News, Bumble, Bumble For Friends, Checkout 51, Flipp, JustWatch, Koupon, Medscape, MLB, NewsBreak, NYT Games, Slickdeals, Substack, The Daily Wire, WebMD, and Yahoo Finance it is off by default, because those apps also offer other sign-ins; with it on, push notifications come through MicroG RE too. On Yahoo News it is off by default and moves only push notifications and Firebase, because Yahoo sign-in does not use Google. |
 | Remove social sign-in | CNN, HBO Max (phone), MGM+, Starz, The New York Times, Tubi | Removes Google, Facebook, and Apple sign-in. Email, TV-provider, and subscriber sign-in keep working. An account created with Google or Facebook needs a password reset to sign in by email. |
 | Skip ad personalization | AP News | Opts out of ad personalization and skips the Welcome screen that AP News shows on the first launch. The screen otherwise asks you to allow or opt out of personalized ads, and to accept, before you can read anything. Your choice is recorded as opted out, and you can change it later in the app's own privacy settings. |
 | Skip cookies | BBC: World News & Stories | Answers the privacy screen that the app shows on the first launch, and after its data is cleared, with Reject all, so the screen does not appear. In Europe this rejects every advertising purpose and partner. In the U.S. it opts out of the sale and sharing of personal information and of targeted advertising. You can change the choice later under More > Settings > Privacy. |

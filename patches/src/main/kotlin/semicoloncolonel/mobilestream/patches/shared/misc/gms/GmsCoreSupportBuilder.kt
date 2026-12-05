@@ -176,6 +176,10 @@ private fun com.android.tools.smali.dexlib2.iface.Method.isAvailableOnDeviceCall
  * @param required Whether the app cannot sign in without it. Apps that also
  *   offer email or other sign-ins get it as an opt-in patch, because it also
  *   moves push notifications to GmsCore.
+ * @param cloneSharedNames Permissions and provider authorities the app declares
+ *   outside its package name, which the stock app also claims. In clone mode
+ *   each gets the clone's package name added to its end, so the clone installs
+ *   beside the stock app.
  */
 internal fun gmsCoreSupportPatch(
     compatibility: Compatibility,
@@ -187,6 +191,7 @@ internal fun gmsCoreSupportPatch(
     required: Boolean = false,
     // App-specific fixes that only matter when sign-in goes through GmsCore.
     extraPatches: Set<Patch> = emptySet(),
+    cloneSharedNames: Set<String> = emptySet(),
 ): BytecodePatch {
     lateinit var cloneApp: Option<Boolean>
     lateinit var clonePackage: Option<String>
@@ -215,16 +220,22 @@ internal fun gmsCoreSupportPatch(
                 // app looks it up.
                 val facebookProvider = "com.facebook.app.FacebookContentProvider"
                 fun ownAuthority(value: String) =
-                    if (value.startsWith(facebookProvider)) "$value.$target" else own(value)
+                    if (value.startsWith(facebookProvider) || value in cloneSharedNames) "$value.$target" else own(value)
+                fun ownPermission(value: String) = if (value in cloneSharedNames) "$value.$target" else own(value)
 
                 // In clone mode, the app's own permissions and authorities.
                 if (target != packageName) {
                     listOf("permission", "uses-permission").forEach { tag ->
                         val nodes = document.getElementsByTagName(tag)
-                        for (i in 0 until nodes.length) (nodes.item(i) as Element).renameAttribute("android:name", ::own)
+                        for (i in 0 until nodes.length) (nodes.item(i) as Element).renameAttribute("android:name", ::ownPermission)
                     }
                     val providers = document.getElementsByTagName("provider")
                     for (i in 0 until providers.length) {
+                        listOf("android:permission", "android:readPermission", "android:writePermission").forEach { attribute ->
+                            (providers.item(i) as Element).renameAttribute(attribute) {
+                                if (it in cloneSharedNames) "$it.$target" else it
+                            }
+                        }
                         (providers.item(i) as Element).renameAttribute("android:authorities") { authorities ->
                             authorities.split(';').joinToString(";") { authority ->
                                 ownAuthority(authority).also { if (it != authority) renamedAuthorities[authority] = it }

@@ -67,6 +67,7 @@ import semicoloncolonel.mobilestream.patches.visible.shared.Constants as Visible
 import semicoloncolonel.mobilestream.patches.xfinity.shared.Constants as Xfinity
 import semicoloncolonel.mobilestream.patches.att.shared.Constants as Att
 import semicoloncolonel.mobilestream.patches.economist.shared.Constants as Economist
+import semicoloncolonel.mobilestream.patches.weatherchannel.shared.Constants as WeatherChannel
 import semicoloncolonel.mobilestream.patches.watchduty.shared.Constants as WatchDuty
 
 // There is no manifest switch for Play Store auto-updates: the Store pushes an
@@ -137,6 +138,7 @@ val disableAutoUpdatesPatch = resourcePatch(
         BbcNews.COMPATIBILITY,
         ConsumerReports.COMPATIBILITY,
         Economist.COMPATIBILITY,
+        WeatherChannel.COMPATIBILITY,
         WatchDuty.COMPATIBILITY,
     )
 

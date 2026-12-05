@@ -198,6 +198,18 @@ public final class TrackerBlocker {
             "apcdp.apnews.com", // AP News BlueConic customer-data platform
             // SiriusXM (2610.4.0)
             "evergage.com", // Salesforce Personalization (Evergage)
+            // The Weather Channel (16.31.0): event pipelines, marketing engagement,
+            // and the identity graphs its ad stack matches hashed emails and ad IDs
+            // against. TransUnion's endpoint comes from server config, so it is
+            // stopped by the app's sale-of-data consent instead of a host.
+            "hightouch-events.com", // Hightouch event collection
+            "moengage.com", // MoEngage marketing engagement and geofencing
+            "bluecava.com", // IQVIA / BlueCava identity graph sync pixel
+            "optable.co", // Optable identity matching
+            "id5-sync.com", "id5.io", // ID5 identity
+            "criteo-hemapi.com", // Criteo hashed-email matching
+            "mediawallah.com", "truedata.co", // identity data brokers in Prebid user ID modules
+            "euid.eu", // European Unified ID
             "zc.adswizz.com", // AdsWizz SDK setup, which turns on its listening measurement
             // Slickdeals (6.36.0)
             "getblueshift.com", // Blueshift marketing

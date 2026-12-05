@@ -471,3 +471,6 @@
 # Reuters "Skip cookies". Called only from injected smali in the OneTrust
 # React Native module.
 -keep class semicoloncolonel.mobilestream.extension.reuters.OneTrustConsent { public static *; }
+
+# The Weather Channel: "Hide premium upsells". Called only from injected smali.
+-keep class semicoloncolonel.mobilestream.extension.weatherchannel.PremiumUpsells { public static *; }

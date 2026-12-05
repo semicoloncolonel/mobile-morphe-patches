@@ -161,6 +161,9 @@
   "com.nytimes.android": [
     "4ddc7c55449e05f2518961fcd5f219763a0160c4c04c6e443f9b864c10e2fb26"
   ],
+  "com.nytimes.cooking": [
+    "4ddc7c55449e05f2518961fcd5f219763a0160c4c04c6e443f9b864c10e2fb26"
+  ],
   "com.nytimes.crossword": [
     "4ddc7c55449e05f2518961fcd5f219763a0160c4c04c6e443f9b864c10e2fb26"
   ],
@@ -188,6 +191,9 @@
   ],
   "com.target.ui": [
     "c20f71d425625357f0c0523ae1c220c59e22e49a94bc9f266f9c97773689a09b"
+  ],
+  "com.theathletic": [
+    "2aaca7aae6104210ef340bad3f0dfca0a52eec07469507f0cde2f93cc4748d05"
   ],
   "com.thehomedepot": [
     "18f52d1c50614cab099daf3503b4fd574aa35acf976c5767a23f7abb5cb2dea1"

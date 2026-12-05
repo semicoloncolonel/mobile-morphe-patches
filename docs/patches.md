@@ -36,6 +36,7 @@ Everything runs on the device, inside the patched app. The patches do not send d
 - NewsNation: the banner, native, and full-screen ads, Teads video ads in articles, Taboola recommendations, Nativo sponsored cards, and the pre-roll before videos. Ads in the live channels are not affected.
 - NFL: ads in clips and highlights, including the clips on article pages. The banner ads on article pages are not affected.
 - NPR: sponsor banners in the feed, the ad spaces in stories that open as web pages, and ads before videos. Sponsor credits read in podcasts and the live stream are part of the audio and still play.
+- NYT Cooking: the ads in recipes and the app's feeds. The app's Google Ad Manager switch is turned off, so no ad is requested. Not yet confirmed by someone who sees ads.
 - NYT Games: the banner ads, the sponsor logo on puzzle pages, and the full-screen ad before a game. The app's own ad switch is turned off, so no ad is requested. Not yet confirmed by someone who sees ads.
 - Paramount+: ads in videos. Live sports breaks show Paramount's "Commercial in Progress" card.
 - PBS: sponsor messages before and during videos.
@@ -45,6 +46,7 @@ Everything runs on the device, inside the patched app. The patches do not send d
 - Reuters: the ad slots in the feeds and in articles, including the "Advertisement" blocks, the Dianomi sponsored content in articles, and the ads in videos.
 - South China Morning Post: the ads and their "Advertisement" boxes in the feeds and in articles.
 - The Economist: the ads in the home and Play feeds, articles, Topics, The World in Brief, and videos, the in-edition ads and the full-page ad you swipe past in The Weekly edition, and sponsor branding. Not yet confirmed on an ad-supported account.
+- The Athletic: the banner and native ads in feeds and articles, which collapse their slots, and the video ads before videos. Not yet confirmed by someone who sees ads.
 - The Business Times: the ad banners in articles, the promotional boxes between paragraphs, such as "The Business Times Insights," the Taboola "Recommendations" grid at the end of an article, and the full-screen ad shown on launch.
 - The Daily Wire: the banner ads and their "Advertisement" slots, including the one pinned to the top of articles, and the pre-roll before videos. Members-only content stays locked.
 - The Washington Post: the ads and their "Advertisement" slots in the section fronts and in articles. The ad rows are left out of the feed, so no blank space remains where they were. Subscriber articles stay locked.
@@ -256,6 +258,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 - South China Morning Post: AppsFlyer.
 - NFL: Kochava, Adobe Analytics, Nielsen, Partnerize, and Amplitude. Analytics sent from the app's JavaScript are not covered.
 - NPR: AppsFlyer, Adjust, Branch, mParticle, Segment, comScore, Iterable, Permutive, Quantcast, and Amazon ad analytics.
+- NYT Cooking: AppsFlyer, Datadog, Iterate surveys, and Firebase Analytics.
 - NYT Games: AppsFlyer, Datadog, Iterate surveys, and Firebase Analytics.
 - NPS: Mapbox map usage reports.
 - Paramount+: Braze, Conviva, Nielsen, comScore, Kochava, Adobe Analytics, New Relic, Tealium, and Branch.
@@ -273,6 +276,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 - Starz: AppsFlyer, CleverTap, Leanplum, Braze, and Ethnio surveys.
 - Substack: Sentry, the Facebook SDK, and AppsFlyer. It also removes the Facebook Privacy Sandbox "Fledge" module that enrolls the device in on-device ad-retargeting audiences. Substack's own product analytics share servers with its content, so they are not blocked.
 - Sundance Now: AppsFlyer, Braze, New Relic, and Firebase Analytics.
+- The Athletic: AppsFlyer, Datadog, Iterable, Iterate surveys, Chartbeat, comScore, and Firebase Analytics.
 - The Daily Wire: Segment, comScore, Adjust, the Facebook SDK, and Firebase/Google Analytics. The app's ad-blocker report to Segment has nowhere to go.
 - The New York Times: AppsFlyer, Chartbeat, comScore, Datadog, and Iterate surveys.
 - theScore: theScore's own event tracking, Amplitude, AppsFlyer, Branch, comScore, Datadog, Segment, Airship analytics, and LiveRamp. Airship push notifications are left alone.
@@ -359,7 +363,7 @@ These patches are off by default.
 | Disable Xfinity auto sign-in | Peacock | Stops automatic sign-in on an Xfinity home network. |
 | Faster launch | CNN 26.21.0 | Opens the app without waiting to download its feature settings from Optimizely. When a DNS blocker blocks that download, the app otherwise waits about 14 seconds on its splash screen. The app starts with the settings it saved last time, and updates them in the background. CNN 26.23.0 already starts this way, so the patch does not apply to it. |
 | Fix launch with DNS blockers | CNBC | Opens the app when a DNS blocker blocks OneTrust, the app's privacy consent service. Without it, the app stays on its splash screen. |
-| GmsCore support | AP News, Bumble, Bumble For Friends, Checkout 51, Flipp, JustWatch, Koupon, Medscape, MLB, Moviebase, NewsBreak, NYT Games, Slickdeals, Substack, The Daily Wire, WebMD, Yahoo Finance, Yahoo News, YouTube TV | Signs in with Google through MicroG RE instead of Google Play services. On AP News, Bumble, Bumble For Friends, Checkout 51, Flipp, JustWatch, Koupon, Medscape, MLB, NewsBreak, NYT Games, Slickdeals, Substack, The Daily Wire, WebMD, and Yahoo Finance it is off by default, because those apps also offer other sign-ins; with it on, push notifications come through MicroG RE too. On Yahoo News it is off by default and moves only push notifications and Firebase, because Yahoo sign-in does not use Google. |
+| GmsCore support | AP News, Bumble, Bumble For Friends, Checkout 51, Flipp, JustWatch, Koupon, Medscape, MLB, Moviebase, NewsBreak, NYT Cooking, NYT Games, Slickdeals, Substack, The Athletic, The Daily Wire, WebMD, Yahoo Finance, Yahoo News, YouTube TV | Signs in with Google through MicroG RE instead of Google Play services. On AP News, Bumble, Bumble For Friends, Checkout 51, Flipp, JustWatch, Koupon, Medscape, MLB, NewsBreak, NYT Cooking, NYT Games, Slickdeals, Substack, The Athletic, The Daily Wire, WebMD, and Yahoo Finance it is off by default, because those apps also offer other sign-ins; with it on, push notifications come through MicroG RE too. On Yahoo News it is off by default and moves only push notifications and Firebase, because Yahoo sign-in does not use Google. |
 | Remove social sign-in | CNN, HBO Max (phone), MGM+, Starz, The New York Times, Tubi | Removes Google, Facebook, and Apple sign-in. Email, TV-provider, and subscriber sign-in keep working. An account created with Google or Facebook needs a password reset to sign in by email. |
 | Skip ad personalization | AP News | Opts out of ad personalization and skips the Welcome screen that AP News shows on the first launch. The screen otherwise asks you to allow or opt out of personalized ads, and to accept, before you can read anything. Your choice is recorded as opted out, and you can change it later in the app's own privacy settings. |
 | Skip cookies | BBC: World News & Stories | Answers the privacy screen that the app shows on the first launch, and after its data is cleared, with Reject all, so the screen does not appear. In Europe this rejects every advertising purpose and partner. In the U.S. it opts out of the sale and sharing of personal information and of targeted advertising. You can change the choice later under More > Settings > Privacy. |

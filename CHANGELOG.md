@@ -1,3 +1,10 @@
+# [1.3.0-dev.69](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.68...v1.3.0-dev.69) (2026-12-05)
+
+
+### Bug Fixes
+
+* **NYT Cooking, The Athletic:** target NYTEntitlementDetail for entitlement checks ([b8cd54f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b8cd54f128becb1f746941bf3e888fbe2a71ce29))
+
 # [1.3.0-dev.68](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.67...v1.3.0-dev.68) (2026-12-05)
 
 

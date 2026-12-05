@@ -42,7 +42,7 @@ private const val SUBSCRIPTION_LEVEL =
 
 // A sample link, offered in the option's list. The default is blank, so no
 // particular library is baked into the build.
-private const val SAMPLE_URL = "https://nytimes.com/subscription/redeem?campaignId=8JXJX&gift_code=98e471d27ef41b3b"
+private const val SAMPLE_URL = "https://nytimes.com/subscription/redeem?gift_code=98e471d27ef41b3b"
 
 // The extension getter the patch rewrites with the chosen URL.
 internal object RenewUrlFingerprint : Fingerprint(

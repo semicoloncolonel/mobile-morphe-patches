@@ -42,7 +42,7 @@ private const val SUBSCRIPTION_LEVEL =
 
 // A sample link, offered in the option's list. The default is blank, so no
 // particular library is baked into the build.
-private const val SAMPLE_URL = "https://pacl.idm.oclc.org/login/NYT"
+private const val SAMPLE_URL = "https://nytimes.com/subscription/redeem?campaignId=8JXJX&gift_code=98e471d27ef41b3b"
 
 // The extension getter the patch rewrites with the chosen URL.
 internal object RenewUrlFingerprint : Fingerprint(
@@ -100,11 +100,11 @@ val libraryPassReminderPatch = bytecodePatch(
         default = "",
         values = mapOf(
             "Off (blank)" to "",
-            "Palo Alto example" to SAMPLE_URL,
+            "State of California example" to SAMPLE_URL,
         ),
         title = "Library auth URL",
         description = "Your library's NYT redeem link, opened when you tap Renew. Blank by default, which " +
-            "keeps the reminder off; type your library's link to turn it on. The Palo Alto City Library link is " +
+            "keeps the reminder off; type your library's link to turn it on. The State of California's Library link is " +
             "offered as an example of the format.",
         required = false,
     )

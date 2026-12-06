@@ -1,3 +1,10 @@
+# [1.3.0-dev.75](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.74...v1.3.0-dev.75) (2026-12-06)
+
+
+### Bug Fixes
+
+* **The New York Times:** Remind every three hours, and start over after a reinstall ([0bc7832](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0bc7832625413365dbb59be35085b3c462eab0d6))
+
 # [1.3.0-dev.74](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.73...v1.3.0-dev.74) (2026-12-06)
 
 

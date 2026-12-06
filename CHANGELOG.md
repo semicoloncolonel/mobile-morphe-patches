@@ -1,3 +1,10 @@
+# [1.3.0-dev.76](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.75...v1.3.0-dev.76) (2026-12-06)
+
+
+### Features
+
+* **NYT Games, NYT Cooking:** Add the Library pass reminder ([32453cd](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/32453cdd420453c2cbe77ef28ee134b3247db0a6))
+
 # [1.3.0-dev.75](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.74...v1.3.0-dev.75) (2026-12-06)
 
 

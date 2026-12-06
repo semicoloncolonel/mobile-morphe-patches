@@ -21,9 +21,12 @@ import semicoloncolonel.mobilestream.patches.nytimes.shared.Constants
 // nothing when the link option is blank. It does not change the paywall.
 //
 // Primary trigger (status-based): NYT's user-state holder (subauth.core.nytuser)
-// exposes the account's SubscriptionLevel. The patch records it from that
-// getter, and on each foreground (BaseAppCompatActivity.onStart) the extension
-// prompts only when the level is REGISTERED — signed in, with no active
+// exposes the account's SubscriptionLevel. The patch records the holder when it
+// is built, and on each foreground (BaseAppCompatActivity.onStart) the extension
+// reads the level from it. The app calls that getter rarely on its own (in
+// 12.2.0 only from diagnostics and a few helpers), so the level is read on
+// demand rather than waiting for the app. The extension prompts only when the
+// level is REGISTERED — signed in, with no active
 // subscription or entitlement (the pass has lapsed). ANONYMOUS (not signed in)
 // and every subscribed level stay silent. This reads the app's real entitlement
 // state, so it assumes nothing about how long a library's pass lasts.
@@ -50,6 +53,14 @@ internal object RenewUrlFingerprint : Fingerprint(
     name = "renewUrl",
     parameters = listOf(),
     returnType = "Ljava/lang/String;",
+)
+
+// The extension stub the patch rewrites to call NYT's obfuscated level getter.
+internal object ReadLevelFingerprint : Fingerprint(
+    definingClass = REMINDER,
+    name = "readLevel",
+    parameters = listOf("Ljava/lang/Object;"),
+    returnType = "Ljava/lang/Object;",
 )
 
 // The app's base activity. onStart runs whenever an activity comes to the
@@ -132,7 +143,8 @@ val libraryPassReminderPatch = bytecodePatch(
         // it, so the foreground check can read it. Best effort: if the getter
         // is not found the status trigger simply stays idle and the gateway
         // fallback still works.
-        SubscriptionLevelGetterFingerprint.methodOrNull?.apply {
+        val levelGetter = SubscriptionLevelGetterFingerprint.methodOrNull
+        levelGetter?.apply {
             val instructions = implementation!!.instructions.toList()
             instructions.indices.reversed()
                 .filter { instructions[it].opcode == Opcode.RETURN_OBJECT }
@@ -143,6 +155,36 @@ val libraryPassReminderPatch = bytecodePatch(
                         "invoke-static { v$register }, $REMINDER->recordLevel(Ljava/lang/Object;)V",
                     )
                 }
+        }
+
+        // Record the user-state holder when it is built, and point the
+        // extension's readLevel at the getter, so the foreground check can read
+        // the level whenever it runs.
+        if (levelGetter != null) {
+            val holderType = levelGetter.definingClass
+            mutableClassDefBy(holderType).methods
+                .filter { it.name == "<init>" && it.implementation != null }
+                .forEach { constructor ->
+                    val instructions = constructor.implementation!!.instructions.toList()
+                    instructions.indices.reversed()
+                        .filter { instructions[it].opcode == Opcode.RETURN_VOID }
+                        .forEach { index ->
+                            constructor.addInstruction(
+                                index,
+                                "invoke-static/range { p0 .. p0 }, $REMINDER->recordHolder(Ljava/lang/Object;)V",
+                            )
+                        }
+                }
+
+            ReadLevelFingerprint.method.addInstructions(
+                0,
+                """
+                    check-cast p0, $holderType
+                    invoke-virtual { p0 }, $holderType->${levelGetter.name}()$SUBSCRIPTION_LEVEL
+                    move-result-object p0
+                    return-object p0
+                """,
+            )
         }
 
         // Status trigger: check on every foreground. p0 is the activity.

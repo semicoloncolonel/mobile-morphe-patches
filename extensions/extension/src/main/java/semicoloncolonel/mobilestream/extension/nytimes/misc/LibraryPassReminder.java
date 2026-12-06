@@ -23,9 +23,12 @@ import java.lang.reflect.Method;
  * that redeem link in a browser, so the patron re-runs the proper redeem flow
  * in one tap instead of hunting for the URL.
  *
- * Primary trigger (status-based): the patch records the account's
- * {@code SubscriptionLevel} from NYT's own user-state getter, and on each
- * foreground ({@code BaseAppCompatActivity.onStart}) this checks it. It prompts
+ * Primary trigger (status-based): on each foreground
+ * ({@code BaseAppCompatActivity.onStart}) this reads the account's
+ * {@code SubscriptionLevel} from NYT's own user-state holder, which the patch
+ * records when it is built. The app itself calls that getter rarely (in 12.2.0
+ * only from diagnostics and a few helpers), so waiting for the app to read it
+ * left the reminder idle. It prompts
  * only when the level is {@code REGISTERED} — signed in, but with no active
  * subscription or entitlement, i.e. the pass has lapsed (or was never active).
  * It stays silent for {@code ANONYMOUS} (not signed in) and for any subscribed
@@ -56,6 +59,10 @@ public final class LibraryPassReminder {
     // user-state getter. Null until the app reads its level at least once.
     private static volatile String sLevel;
 
+    // NYT's user-state holder (subauth.core.nytuser), recorded by the patch at
+    // the end of its constructor, so the level can be read on demand.
+    private static volatile Object sHolder;
+
     private LibraryPassReminder() {
     }
 
@@ -65,6 +72,35 @@ public final class LibraryPassReminder {
      */
     public static String renewUrl() {
         return "";
+    }
+
+    /** Injection point: the end of the user-state holder's constructor. */
+    public static void recordHolder(Object holder) {
+        if (holder != null) {
+            sHolder = holder;
+        }
+    }
+
+    /**
+     * Returns holder's SubscriptionLevel. Overwritten by the patch with a call
+     * to NYT's obfuscated getter, so this body only runs when it is missing.
+     */
+    public static Object readLevel(Object holder) {
+        return null;
+    }
+
+    // The current level: read from the holder when it is known, otherwise the
+    // last value the app's own getter returned.
+    private static String currentLevel() {
+        Object holder = sHolder;
+        if (holder != null) {
+            try {
+                recordLevel(readLevel(holder));
+            } catch (Throwable t) {
+                Log.i(TAG, "Could not read the subscription level", t);
+            }
+        }
+        return sLevel;
     }
 
     /** Injection point: NYT's user-state getter that returns SubscriptionLevel. */
@@ -80,11 +116,16 @@ public final class LibraryPassReminder {
 
     /** Injection point: BaseAppCompatActivity.onStart. Status-based trigger. */
     public static void maybeRemind(Activity activity) {
-        // Only when the account is signed in but has no active entitlement.
-        if (!REGISTERED.equals(sLevel)) {
-            return;
-        }
-        prompt(activity);
+        // Check after the activity settles, so a cold start has loaded the
+        // account. Only when the account is signed in but has no active
+        // entitlement.
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            String level = currentLevel();
+            Log.i(TAG, "Subscription level: " + level);
+            if (REGISTERED.equals(level)) {
+                prompt(activity);
+            }
+        }, 1500L);
     }
 
     /** Injection point: GatewayFragmentCard.onActivityCreated. Fallback trigger. */
@@ -92,7 +133,8 @@ public final class LibraryPassReminder {
         // The gateway is the app's own "no active entitlement" verdict, so it
         // is enough on its own; but if the status read is working, keep to the
         // same REGISTERED rule so a subscribed user never sees it.
-        if (sLevel != null && !REGISTERED.equals(sLevel)) {
+        String level = currentLevel();
+        if (level != null && !REGISTERED.equals(level)) {
             return;
         }
         prompt(activityOf(fragment));

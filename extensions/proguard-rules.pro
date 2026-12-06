@@ -449,6 +449,8 @@
     public static void maybeRemind(android.app.Activity);
     public static void onGatewayShown(java.lang.Object);
     public static void recordLevel(java.lang.Object);
+    public static void recordHolder(java.lang.Object);
+    public static java.lang.Object readLevel(java.lang.Object);
     public static java.lang.String renewUrl();
 }
 

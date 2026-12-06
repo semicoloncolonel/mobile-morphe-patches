@@ -56,8 +56,9 @@ public final class LibraryPassReminder {
     private static final String TAG = "MSP-NYT-LIBPASS";
     private static final String PREFS = "msp_nyt_library_pass";
     private static final String KEY_LAST_SHOWN = "last_shown";
-    // At most one reminder every six hours.
-    private static final long COOLDOWN_MS = 6L * 60L * 60L * 1000L;
+    // At most one reminder every three hours. Installing or updating the app
+    // (for example, repatching it) starts the wait over.
+    private static final long COOLDOWN_MS = 3L * 60L * 60L * 1000L;
     // Signed in, no active subscription or entitlement. See SubscriptionLevel:
     // ANONYMOUS / ANONYMOUSLY_SUBSCRIBED / REGISTERED /
     // REGISTERED_SUBSCRIBED_UNLINKED / REGISTERED_SUBSCRIBED_LINKED.
@@ -170,7 +171,8 @@ public final class LibraryPassReminder {
 
             final SharedPreferences prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             final long now = System.currentTimeMillis();
-            if (now - prefs.getLong(KEY_LAST_SHOWN, 0L) < COOLDOWN_MS) {
+            final long lastShown = prefs.getLong(KEY_LAST_SHOWN, 0L);
+            if (lastShown > installedAt(activity) && now - lastShown < COOLDOWN_MS) {
                 return;
             }
             prefs.edit().putLong(KEY_LAST_SHOWN, now).apply();
@@ -241,6 +243,18 @@ public final class LibraryPassReminder {
                 manager.cancel(NOTIFICATION_ID);
             }
         } catch (Throwable ignored) {
+        }
+    }
+
+    // When the app was last installed or updated. A reminder shown before then
+    // does not count toward the wait.
+    private static long installedAt(Context context) {
+        try {
+            return context.getPackageManager()
+                    .getPackageInfo(context.getPackageName(), 0)
+                    .lastUpdateTime;
+        } catch (Throwable t) {
+            return 0L;
         }
     }
 

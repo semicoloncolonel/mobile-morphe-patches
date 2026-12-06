@@ -2,6 +2,7 @@ package semicoloncolonel.mobilestream.extension.nytimes.misc;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Application;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -12,6 +13,7 @@ import android.content.SharedPreferences;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
 import android.net.Uri;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
@@ -126,6 +128,49 @@ public final class LibraryPassReminder {
         } catch (Throwable ignored) {
             // A different build could return a non-enum; leave the last value.
         }
+    }
+
+    private static volatile boolean sInstalled;
+
+    /**
+     * Injection point: Application.onCreate, for the NYT apps without a base
+     * activity to hook (Games, Cooking). Checks each time an activity starts.
+     */
+    public static void install(Application app) {
+        if (app == null || sInstalled) {
+            return;
+        }
+        sInstalled = true;
+        app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+            @Override
+            public void onActivityStarted(Activity activity) {
+                maybeRemind(activity);
+            }
+
+            @Override
+            public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
+            }
+
+            @Override
+            public void onActivityResumed(Activity activity) {
+            }
+
+            @Override
+            public void onActivityPaused(Activity activity) {
+            }
+
+            @Override
+            public void onActivityStopped(Activity activity) {
+            }
+
+            @Override
+            public void onActivitySaveInstanceState(Activity activity, Bundle outState) {
+            }
+
+            @Override
+            public void onActivityDestroyed(Activity activity) {
+            }
+        });
     }
 
     /** Injection point: BaseAppCompatActivity.onStart. Status-based trigger. */

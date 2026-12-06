@@ -1,3 +1,16 @@
+# [1.3.0-dev.74](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.73...v1.3.0-dev.74) (2026-12-06)
+
+
+### Bug Fixes
+
+* **The New York Times:** Library pass reminder reads the account level on each foreground ([9151f35](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9151f3516af96a39009e37ae1aad69552cb7db0d))
+* **The New York Times:** Name the NYTimes Library Pass in the reminder ([4f4ffbe](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4f4ffbec0523c7e7581f87d2c461c33c335e4c80))
+
+
+### Features
+
+* **The New York Times:** Keep the Library Pass reminder as a notification when it is dismissed ([a55af41](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a55af41605617dec844d824f1e63e2983c4f61cc))
+
 # [1.3.0-dev.73](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.72...v1.3.0-dev.73) (2026-12-05)
 
 

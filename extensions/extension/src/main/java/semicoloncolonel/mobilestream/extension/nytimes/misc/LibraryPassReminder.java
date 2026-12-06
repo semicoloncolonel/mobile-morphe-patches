@@ -2,6 +2,10 @@ package semicoloncolonel.mobilestream.extension.nytimes.misc;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -39,6 +43,10 @@ import java.lang.reflect.Method;
  * calls {@link #onGatewayShown} from the paywall/meter card, which prompts when
  * the gateway appears (the app's own "no active entitlement" verdict).
  *
+ * If the dialog is closed without tapping Renew pass, a notification with the
+ * same link stays in the shade, so the reminder is not lost. It is removed once
+ * it is tapped or the account has an active subscription again.
+ *
  * This does NOT remove, suppress, or weaken the paywall, and never submits or
  * stores a code: it only opens the patron's saved link in a browser, and does
  * nothing when that link is blank.
@@ -54,6 +62,11 @@ public final class LibraryPassReminder {
     // ANONYMOUS / ANONYMOUSLY_SUBSCRIBED / REGISTERED /
     // REGISTERED_SUBSCRIBED_UNLINKED / REGISTERED_SUBSCRIBED_LINKED.
     private static final String REGISTERED = "REGISTERED";
+    private static final String CHANNEL_ID = "msp_nyt_library_pass";
+    private static final int NOTIFICATION_ID = 0x4C504153;
+    private static final String TITLE = "NYTimes Library Pass";
+    private static final String MESSAGE = "Your New York Times subscription through your library is not "
+            + "active on this account. Renew your Library Pass to keep reading.";
 
     // The most recent SubscriptionLevel name, recorded by the patch from NYT's
     // user-state getter. Null until the app reads its level at least once.
@@ -124,6 +137,8 @@ public final class LibraryPassReminder {
             Log.i(TAG, "Subscription level: " + level);
             if (REGISTERED.equals(level)) {
                 prompt(activity);
+            } else if (level != null) {
+                cancelNotification(activity);
             }
         }, 1500L);
     }
@@ -165,17 +180,67 @@ public final class LibraryPassReminder {
                 if (activity.isFinishing() || activity.isDestroyed()) {
                     return;
                 }
-                new AlertDialog.Builder(activity)
-                        .setTitle("NYTimes Library Pass")
-                        .setMessage("Your New York Times subscription through your library is not "
-                                + "active on this account. Renew your Library Pass to keep reading.")
-                        .setPositiveButton("Renew pass", (dialog, which) -> open(activity, target))
+                final boolean[] renewed = {false};
+                AlertDialog dialog = new AlertDialog.Builder(activity)
+                        .setTitle(TITLE)
+                        .setMessage(MESSAGE)
+                        .setPositiveButton("Renew pass", (d, which) -> {
+                            renewed[0] = true;
+                            cancelNotification(activity);
+                            open(activity, target);
+                        })
                         .setNegativeButton("Not now", null)
                         .setCancelable(true)
-                        .show();
+                        .setOnDismissListener(d -> {
+                            if (!renewed[0]) {
+                                postNotification(activity, target);
+                            }
+                        })
+                        .create();
+                // A stray tap outside should not lose the reminder.
+                dialog.setCanceledOnTouchOutside(false);
+                dialog.show();
             }, 1500L);
         } catch (Throwable t) {
             Log.i(TAG, "Library pass reminder skipped", t);
+        }
+    }
+
+    // Leaves the reminder in the notification shade. Tapping it opens the
+    // redeem link. Nothing happens if notifications are turned off for NYT.
+    private static void postNotification(Context context, String url) {
+        try {
+            NotificationManager manager = context.getSystemService(NotificationManager.class);
+            if (manager == null) {
+                return;
+            }
+            manager.createNotificationChannel(new NotificationChannel(
+                    CHANNEL_ID, TITLE, NotificationManager.IMPORTANCE_DEFAULT));
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            PendingIntent tap = PendingIntent.getActivity(context, NOTIFICATION_ID, intent,
+                    PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+            Notification notification = new Notification.Builder(context, CHANNEL_ID)
+                    .setSmallIcon(android.R.drawable.ic_popup_reminder)
+                    .setContentTitle(TITLE)
+                    .setContentText("Tap to renew your Library Pass.")
+                    .setStyle(new Notification.BigTextStyle().bigText(MESSAGE + " Tap to renew."))
+                    .setContentIntent(tap)
+                    .setAutoCancel(true)
+                    .build();
+            manager.notify(NOTIFICATION_ID, notification);
+        } catch (Throwable t) {
+            Log.i(TAG, "Could not post the reminder notification", t);
+        }
+    }
+
+    private static void cancelNotification(Context context) {
+        try {
+            NotificationManager manager = context.getSystemService(NotificationManager.class);
+            if (manager != null) {
+                manager.cancel(NOTIFICATION_ID);
+            }
+        } catch (Throwable ignored) {
         }
     }
 

@@ -166,9 +166,10 @@ public final class LibraryPassReminder {
                     return;
                 }
                 new AlertDialog.Builder(activity)
-                        .setTitle("Library pass")
-                        .setMessage("Your library pass may have lapsed. Renew it to keep reading.")
-                        .setPositiveButton("Renew", (dialog, which) -> open(activity, target))
+                        .setTitle("NYTimes Library Pass")
+                        .setMessage("Your New York Times subscription through your library is not "
+                                + "active on this account. Renew your Library Pass to keep reading.")
+                        .setPositiveButton("Renew pass", (dialog, which) -> open(activity, target))
                         .setNegativeButton("Not now", null)
                         .setCancelable(true)
                         .show();

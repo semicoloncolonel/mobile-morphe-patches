@@ -507,3 +507,17 @@
 -keep class semicoloncolonel.mobilestream.extension.hbomax.misc.HboMaxAutoSkip { public static *; }
 -keep class semicoloncolonel.mobilestream.extension.peacock.misc.PeacockAutoSkip { public static *; }
 -keep class semicoloncolonel.mobilestream.extension.paramount.misc.ParamountAutoSkip { public static *; }
+
+# Shared "Auto-skip" (Tubi, Starz, Viki, Fawesome, MGM+, AMC+, and Shudder).
+# Called only from injected smali, and skipIntros() / skipRecaps() /
+# skipButtonId() are overwritten by the patches, so R8 must keep them as they
+# are and not fold their results.
+-keep class semicoloncolonel.mobilestream.extension.shared.misc.AutoSkip { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.shared.misc.DorisAutoSkip { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.tubi.misc.TubiAutoSkip { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.viki.misc.VikiAutoSkip { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.mgm.misc.MgmAutoSkip { public static *; }
+
+# Viki — "Picture-in-picture". onUserLeaveHint() is called only from the
+# method the patch adds to VideoActivity.
+-keep class semicoloncolonel.mobilestream.extension.viki.misc.VikiPictureInPicture { public static *; }

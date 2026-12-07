@@ -27,4 +27,15 @@ object Constants {
         appIconColor = 0x081424,
         targets = listOf(AppTarget("1.8.62.1"))
     )
+
+    // Auto-skip hooks the Doris player, so it targets 3.10.0, where it was
+    // built and checked.
+    val PLAYER_FEATURES_COMPATIBILITY = Compatibility(
+        name = "AMC+",
+        packageName = "com.amcplus.amcfullepisodes",
+        description = "The AMC+ phone app.",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0x081424,
+        targets = listOf(devTarget("3.10.0", versionCode = 200000306))
+    )
 }

@@ -1,3 +1,20 @@
+# [1.3.0-dev.81](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.80...v1.3.0-dev.81) (2026-12-07)
+
+
+### Bug Fixes
+
+* Fix the screen in place when auto-rotate turns off during playback ([351195a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/351195ab75439e5fe1c1860e4f4024d96734d361))
+* Keep the FixedRotationLock and PictureInPicture extension classes ([ceff3cb](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ceff3cb3d9e78e02f0c0cbe06afb053b8ab80b51))
+
+
+### Features
+
+* Add experimental Strip tracking from shared links ([78991fe](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/78991fe05fc73dff3bde89952c98d9b209f6e6af))
+* **Fandango at Home, Fox One:** Add experimental Respect rotation lock ([2607ada](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/2607adaa1ef8e335ab0a170575cdf1f7844a057e))
+* **Fox One, NFL:** Add experimental Background audio ([3f8d182](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3f8d182280460c9ad9aabf16f42242e1f1e521f6))
+* **Movies Anywhere:** Add experimental Picture-in-picture ([b6d72d5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b6d72d598f189c39f8f8b291b7b659ecd71b5879))
+* **PBS, Fandango at Home:** Add experimental Skip Still watching ([c1174eb](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c1174eb6fa48fb948b851db7a3ad406770cab51e))
+
 # [1.3.0-dev.80](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.79...v1.3.0-dev.80) (2026-12-07)
 
 

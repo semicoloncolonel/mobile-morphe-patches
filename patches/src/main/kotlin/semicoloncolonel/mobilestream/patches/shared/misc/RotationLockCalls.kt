@@ -62,11 +62,13 @@ private fun BytecodePatchContext.orientationCall(instruction: Instruction, inclu
  * RotationLock and returns how many calls of each kind were replaced. The helper takes the
  * activity as its first parameter, so the registers stay. Throws if a kind in [required] has
  * no calls. With [includeSubclasses], calls that name an Activity subclass (an app calling
- * setRequestedOrientation on its own activity type) are routed too.
+ * setRequestedOrientation on its own activity type) are routed too. [helperClass] names
+ * another extension class with the same two static methods (FixedRotationLock).
  */
 internal fun BytecodePatchContext.routeOrientationCalls(
     required: Set<OrientationCall> = setOf(OrientationCall.SET),
     includeSubclasses: Boolean = false,
+    helperClass: String = ROTATION_LOCK,
 ): Map<OrientationCall, Int> {
     // Collect first, mutate after: mutableClassDefBy swaps the class map
     // entry, which must not happen mid-iteration.
@@ -88,16 +90,17 @@ internal fun BytecodePatchContext.routeOrientationCalls(
             val instructions = method.implementation?.instructions?.toList() ?: return@forEach
             instructions.forEachIndexed { index, instruction ->
                 val call = orientationCall(instruction, includeSubclasses) ?: return@forEachIndexed
+                val helper = call.helper.replace(ROTATION_LOCK, helperClass)
                 val smali = when (instruction) {
                     is FiveRegisterInstruction -> {
                         val registers = listOf(
                             instruction.registerC, instruction.registerD,
                         ).take(instruction.registerCount)
-                        "invoke-static {${registers.joinToString { "v$it" }}}, ${call.helper}"
+                        "invoke-static {${registers.joinToString { "v$it" }}}, $helper"
                     }
                     is RegisterRangeInstruction ->
                         "invoke-static/range { v${instruction.startRegister} .. " +
-                            "v${instruction.startRegister + instruction.registerCount - 1} }, ${call.helper}"
+                            "v${instruction.startRegister + instruction.registerCount - 1} }, $helper"
                     else -> throw PatchException("Unexpected ${call.name} orientation call in $type")
                 }
                 method.replaceInstruction(index, smali)

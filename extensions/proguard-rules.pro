@@ -484,3 +484,17 @@
 
 # The Weather Channel: "Hide premium upsells". Called only from injected smali.
 -keep class semicoloncolonel.mobilestream.extension.weatherchannel.PremiumUpsells { public static *; }
+
+# Tubi — "Load local subtitles". The static methods are called only from
+# injected smali, buildMediaItem's body is replaced by the patch, and the
+# picker activity is named only in the manifest the patch edits.
+-keep class semicoloncolonel.mobilestream.extension.tubi.LocalSubtitles {
+    public static void enterSubtitles(java.lang.Object);
+    public static java.util.List subtitles(java.util.List);
+    public static void rememberMenuVideo(java.lang.Object);
+    public static void addMenuEntry(java.util.ArrayList);
+    public static boolean onSelected(java.lang.Object, java.lang.Object);
+    public static void onPlayer(java.lang.Object);
+    public static java.lang.Object buildMediaItem(java.lang.Object);
+}
+-keep class semicoloncolonel.mobilestream.extension.tubi.LocalSubtitlePickerActivity { *; }

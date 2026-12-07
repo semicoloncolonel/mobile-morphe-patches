@@ -398,9 +398,9 @@
 # onSkipCta from the player, so the public static members must keep their names.
 -keep class semicoloncolonel.mobilestream.extension.netflix.misc.NetflixAutoSkipper { public static *; }
 
-# Netflix — "Respect rotation lock". set/getRequestedOrientation are called only from
-# injected smali via invoke-static.
--keep class semicoloncolonel.mobilestream.extension.netflix.misc.RotationLock { public static *; }
+# "Respect rotation lock" (Netflix, HBO Max, Peacock). set/getRequestedOrientation are called
+# only from injected smali via invoke-static.
+-keep class semicoloncolonel.mobilestream.extension.shared.misc.RotationLock { public static *; }
 
 # Koupon — "Keep new-user promo codes" and "Block analytics & tracking". These
 # methods are called only from injected smali via invoke-static.
@@ -498,3 +498,12 @@
     public static java.lang.Object buildMediaItem(java.lang.Object);
 }
 -keep class semicoloncolonel.mobilestream.extension.tubi.LocalSubtitlePickerActivity { *; }
+
+# Streaming auto-skip patches (Prime Video, Disney+, HBO Max, Paramount+,
+# Peacock). The patches overwrite the option stubs and call the
+# hooks from injected smali, so the public static members must keep their names.
+-keep class semicoloncolonel.mobilestream.extension.primevideo.misc.PrimeVideoAutoSkip { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.disney.misc.DisneyAutoSkip { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.hbomax.misc.HboMaxAutoSkip { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.peacock.misc.PeacockAutoSkip { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.paramount.misc.ParamountAutoSkip { public static *; }

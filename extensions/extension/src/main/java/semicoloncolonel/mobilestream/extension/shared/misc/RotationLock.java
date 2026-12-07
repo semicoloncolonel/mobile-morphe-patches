@@ -1,4 +1,4 @@
-package semicoloncolonel.mobilestream.extension.netflix.misc;
+package semicoloncolonel.mobilestream.extension.shared.misc;
 
 import android.app.Activity;
 import android.content.pm.ActivityInfo;
@@ -7,12 +7,13 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Netflix asks for sensor orientations, which turn the screen with the phone
- * even when auto-rotate is off. Each one is swapped for the matching user
- * orientation, which turns only when auto-rotate is on.
+ * Video players ask for sensor orientations, which turn the screen with the
+ * phone even when auto-rotate is off. Each one is swapped for the matching user
+ * orientation, which turns only when auto-rotate is on. Used by the "Respect
+ * rotation lock" patches (Netflix, HBO Max, Peacock).
  *
- * Netflix also reads the orientation back and compares it with the sensor
- * value it asked for (the player keeps landscape only while the activity still
+ * Players also read the orientation back and compare it with the sensor value
+ * they asked for (Netflix keeps landscape only while the activity still
  * reports SENSOR_LANDSCAPE). So each activity's last request is remembered,
  * and a read returns it while the swapped value is still in effect.
  */

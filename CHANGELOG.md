@@ -1,3 +1,10 @@
+# [1.3.0-dev.80](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.79...v1.3.0-dev.80) (2026-12-07)
+
+
+### Features
+
+* Add experimental player features for eight streaming apps ([3b30142](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3b3014234044641b9d56394c69434426e65536e6))
+
 # [1.3.0-dev.79](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.78...v1.3.0-dev.79) (2026-12-07)
 
 

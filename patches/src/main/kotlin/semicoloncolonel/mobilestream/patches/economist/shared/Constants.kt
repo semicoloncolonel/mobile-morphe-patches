@@ -13,6 +13,7 @@ object Constants {
         appIconColor = 0xE3120B,
         targets = listOf(
             devTarget("4.114.0", versionCode = 4841951),
+            devTarget("4.116.0", versionCode = 4854321),
         )
     )
 }

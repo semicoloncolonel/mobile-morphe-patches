@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-07T07:34:26",
-  "description": "# [1.3.0-dev.77](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.76...v1.3.0-dev.77) (2026-12-07)\n\n\n### Bug Fixes\n\n* **Sam's Club, BJ's Wholesale Club:** Add both apps to the issue forms, the apps list, and the README counts ([1c32183](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1c32183047eef269eafd6457b8a691e363872bd7))\n* **Tubi:** Check the Local file row in the captions menu ([064cfb8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/064cfb81907d162d844d3697b732fe6f986a1023))\n* **Tubi:** Read the picked subtitle file off the main thread ([98317c0](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/98317c0ad9ed47ae356fd70c99ba17491fd7dd36))\n\n\n### Features\n\n* **Sam's Club, BJ's Wholesale Club:** Add support for Sam's Club 26.11.50 and BJ's Wholesale Club 15.15.0 ([0bf4fe2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0bf4fe2adc1fa677679a539b4e2ca51a8550d8ba))\n* **Tubi:** Add Load local subtitles ([3bb9717](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3bb97176f54809ef76b1e7e3fb3fc57a0d0a1e89))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.3.0-dev.77/patches-1.3.0-dev.77.mpp",
+  "created_at": "2026-12-07T08:25:28",
+  "description": "# [1.3.0-dev.78](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.77...v1.3.0-dev.78) (2026-12-07)\n\n\n### Bug Fixes\n\n* **Zedge:** Refuse to patch versions the Pairip recovery does not support ([c013047](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c0130478d02ce2dcadb60bccafcc7bebc2bd842a))\n\n\n### Features\n\n* **Zedge:** Add Hide upsells and prompts ([81c2c8e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/81c2c8e530fea80c4a0058a6fc5769309b090cce))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.3.0-dev.78/patches-1.3.0-dev.78.mpp",
   "signature_download_url": "",
-  "version": "1.3.0-dev.77",
+  "version": "1.3.0-dev.78",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

@@ -1,3 +1,15 @@
+# [1.3.0-dev.78](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.77...v1.3.0-dev.78) (2026-12-07)
+
+
+### Bug Fixes
+
+* **Zedge:** Refuse to patch versions the Pairip recovery does not support ([c013047](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c0130478d02ce2dcadb60bccafcc7bebc2bd842a))
+
+
+### Features
+
+* **Zedge:** Add Hide upsells and prompts ([81c2c8e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/81c2c8e530fea80c4a0058a6fc5769309b090cce))
+
 # [1.3.0-dev.77](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.76...v1.3.0-dev.77) (2026-12-07)
 
 

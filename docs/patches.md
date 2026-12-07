@@ -78,7 +78,8 @@ On SiriusXM, Mask live ad breaks mutes the live talk, news, and sports channels 
 | Patch | App | What it does |
 |-------|-----|--------------|
 | Hide sponsored content | Plex | Removes sponsored titles from the rows on Home and Discover, the large sponsored card at the top of each screen, and promoted "Watch Now on" cards. The items are removed from the feed, so no empty space is left behind. |
-| Hide sponsored listings | Amazon Shopping, Best Buy, CVS, Lowe's, Target, The Home Depot, Walmart | Removes sponsored products from search results, and on Amazon, CVS, and Lowe's, from product pages. On Amazon, it also removes the cards and spaces those products leave empty. On Walmart, it also turns off sponsored carousels, banners, and video. Best Buy's "Featured products" row and The Home Depot's home page still show sponsored products. |
+| Hide sponsored listings | Amazon Shopping, Best Buy, CVS, Lowe's, Sam's Club, Target, The Home Depot, Walmart | Removes sponsored products from search results, and on Amazon, CVS, and Lowe's, from product pages. On Amazon, it also removes the cards and spaces those products leave empty. On Walmart and Sam's Club, it also turns off sponsored carousels, banners, and video. Best Buy's "Featured products" row and The Home Depot's home page still show sponsored products. |
+| Hide sponsored products | BJ's Wholesale Club | Removes the sponsored products and banners from search, category, and product pages, and the partner offers after checkout. |
 | Hide sponsored products | Costco | Removes the sponsored products and ad placements from the home page, search results, and category pages. The app no longer asks Costco's server for them, so no empty space is left behind. |
 | Hide sponsored products | Walgreens | Turns off the sponsored product carousels, the ad banners, and the partner offers after checkout. |
 | Hide sponsored titles | JustWatch | Removes sponsored title cards and the sponsored trailers before videos. |
@@ -194,6 +195,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 - NBA (Disable Ask NBA AI): the Ask NBA button on every screen and its tile on the Discover tab.
 - NewsBreak (Disable NewsBreak AI): Nia, the AI chat in the toolbar, home channel, profile, and search, and Scout, the reading assistant in articles. Hide AI summaries, which is off by default, also hides the AI-written summary card on crime and local-alert pages. That card is the incident description, so the page keeps only its title and transcript.
 - Prime Video: Alexa+, its chat button, and its companion mode.
+- Sam's Club: the Sparky assistant and the AI features on item and search pages.
 - Target: Ask Target, AI mode in search, the AI gift finder, the AI shopping list scanner, and AI replies in support chat. AI review summaries still show.
 - The Economist: the AI article summaries and the tooltip that introduces them. The AI-narrated audio of articles still plays.
 - The Home Depot: the Magic Apron assistant and its chat button on the store's web pages.
@@ -222,6 +224,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 - AP News: Adjust, Branch, Amplitude, Segment, comScore, Parse.ly, LiveRamp, Iterable, Permutive, Quantcast, and AP's BlueConic customer-data platform.
 - Apple TV: Apple's usage metrics, such as the pages you view and what you tap, play, and search for.
 - BBC: World News & Stories: Firebase/Google Analytics, AppsFlyer, comScore, and Chartbeat.
+- BJ's Wholesale Club: LogRocket session replay, mParticle, AppsFlyer, New Relic, Adobe Analytics, and Optimizely event logging.
 - Bumble: AppsFlyer, Braze, Statsig event logging, and Sentry.
 - Bumble For Friends: AppsFlyer and Sentry.
 - CBS News: Adobe Analytics, comScore, Nielsen, Mux, New Relic, Flurry, Kochava, and Moat.
@@ -270,6 +273,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 - Recreation.gov: the Firebase events that carry your reservation numbers and payment type, Crashlytics and Firebase Sessions, and Mapbox usage reports. It also keeps your account ID from LaunchDarkly, the app's feature-flag service.
 - RetailMeNot: AppsFlyer, Snowplow, Datadog, and Firebase Analytics.
 - Reuters: Segment, Firebase/Google Analytics, Chartbeat, Datadog, AppsFlyer, AB Tasty's event tracking, and the Permutive page views that carry each article. Braze, which sends the breaking-news alerts, is left alone. MetaRouter and ActionIQ read their servers from remote config and are not covered.
+- Sam's Club: Quantum Metric session replay.
 - Shudder: mParticle, Braze, AppsFlyer, Amplitude, Conviva, and Google and Firebase Analytics.
 - SiriusXM: Datadog, Mux, Branch, Salesforce Marketing Cloud and Personalization, and AdsWizz listening measurement.
 - Slickdeals: AppsFlyer, Blueshift, Google Tag Manager, Amazon ad metrics, and Slickdeals' own event collectors.

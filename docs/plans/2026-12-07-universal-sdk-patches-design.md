@@ -58,7 +58,7 @@ class per SDK under `extension/shared/`, kept in `proguard-rules.pro`.
 3. Device-test one app with a custom Braze listener (WSJ) and one with the
    default listener (Reuters). Anything not device-tested ships experimental.
 4. Write `docs/audits/universal-sdk-patches.md`, add a Universal patches
-   section to `docs/patches.md`, and regenerate `patches-list.json`.
+   section to `docs/patches.md`.
 
 ## Order
 

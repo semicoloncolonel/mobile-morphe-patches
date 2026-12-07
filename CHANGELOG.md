@@ -1,3 +1,11 @@
+# [1.3.0-dev.82](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.81...v1.3.0-dev.82) (2026-12-07)
+
+
+### Bug Fixes
+
+* **Disney+, AMC+:** Patch the newest Disney+ and AMC+ releases ([05ead77](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/05ead77ef1be616392fe3d031ac6a2322bfd5e9d))
+* **MGM+:** Let Skip ads and Remove social sign-in patch 243 ([8c177d5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8c177d53f46b9758b60722e45bc7d7262a35c50b))
+
 # [1.3.0-dev.81](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.80...v1.3.0-dev.81) (2026-12-07)
 
 

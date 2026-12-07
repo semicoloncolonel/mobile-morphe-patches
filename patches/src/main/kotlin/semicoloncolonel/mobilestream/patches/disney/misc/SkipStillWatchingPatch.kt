@@ -14,10 +14,12 @@ import semicoloncolonel.mobilestream.patches.disney.shared.Constants
 // from them. The inactivity tracker and the prompt only run when enabled is
 // true.
 //
-// The class is R8-renamed (buc in 26.22.0), so it is found by the string its
-// toString() builds. The patch sets the enabled argument to false at the top
-// of the constructor, so every settings object the app builds has the
-// prompt turned off, whatever the remote config says.
+// The class is R8-renamed, so it is found by the string its toString()
+// builds. R8 also reorders the constructor's parameters between releases
+// (ZJJ in some builds, JJZ in 26.22.0), so the patch finds the one boolean
+// parameter by type. It sets that enabled argument to false at the top of
+// the constructor, so every settings object the app builds has the prompt
+// turned off, whatever the remote config says.
 
 internal object InactivityConfigSettingsToStringFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
@@ -39,9 +41,12 @@ val skipStillWatchingPatch = bytecodePatch(
         val settings = InactivityConfigSettingsToStringFingerprint.classDef.type
         val constructor = mutableClassDefBy(settings).methods.singleOrNull { method ->
             method.name == "<init>" &&
-                method.parameterTypes.map { it.toString() } == listOf("Z", "J", "J")
-        } ?: throw PatchException("InactivityConfigSettings(ZJJ) constructor not found in $settings")
-        // p1 is the enabled flag.
-        constructor.addInstruction(0, "const/4 p1, 0x0")
+                method.parameterTypes.map { it.toString() }.sorted() == listOf("J", "J", "Z")
+        } ?: throw PatchException("InactivityConfigSettings constructor not found in $settings")
+        // A long takes two registers, so the boolean's register depends on
+        // where it sits. p0 is this.
+        val types = constructor.parameterTypes.map { it.toString() }
+        val enabled = 1 + types.takeWhile { it != "Z" }.sumOf { if (it == "J") 2 else 1 }
+        constructor.addInstruction(0, "const/4 p$enabled, 0x0")
     }
 }

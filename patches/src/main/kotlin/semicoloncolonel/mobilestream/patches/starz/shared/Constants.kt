@@ -17,4 +17,15 @@ object Constants {
         // TV patch source.
         targets = listOf(AppTarget("6.12.0"), AppTarget("6.12.1", versionCode = 4519), devTarget("6.12.3", versionCode = 4522), AppTarget("6.11.0"))
     )
+
+    // Skip Are you still watching, Auto-skip, and Respect rotation lock were
+    // built against 6.12.3 and checked on it only.
+    val PLAYER_FEATURES_COMPATIBILITY = Compatibility(
+        name = "Starz",
+        packageName = "com.bydeluxe.d3.android.program.starz",
+        description = "The Starz phone and tablet apps.",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0x000000,
+        targets = listOf(devTarget("6.12.3", versionCode = 4522)),
+    )
 }

@@ -28,10 +28,25 @@ internal enum class OrientationCall(val parameters: List<String>, val returnType
     GET(emptyList(), "I", "$ROTATION_LOCK->getRequestedOrientation(Landroid/app/Activity;)I"),
 }
 
-private fun Instruction.orientationCall(): OrientationCall? {
-    if (opcode != Opcode.INVOKE_VIRTUAL && opcode != Opcode.INVOKE_VIRTUAL_RANGE) return null
-    val reference = (this as ReferenceInstruction).reference as? MethodReference ?: return null
-    if (reference.definingClass != "Landroid/app/Activity;") return null
+private const val ACTIVITY = "Landroid/app/Activity;"
+
+private fun BytecodePatchContext.isActivitySubclass(type: String): Boolean {
+    var current: String? = type
+    repeat(32) {
+        if (current == ACTIVITY) return true
+        current = classDefByOrNull(current ?: return false)?.superclass ?: return false
+    }
+    return false
+}
+
+private fun BytecodePatchContext.orientationCall(instruction: Instruction, includeSubclasses: Boolean): OrientationCall? {
+    if (instruction.opcode != Opcode.INVOKE_VIRTUAL && instruction.opcode != Opcode.INVOKE_VIRTUAL_RANGE) return null
+    val reference = (instruction as ReferenceInstruction).reference as? MethodReference ?: return null
+    if (reference.definingClass != ACTIVITY &&
+        !(includeSubclasses && isActivitySubclass(reference.definingClass))
+    ) {
+        return null
+    }
     val call = when (reference.name) {
         "setRequestedOrientation" -> OrientationCall.SET
         "getRequestedOrientation" -> OrientationCall.GET
@@ -46,10 +61,12 @@ private fun Instruction.orientationCall(): OrientationCall? {
  * Routes every Activity.set/getRequestedOrientation call outside the extension through
  * RotationLock and returns how many calls of each kind were replaced. The helper takes the
  * activity as its first parameter, so the registers stay. Throws if a kind in [required] has
- * no calls.
+ * no calls. With [includeSubclasses], calls that name an Activity subclass (an app calling
+ * setRequestedOrientation on its own activity type) are routed too.
  */
 internal fun BytecodePatchContext.routeOrientationCalls(
     required: Set<OrientationCall> = setOf(OrientationCall.SET),
+    includeSubclasses: Boolean = false,
 ): Map<OrientationCall, Int> {
     // Collect first, mutate after: mutableClassDefBy swaps the class map
     // entry, which must not happen mid-iteration.
@@ -57,7 +74,7 @@ internal fun BytecodePatchContext.routeOrientationCalls(
     classDefForEach { classDef ->
         if (classDef.type.startsWith(EXTENSION_PACKAGE)) return@classDefForEach
         if (classDef.methods.any { method ->
-                method.implementation?.instructions?.any { it.orientationCall() != null } == true
+                method.implementation?.instructions?.any { orientationCall(it, includeSubclasses) != null } == true
             }
         ) {
             targets += classDef.type
@@ -70,7 +87,7 @@ internal fun BytecodePatchContext.routeOrientationCalls(
             // Snapshot: replaceInstruction mutates the live list.
             val instructions = method.implementation?.instructions?.toList() ?: return@forEach
             instructions.forEachIndexed { index, instruction ->
-                val call = instruction.orientationCall() ?: return@forEachIndexed
+                val call = orientationCall(instruction, includeSubclasses) ?: return@forEachIndexed
                 val smali = when (instruction) {
                     is FiveRegisterInstruction -> {
                         val registers = listOf(

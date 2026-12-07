@@ -75,6 +75,12 @@ val disablePairipLicensePatch = bytecodePatch(
         licenseActivityVoidMethods.forEach { name ->
             named(LICENSE_ACTIVITY, name, "V").methodOrNull?.addInstructions(0, "return-void")
         }
-        named(LICENSE_ACTIVITY, "logAndShowErrorDialog").methodOrNull?.addInstructions(0, "return-void")
+        // logAndShowErrorDialog has two overloads ((String) and
+        // (String, Exception)); neutralise both.
+        classDefByOrNull(LICENSE_ACTIVITY)?.let {
+            mutableClassDefBy(LICENSE_ACTIVITY).methods
+                .filter { it.name == "logAndShowErrorDialog" && it.returnType == "V" }
+                .forEach { it.addInstructions(0, "return-void") }
+        }
     }
 }

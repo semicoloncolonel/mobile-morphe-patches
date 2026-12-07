@@ -7,6 +7,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.patch.PatchAvailability
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -102,6 +103,20 @@ val disablePairipVmCheckPatch = bytecodePatch(
     }
 
     execute {
+        // 0. The recovered classes and the Seed are tied to one build. On any
+        //    other version the Seed writes to holder classes that no longer
+        //    exist, and the app dies at launch with NoClassDefFoundError in
+        //    pairipseed.Seed. Fail here instead, so the Manager reports the
+        //    problem rather than producing an app that cannot open.
+        val versionCode = packageMetadata.versionCode
+        if (versionCode != Constants.RESTORE_VERSION_CODE) {
+            throw PatchException(
+                "Zedge ${packageMetadata.versionName} ($versionCode) is not supported. " +
+                    "This patch only works on Zedge ${Constants.RESTORE_VERSION_NAME} " +
+                    "(${Constants.RESTORE_VERSION_CODE}), because every Zedge update changes the Pairip data it restores.",
+            )
+        }
+
         // 1. StartupLauncher.launch(): replace the VMRunner.invoke(startupProgram)
         //    call with Seed.seedAll(), so the holders are populated exactly where
         //    the VM used to run, before any library <clinit> reads one. Replacing

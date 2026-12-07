@@ -136,25 +136,34 @@ public final class LocalSubtitles {
     }
 
     /** The file picker returned a file. */
-    static void onPicked(Context context, Uri uri) {
+    static void onPicked(Context activity, Uri uri) {
         Object video = menuVideo.get();
         if (video == null) return;
-        try {
-            String text = convert(read(context, uri));
-            try (FileOutputStream out = new FileOutputStream(file(context))) {
-                out.write(text.getBytes(StandardCharsets.UTF_8));
+        Context context = activity.getApplicationContext();
+        Handler main = new Handler(Looper.getMainLooper());
+        // A cloud document provider can take a long time to deliver the file.
+        Thread worker = new Thread(() -> {
+            try {
+                String text = convert(read(context, uri));
+                try (FileOutputStream out = new FileOutputStream(file(context))) {
+                    out.write(text.getBytes(StandardCharsets.UTF_8));
+                }
+                String id = id(video);
+                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                    .putString(PREF_TITLE, id).apply();
+                main.post(() -> {
+                    boundId = id;
+                    restored = true;
+                    localEntry = null;
+                    reload(video);
+                });
+            } catch (Throwable t) {
+                Log.w(TAG, "could not read the subtitle file", t);
+                main.post(() -> Toast.makeText(context, "Could not read that subtitle file",
+                    Toast.LENGTH_LONG).show());
             }
-            boundId = id(video);
-            restored = true;
-            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                .putString(PREF_TITLE, boundId).apply();
-            localEntry = null;
-        } catch (Throwable t) {
-            Log.w(TAG, "could not read the subtitle file", t);
-            Toast.makeText(context, "Could not read that subtitle file", Toast.LENGTH_LONG).show();
-            return;
-        }
-        new Handler(Looper.getMainLooper()).post(() -> reload(video));
+        }, "msp-subtitle-load");
+        worker.start();
     }
 
     private static void reload(Object video) {

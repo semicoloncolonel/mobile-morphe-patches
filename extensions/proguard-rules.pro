@@ -402,6 +402,14 @@
 # only from injected smali via invoke-static.
 -keep class semicoloncolonel.mobilestream.extension.shared.misc.RotationLock { public static *; }
 
+# Fandango at Home and Fox One — "Respect rotation lock". set/getRequestedOrientation are
+# called only from injected smali via invoke-static.
+-keep class semicoloncolonel.mobilestream.extension.shared.misc.FixedRotationLock { public static *; }
+
+# Movies Anywhere — "Picture-in-picture". enter is called only from the injected
+# onUserLeaveHint override via invoke-static.
+-keep class semicoloncolonel.mobilestream.extension.moviesanywhere.misc.PictureInPicture { public static *; }
+
 # Koupon — "Keep new-user promo codes" and "Block analytics & tracking". These
 # methods are called only from injected smali via invoke-static.
 -keep class semicoloncolonel.mobilestream.extension.kouponai.misc.PromoWindow {

@@ -14,6 +14,12 @@ I only pick up an app another source covers when that source has stopped keeping
 
 If a hook you need already exists in another app's patch here, move it into `shared/` and use it from both instead of copying it.
 
+## Credit
+
+Your name goes in the commit, the changelog, and [NOTICE](NOTICE) if you send a patch or a technique others build on.
+
+When you build on someone else's work, name them in the patch's header comment with a link to the original, and add them to NOTICE with the license. If you port their code, add a `Co-authored-by:` line for them in the commit. Credit ideas too, not only copied code. If you're not sure whether something needs credit, give it.
+
 ## Steps
 
 1. Fork the repo and branch from `dev`. `main` is for stable releases.
@@ -34,4 +40,4 @@ For a new app, go through the [new app checklist](.github/NEW_APP_CHECKLIST.md).
 
 ## License
 
-GPL-3.0. Contributions are licensed the same way.
+GPL-3.0, with the additional terms at the end of [LICENSE](LICENSE): forks keep NOTICE and the credits in the source, and say they're changed. Contributions are licensed the same way.

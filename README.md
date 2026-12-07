@@ -85,7 +85,9 @@ These patches are free and will stay free. If they save you time and money, and 
 
 ## Credits
 
-Some patches are phone ports of [ajstrick81's Android TV patches](https://github.com/ajstrick81/morphe-androidtv-patches), and the original hook designs are their work. For Android TV apps that neither this source nor [TV Morphe Patches](https://github.com/semicoloncolonel/tv-morphe-patches) lists, use the original project. [NOTICE](NOTICE) lists every project these patches build on.
+This project stands on other people's work. Some patches are phone ports of [ajstrick81's Android TV patches](https://github.com/ajstrick81/morphe-androidtv-patches), and the original hook designs are theirs. [Morphe](https://github.com/MorpheApp/morphe-patches) and [ReVanced](https://github.com/ReVanced) built the patcher and much of what the shared patches use. The Pairip and Netflix work builds on hoo-dles, kondratjev, and RLib.
+
+For Android TV apps that neither this source nor [TV Morphe Patches](https://github.com/semicoloncolonel/tv-morphe-patches) lists, use ajstrick81's project. [NOTICE](NOTICE) lists every project these patches build on and what each one contributed.
 
 ## Disclaimer
 

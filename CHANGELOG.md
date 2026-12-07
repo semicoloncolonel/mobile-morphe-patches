@@ -1,3 +1,14 @@
+# [1.3.0-dev.79](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.78...v1.3.0-dev.79) (2026-12-07)
+
+
+### Features
+
+* **Disney+:** Add experimental auto-skip and Skip Are you still watching ([71f215f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/71f215fa2cadfce37607da9dc7a51051479b0155))
+* **HBO Max:** Add experimental auto-skip, Skip Are you still watching, and Respect rotation lock ([136f5f9](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/136f5f90d5155021ff2bee7c7826a722c9db7f6f))
+* **Paramount+:** Add experimental auto-skip intro and Skip Are you still watching ([ecbae12](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ecbae124e835dba7a14ac6ff881ae8c72ffc26c6))
+* **Peacock:** Add experimental auto-skip and Respect rotation lock ([db2f5b6](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/db2f5b652e8794f2f8de1c33a9e5fcc1319b6bb1))
+* **Prime Video:** Add experimental auto-skip and Skip Are you still watching ([916faa4](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/916faa4476b29698eb749f618df48f5714583264))
+
 # [1.3.0-dev.78](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.77...v1.3.0-dev.78) (2026-12-07)
 
 

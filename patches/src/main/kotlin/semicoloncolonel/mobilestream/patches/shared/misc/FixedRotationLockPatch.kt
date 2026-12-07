@@ -8,7 +8,8 @@ import app.morphe.patcher.patch.bytecodePatch
 // Activity.setRequestedOrientation and getRequestedOrientation call in the app
 // goes through the FixedRotationLock extension (routeOrientationCalls in
 // RotationLockCalls.kt), which swaps SENSOR_LANDSCAPE for USER_LANDSCAPE (and
-// the portrait equivalent) and drops SENSOR requests while auto-rotate is off.
+// the portrait equivalent). While auto-rotate is off, SENSOR requests become the
+// fixed orientation the screen is in, also when auto-rotate is turned off later.
 //
 // The other "Respect rotation lock" patches (Netflix, HBO Max, Peacock, and the
 // shared Starz, MGM+, Sundance Now, and Fawesome patch) use RotationLock

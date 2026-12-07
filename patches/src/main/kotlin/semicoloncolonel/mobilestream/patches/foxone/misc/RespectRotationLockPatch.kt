@@ -7,8 +7,9 @@ import semicoloncolonel.mobilestream.patches.shared.misc.fixedRotationLockPatch
 // player fragment's OrientationEventListener then asks for
 // SCREEN_ORIENTATION_SENSOR once the phone is turned to match, without
 // checking the auto-rotate setting. From then on the player turns with the
-// phone even when rotation is locked. The shared patch drops SENSOR requests
-// while auto-rotate is off, so the orientation the button set stays in place.
+// phone even when rotation is locked. The shared patch turns SENSOR into the
+// fixed orientation the screen is in while auto-rotate is off, and does the
+// same if auto-rotate is turned off during playback.
 
 @Suppress("unused")
 val respectRotationLockPatch = fixedRotationLockPatch(

@@ -76,7 +76,7 @@ The patches do not unlock paid content. For a few apps, a patch hides the paywal
 
 ## Support
 
-These patches are free and will stay free. If they save you time and you would like to support the work, you can [buy me a coffee](https://buymeacoffee.com/steven). It is optional, and it unlocks nothing.
+These patches are free and will stay free. If they save you time and money, and you would like to support the work, you can [buy me a coffee](https://buymeacoffee.com/steven).
 
 ## Credits
 

@@ -51,6 +51,15 @@ internal object GetSubtitlesFingerprint : Fingerprint(
     parameters = listOf(),
 )
 
+// A second getter for the same field. The captions menu reads it to decide
+// which row to check.
+internal object GetSubtitleFingerprint : Fingerprint(
+    definingClass = VIDEO_API,
+    name = "getSubtitle",
+    returnType = "Ljava/util/List;",
+    parameters = listOf(),
+)
+
 internal object CreateMediaItemFingerprint : Fingerprint(
     returnType = MEDIA_ITEM,
     parameters = listOf(VIDEO_API),
@@ -106,7 +115,7 @@ val loadLocalSubtitlesPatch = bytecodePatch(
 
     execute {
         // 1. Every subtitle list Tubi reads for a title.
-        GetSubtitlesFingerprint.method.let { method ->
+        listOf(GetSubtitlesFingerprint.method, GetSubtitleFingerprint.method).forEach { method ->
             val instructions = method.implementation!!.instructions.toList()
             instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_OBJECT }
                 .map { it.index }.asReversed().forEach { index ->

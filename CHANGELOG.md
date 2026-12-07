@@ -1,3 +1,18 @@
+# [1.3.0-dev.77](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.76...v1.3.0-dev.77) (2026-12-07)
+
+
+### Bug Fixes
+
+* **Sam's Club, BJ's Wholesale Club:** Add both apps to the issue forms, the apps list, and the README counts ([1c32183](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1c32183047eef269eafd6457b8a691e363872bd7))
+* **Tubi:** Check the Local file row in the captions menu ([064cfb8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/064cfb81907d162d844d3697b732fe6f986a1023))
+* **Tubi:** Read the picked subtitle file off the main thread ([98317c0](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/98317c0ad9ed47ae356fd70c99ba17491fd7dd36))
+
+
+### Features
+
+* **Sam's Club, BJ's Wholesale Club:** Add support for Sam's Club 26.11.50 and BJ's Wholesale Club 15.15.0 ([0bf4fe2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0bf4fe2adc1fa677679a539b4e2ca51a8550d8ba))
+* **Tubi:** Add Load local subtitles ([3bb9717](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3bb97176f54809ef76b1e7e3fb3fc57a0d0a1e89))
+
 # [1.3.0-dev.76](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.75...v1.3.0-dev.76) (2026-12-06)
 
 

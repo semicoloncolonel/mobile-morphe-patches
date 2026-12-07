@@ -27,6 +27,7 @@ Morphe patches that remove ads and block tracking in the phone versions of strea
   <a href="docs/known-issues.md">Known issues</a> ·
   <a href="docs/faq.md">FAQ</a> ·
   <a href="docs/android-tv.md">Android TV</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="https://github.com/semicoloncolonel/mobile-morphe-patches/issues/new/choose">Report a problem</a>
 </p>
 
@@ -73,6 +74,10 @@ For an Android TV app, use the [TV patch source](docs/android-tv.md) instead.
 | [Extra features](docs/patches.md#extra-features) | Show release times, Watchlist filters, Save videos, Show poll results |
 
 The patches do not unlock paid content. For a few apps, a patch hides the paywall screen, and [What the patches do](docs/patches.md) lists them.
+
+## Contributing
+
+If you've patched an app this project covers, please send it here instead of starting a new source. See [CONTRIBUTING](CONTRIBUTING.md).
 
 ## Support
 

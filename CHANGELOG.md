@@ -1,3 +1,10 @@
+# [1.3.0-dev.83](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.82...v1.3.0-dev.83) (2026-12-07)
+
+
+### Bug Fixes
+
+* testing The Economist 4.116.0 ([0561fd6](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0561fd6edee2d37f69e886770c8ffb00fcb98d57))
+
 # [1.3.0-dev.82](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.81...v1.3.0-dev.82) (2026-12-07)
 
 

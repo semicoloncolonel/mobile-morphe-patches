@@ -1,3 +1,15 @@
+# [1.3.0-dev.84](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.83...v1.3.0-dev.84) (2026-12-07)
+
+
+### Bug Fixes
+
+* testing Xinhua News 5.4.3 ([c252152](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c25215235bc884f4b4656104e27eb861c15ce0ad))
+
+
+### Features
+
+* Add experimental Reject OneTrust consent for any app ([cbdd060](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/cbdd06029f4b6d8895f8c10c5472b712a9a7a697))
+
 # [1.3.0-dev.83](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.82...v1.3.0-dev.83) (2026-12-07)
 
 

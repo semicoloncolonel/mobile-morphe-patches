@@ -533,3 +533,7 @@
 # Universal "Reject OneTrust consent" (prototype). Called only from injected
 # smali in OTPublishersHeadlessSDK.
 -keep class semicoloncolonel.mobilestream.extension.shared.privacy.OneTrustConsent { public static *; }
+
+# Universal "Hide Braze in-app messages". Called only from injected smali in
+# BrazeInAppMessageManager.
+-keep class semicoloncolonel.mobilestream.extension.shared.misc.BrazeInAppMessages { public static *; }

@@ -118,6 +118,13 @@
     public static java.net.URL filterJsRequestUrl(java.net.URL);
 }
 
+# BJ's Wholesale Club: "Hide sponsored products". filterJsRequestUrl is called only from
+# injected smali via invoke-static, so R8 must keep both overloads as they are.
+-keep class semicoloncolonel.mobilestream.extension.bjs.ads.SponsoredRequestBlocker {
+    public static java.lang.String filterJsRequestUrl(java.lang.String);
+    public static java.net.URL filterJsRequestUrl(java.net.URL);
+}
+
 # "Hide device identifiers", Nearby Wi-Fi networks / Bluetooth scanning / Cell
 # tower info options. Every public static method replaces a framework call
 # at app call sites via injected invoke-static, so R8 must keep them as they are.

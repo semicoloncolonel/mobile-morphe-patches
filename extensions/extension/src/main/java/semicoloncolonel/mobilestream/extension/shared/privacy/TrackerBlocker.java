@@ -219,6 +219,11 @@ public final class TrackerBlocker {
             "prod.cm.publishers.advertising.a2z.com", // Amazon ad metrics
             // Kanopy (6.32.0)
             "sentry-tmp.kanopy.com", // Kanopy's Sentry server, which receives screenshots
+            // Sam's Club (26.11.50): Quantum Metric session replay. One host covers its
+            // config (cdn), its capture uploads (<subscription>-app), and rl.
+            "quantummetric.com",
+            // BJ's Wholesale Club (15.15.0): LogRocket session replay and its error reports.
+            "logrocket.io", "logrocket.com", "lr-intake.com",
             // GoWish (9.3.7): Amplitude Session Replay. Its events upload through
             // api2/api.eu.amplitude.com above; this is the config host that starts the
             // capture, so blocking it stops the recording at the source.

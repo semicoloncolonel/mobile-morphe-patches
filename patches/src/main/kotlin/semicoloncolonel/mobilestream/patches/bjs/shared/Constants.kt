@@ -1,8 +1,8 @@
 package semicoloncolonel.mobilestream.patches.bjs.shared
 
 import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -12,7 +12,7 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xD2232A,
         targets = listOf(
-            devTarget("15.15.0", versionCode = 1615150002, minSdk = 26),
+            AppTarget("15.15.0", versionCode = 1615150002, minSdk = 26),
         )
     )
 }

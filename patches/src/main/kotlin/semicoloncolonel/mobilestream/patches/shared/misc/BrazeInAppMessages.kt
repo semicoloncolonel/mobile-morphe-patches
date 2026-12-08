@@ -17,9 +17,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 //
 // Braze keeps the names of its public UI classes and of the listener method,
 // because apps implement the listener. Checked on WSJ 15.14.0, Reuters 8.1.0,
-// Fox Local 7.24.0, Max 22.1.0, MGM+ 243.0, Fox News 5.52.0, and Bumble
-// 5.495.0. Bumble renames the message model (IInAppMessage becomes b/c3y), so
-// the call is matched by its name and return type, with any one parameter.
+// Fox Local 7.24.0, Max 22.1.0, MGM+ 243.0, and Fox News 5.52.0.
 //
 // Only the manager's own call sites are hooked. An app's custom listener may
 // call the default one with invoke-super, and hooking that too would apply the
@@ -27,6 +25,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val MANAGER = "Lcom/braze/ui/inappmessage/BrazeInAppMessageManager;"
 private const val OPERATION = "Lcom/braze/ui/inappmessage/InAppMessageOperation;"
+private const val MESSAGE = "Lcom/braze/models/inappmessage/IInAppMessage;"
 private const val EXTENSION =
     "Lsemicoloncolonel/mobilestream/extension/shared/misc/BrazeInAppMessages;->override(Ljava/lang/Object;)Ljava/lang/Object;"
 
@@ -34,8 +33,7 @@ private fun ReferenceInstruction.isBeforeDisplayed(): Boolean {
     val reference = reference as? MethodReference ?: return false
     return reference.name == "beforeInAppMessageDisplayed" &&
         reference.returnType == OPERATION &&
-        reference.parameterTypes.size == 1 &&
-        reference.parameterTypes[0].toString().startsWith("L")
+        reference.parameterTypes.map { it.toString() } == listOf(MESSAGE)
 }
 
 /**

@@ -2,7 +2,7 @@
 
 Everything runs on the device, inside the patched app. The patches do not send data anywhere. [Supported apps](apps.md) lists which patches each app has, and [Known issues](known-issues.md) lists what does not work yet.
 
-**Contents:** [Ads](#ads) · [Pop-ups and prompts](#pop-ups-and-prompts) · [AI features](#ai-features) · [Privacy](#privacy) · [Playback](#playback) · [Sign-in and startup](#sign-in-and-startup) · [Needed for the app to run](#needed-for-the-app-to-run) · [Extra features](#extra-features)
+**Contents:** [Ads](#ads) · [Pop-ups and prompts](#pop-ups-and-prompts) · [AI features](#ai-features) · [Privacy](#privacy) · [Playback](#playback) · [Sign-in and startup](#sign-in-and-startup) · [Needed for the app to run](#needed-for-the-app-to-run) · [Extra features](#extra-features) · [Patches for any app](#patches-for-any-app)
 
 ## Ads
 
@@ -421,3 +421,11 @@ These patches are off by default.
 **Show poll results** (Truth Social) adds each option's share of the votes to its label before you vote, such as "Yes · 62%". The server sends the counts, but the app shows them only after you vote. You can still vote.
 
 **Show sensitive media** (Truth Social) shows the media in posts marked sensitive without blurring it first. Content warnings written by the author still show.
+
+## Patches for any app
+
+These patches are not tied to an app, and Morphe Manager offers them for every app. They are experimental and off by default.
+
+| Patch | What it does |
+|-------|--------------|
+| Spoof signature | Makes the app see its original signature when it checks its own, so a self-check that closes a re-signed app passes. Servers still see the new signature. |

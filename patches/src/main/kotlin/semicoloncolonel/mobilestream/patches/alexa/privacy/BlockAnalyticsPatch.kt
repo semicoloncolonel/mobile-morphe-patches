@@ -10,18 +10,19 @@ import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackersAtDns
 
 // Alexa 2.2.739222.0 sends device metrics through Amazon's Minerva client,
-// the same one Prime Video uses, to *.prod.service.minerva.devices.a2z.com,
-// and crash reports to its own Bugsnag endpoints
-// (bugsnag.alexa-mobile.amazon.dev). Minerva reports every batch as uploaded
-// without sending it. Both hosts are also on TrackerBlocker's list, enforced at
-// URLConnection, at OkHttp where the app keeps OkHttp's public API, and at DNS.
-// Alexa has no Firebase Analytics.
+// the same one Prime Video uses, to *.prod.service.minerva.devices.a2z.com.
+// Minerva reports every batch as uploaded without sending it, and the host is
+// also on TrackerBlocker's list, enforced at URLConnection, at OkHttp where the
+// app keeps OkHttp's public API, and at DNS. Alexa has no Firebase Analytics.
+//
+// Crash reports are left alone, as in most apps' Block analytics & tracking:
+// Disable Bugsnag stops them.
 //
 // Not touched: sign-in, voice requests, devices, routines, and skills.
 @Suppress("unused")
 val blockAnalyticsPatch = bytecodePatch(
     name = "Block analytics & tracking",
-    description = "Stops Alexa's device metrics and Bugsnag crash reports.",
+    description = "Stops Alexa's device metrics. Disable Bugsnag stops its crash reports.",
     default = false,
 ) {
     category("Privacy")

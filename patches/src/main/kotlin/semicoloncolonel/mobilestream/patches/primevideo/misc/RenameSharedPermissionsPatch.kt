@@ -10,6 +10,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
+import semicoloncolonel.mobilestream.patches.shared.misc.requireNativeLibs
 import semicoloncolonel.mobilestream.patches.primevideo.shared.Constants
 import semicoloncolonel.mobilestream.patches.alexa.shared.Constants as Alexa
 
@@ -46,6 +47,13 @@ private val renamed = mutableMapOf<String, String>()
 
 private val renameManifestPermissionsPatch = resourcePatch {
     execute {
+        // Alexa's native libraries are only in its ABI split. This patch is on
+        // by default and the only one that is, so it runs Alexa's native
+        // library check itself rather than letting a base.apk through.
+        if (packageMetadata.packageName == Alexa.COMPATIBILITY.packageName) {
+            requireNativeLibs("Amazon Alexa", Alexa.NATIVE_LIBRARY)
+        }
+
         document("AndroidManifest.xml").use { document ->
             val manifest = document.documentElement
             val packageName = manifest.getAttribute("package")

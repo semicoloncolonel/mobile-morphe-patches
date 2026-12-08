@@ -46,6 +46,7 @@ body:
       options:
         - "ABC News"
         - "Al Jazeera"
+        - "Amazon Alexa"
         - "Amazon Shopping"
         - "AMC+"
         - "AP News"

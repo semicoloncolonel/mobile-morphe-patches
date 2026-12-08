@@ -19,5 +19,6 @@ object Constants {
 
     // Alexa's native libraries are only in the ABI split, so a base.apk alone
     // would crash at launch. Every Alexa patch depends on this check.
-    internal val REQUIRE_NATIVE_LIBS = requireNativeLibsPatch("Amazon Alexa", "libalexamobilereactnative.so")
+    internal const val NATIVE_LIBRARY = "libalexamobilereactnative.so"
+    internal val REQUIRE_NATIVE_LIBS = requireNativeLibsPatch("Amazon Alexa", NATIVE_LIBRARY)
 }

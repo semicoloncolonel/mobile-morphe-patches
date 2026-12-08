@@ -1,3 +1,10 @@
+# [1.4.0-dev.1](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0...v1.4.0-dev.1) (2026-12-08)
+
+
+### Features
+
+* **release:** Begin the 1.4.0 dev line ([8773ab2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8773ab2275bc7e92e4849cbd5f4c38bafbb35948))
+
 # [1.3.0](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.2.3...v1.3.0) (2026-12-08)
 
 This release adds 19 apps, for 117 in total. It also brings new playback patches to most streaming apps and updates 47 apps to newer versions.

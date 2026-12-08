@@ -1,3 +1,20 @@
+# [1.3.0-dev.89](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.88...v1.3.0-dev.89) (2026-12-08)
+
+
+### Bug Fixes
+
+* **Bumble, Hinge:** Accept Bumble 5.495.0 build 4159 and Hinge 10.15.0 ([77327a2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/77327a201fa7f648b1d7f48acc05652a62c8eb4a))
+* Keep Hide upsells and Reject Sourcepoint consent extension entry points ([9c82e34](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9c82e3444710329bbf617fd719c0106f734c833c))
+* Match a renamed message model in Hide Braze in-app messages ([a38e93a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a38e93a785c54cf109823f37e63a1c4332e2b8fe))
+
+
+### Features
+
+* Add Reject Sourcepoint consent ([540f098](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/540f0982d4fc11ea7edf3e74c9a55d28dae90dcb))
+* **Bumble, Hinge:** Add Hide rating prompt ([06abeac](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/06abeac9db3b7ea189080920fd23feba15fc10b8))
+* **Bumble, Hinge:** Block Snowplow, logz.io, GIPHY analytics and Split events ([32af8d0](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/32af8d0f01387a1cb18bb98716ae512b1384db7e))
+* **Bumble:** Add Hide upsells ([abd6bea](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/abd6beab73530e01fa61bbd51c03f65bddf6ddef))
+
 # [1.3.0-dev.88](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.87...v1.3.0-dev.88) (2026-12-08)
 
 

@@ -1,3 +1,21 @@
+# [1.3.0-dev.90](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.89...v1.3.0-dev.90) (2026-12-08)
+
+
+### Bug Fixes
+
+* **Beta Maniac, Zedge, Watch Duty:** Turn off the unlock patches by default ([5f956b0](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/5f956b088a3e0098f7b61d37cdab8d02cdba8a0c))
+* **NYT Games, The Weather Channel:** Turn off Unlock premium features by default and document it ([12f8cd2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/12f8cd2bf3e25f9a81ddf01c34b6d9d35ba3d545))
+
+
+### Reverts
+
+* Revert "feat: Add Reject Sourcepoint consent" ([6a9134c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/6a9134ce221a45aaf23732e05dfa08ea5e3cb3e1))
+* Revert "fix: Match a renamed message model in Hide Braze in-app messages" ([2a223b8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/2a223b87dd5073d3e5690caee4d4ecd37ed11194))
+* Revert "Merge pull request [#408](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/408) from semicoloncolonel/c/onetrust-universal" ([7bc853d](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7bc853d8bd51754aacf050ee7c985aea84509bd7))
+* Revert "Merge pull request [#409](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/409) from semicoloncolonel/feat/universal-sdk-patches" ([0045cfb](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0045cfb8a2264110d1c1578a2fd4ac0a307a06e0))
+* Revert "Merge pull request [#412](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/412) from semicoloncolonel/fix/rating-prompt-already-blocked" ([248b95b](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/248b95bd11bedf85b3b592c2f17e99da5fa78680))
+* Revert "Merge pull request [#413](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/413) from semicoloncolonel/feat/alexa" ([976df96](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/976df9644561e2b204bcd37d72fb9f5084a2b67a))
+
 # [1.3.0-dev.89](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.88...v1.3.0-dev.89) (2026-12-08)
 
 

@@ -198,14 +198,14 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 - NBA (Disable Ask NBA AI): the Ask NBA button on every screen and its tile on the Discover tab.
 - NewsBreak (Disable NewsBreak AI): Nia, the AI chat in the toolbar, home channel, profile, and search, and Scout, the reading assistant in articles. Hide AI summaries, which is off by default, also hides the AI-written summary card on crime and local-alert pages. That card is the incident description, so the page keeps only its title and transcript.
 - Prime Video: Alexa+, its chat button, and its companion mode.
-- Sam's Club: the Sparky assistant and the AI features on item and search pages.
+- Sam's Club: the Sparky assistant and the AI features on item and search pages. A search that Walmart answers in its AI search view still opens there, because that is the only place its products show.
 - Target: Ask Target, AI mode in search, the AI gift finder, the AI shopping list scanner, and AI replies in support chat. AI review summaries still show.
 - The Economist: the AI article summaries and the tooltip that introduces them. The AI-narrated audio of articles still plays.
 - The Home Depot: the Magic Apron assistant and its chat button on the store's web pages.
 - The Washington Post: Ask The Post AI, its Ask tab, AI article summaries, and the questions under articles.
 - T-Life: the T-Life AI assistant.
 - Truth Social: the Ask Perplexity AI button on Discover.
-- Walmart: the Sparky assistant and the AI features on item and search pages. Customer care chat falls back to the regular help pages.
+- Walmart: the Sparky assistant and the AI features on item and search pages. Customer care chat falls back to the regular help pages. A search that Walmart answers in its AI search view still opens there, because that is the only place its products show.
 - Xfinity: the Xfinity Assistant. Support steps that open it can stop working.
 
 - Yahoo News: Ask Scout, Yahoo's AI answer engine, with its tab, button, prompts, and announcement, the AI "Key takeaways" on stories, and the AI comment summaries.

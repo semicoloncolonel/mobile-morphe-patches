@@ -530,10 +530,6 @@
 # method the patch adds to VideoActivity.
 -keep class semicoloncolonel.mobilestream.extension.viki.misc.VikiPictureInPicture { public static *; }
 
-# Universal "Reject OneTrust consent" (prototype). Called only from injected
-# smali in OTPublishersHeadlessSDK.
--keep class semicoloncolonel.mobilestream.extension.shared.privacy.OneTrustConsent { public static *; }
-
 # Bumble — "Hide upsells". filter is called only from injected smali in the
 # promo block type lookup.
 -keep class semicoloncolonel.mobilestream.extension.bumble.misc.PromoBlockFilter { public static *; }

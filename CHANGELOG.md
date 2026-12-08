@@ -1,3 +1,11 @@
+# [1.3.0-dev.85](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.84...v1.3.0-dev.85) (2026-12-08)
+
+
+### Features
+
+* Add experimental Hide Braze in-app messages for any app ([b2ee926](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b2ee9262d207e02dcf2d7aca10bddc92d2998d16))
+* Add experimental universal rating, Airship, and attribution patches ([d70a113](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d70a113df5559a480592baaa2f45b9e3275a326f))
+
 # [1.3.0-dev.84](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.83...v1.3.0-dev.84) (2026-12-07)
 
 

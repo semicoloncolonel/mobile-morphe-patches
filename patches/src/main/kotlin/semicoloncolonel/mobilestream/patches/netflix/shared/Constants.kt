@@ -2,7 +2,6 @@ package semicoloncolonel.mobilestream.patches.netflix.shared
 
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 import app.morphe.patcher.patch.Compatibility
 
 object Constants {
@@ -26,7 +25,7 @@ object Constants {
             AppTarget("9.92.0 build 9 74772", versionCode = 74772),
             AppTarget("9.93.0 build 8 74808", versionCode = 74808),
             AppTarget("9.94.0 build 2 74816", versionCode = 74816),
-            devTarget("9.95.0 build 3 74836", versionCode = 74836),
+            AppTarget("9.95.0 build 3 74836", versionCode = 74836),
         ),
     )
 }

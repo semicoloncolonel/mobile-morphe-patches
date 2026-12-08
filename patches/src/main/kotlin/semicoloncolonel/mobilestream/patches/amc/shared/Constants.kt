@@ -3,7 +3,6 @@ package semicoloncolonel.mobilestream.patches.amc.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 object Constants {
     // 3.10.0 is a React Native rewrite on DICE's Doris player. Skip ads has a
@@ -14,7 +13,7 @@ object Constants {
         description = "The AMC+ phone app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x081424,
-        targets = listOf(AppTarget("1.8.62.1"), devTarget("3.10.0", versionCode = 200000306))
+        targets = listOf(AppTarget("1.8.62.1"), AppTarget("3.10.0", versionCode = 200000306))
     )
 
     // Skip launch video targets the native com.amcn.microapp build. 3.10.0 has
@@ -36,6 +35,6 @@ object Constants {
         description = "The AMC+ phone app.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x081424,
-        targets = listOf(devTarget("3.10.0", versionCode = 200000306))
+        targets = listOf(AppTarget("3.10.0", versionCode = 200000306))
     )
 }

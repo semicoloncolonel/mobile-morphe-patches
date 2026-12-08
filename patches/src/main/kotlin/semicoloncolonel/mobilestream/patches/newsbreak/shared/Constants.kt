@@ -1,9 +1,8 @@
 package semicoloncolonel.mobilestream.patches.newsbreak.shared
 
 import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.AppTarget
-import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
+import app.morphe.patcher.patch.Compatibility
 
 object Constants {
     val COMPATIBILITY = Compatibility(
@@ -15,8 +14,8 @@ object Constants {
         targets = listOf(
             AppTarget("26.46.0", versionCode = 26460028),
             AppTarget("26.46.1", versionCode = 26460110),
-            devTarget("26.46.2", versionCode = 26460202),
-            devTarget("26.49.0", versionCode = 26490012),
+            AppTarget("26.46.2", versionCode = 26460202),
+            AppTarget("26.49.0", versionCode = 26490012),
             AppTarget("26.45.1", versionCode = 26450101),
             AppTarget("26.44.1", versionCode = 26440104),
         )

@@ -102,7 +102,7 @@ Whatever the source, check that the version and version code match the table. Th
 
 | App | Patches | Tested version | Get it from | Last updated |
 |-----|---------|----------------|-------------|--------------|
-| Bumble | Block analytics & tracking (off by default)<br>Hide device identifiers (off by default)<br>Hide rating prompt (off by default)<br>Hide upsells (off by default)<br>Remove ads (off by default) | `5.495.0` | Google Play, or a full bundle | 12/08/26 |
+| Bumble | Block analytics & tracking (off by default)<br>Hide Braze in-app messages (experimental, off by default)<br>Hide device identifiers (off by default)<br>Hide rating prompt (off by default)<br>Hide upsells (off by default)<br>Remove ads (off by default) | `5.495.0` | Google Play, or a full bundle | 12/08/26 |
 | Bumble For Friends | Block analytics & tracking (off by default)<br>Hide device identifiers (off by default)<br>Hide rating prompt (off by default)<br>Hide upsells (off by default)<br>Remove ads (off by default) | `5.439.0` | Google Play, or a full bundle | 12/08/26 |
 | DrawNames | Strip affiliate links (experimental)<br>GmsCore support (experimental, off by default)<br>Block analytics & tracking (experimental, off by default) | `1.81.28`<br>`1.81.27` (experimental)<br>`1.81.24` (experimental) | Google Play, or a full bundle | 12/04/26 |
 | Hinge | Block analytics & tracking (off by default)<br>Hide device identifiers (off by default)<br>Hide rating prompt (off by default)<br>GmsCore support (off by default) | `10.16.0`<br>`10.15.0` | Google Play, or a full bundle | 12/07/26 |
@@ -161,6 +161,7 @@ Whatever the source, check that the version and version code match the table. Th
 
 | App | Patches | Tested version | Get it from | Last updated |
 |-----|---------|----------------|-------------|--------------|
+| Amazon Alexa | Rename shared permissions<br>Block analytics & tracking (experimental, off by default)<br>Disable Bugsnag (experimental, off by default) | `2.2.739222.0` (experimental) | Google Play, or a full bundle. Not a single `.apk` | 12/07/26 |
 | Beta Maniac | Disable Pairip license check<br>GmsCore support (off by default)<br>Unlock Premium (off by default) | `0.17.0` | Google Play, or a full bundle | 11/29/26 |
 | NYT Cooking | Hide rating prompt (experimental)<br>Skip ads (experimental)<br>Block analytics & tracking (experimental, off by default)<br>Disable auto-updates (off by default)<br>GmsCore support (experimental, off by default)<br>Hide device identifiers (experimental, off by default) | `2.144.0` (experimental) | Google Play, or a full bundle | 12/05/26 |
 | NYT Games | Hide rating prompt (experimental)<br>Skip ads (experimental)<br>Block analytics & tracking (experimental, off by default)<br>Disable auto-updates (off by default)<br>GmsCore support (experimental, off by default)<br>Hide device identifiers (experimental, off by default)<br>Unlock premium features (experimental, off by default) | `6.51.0` (experimental) | Google Play, or a full bundle. Not APKPure | 12/05/26 |

@@ -422,6 +422,8 @@ These patches are off by default.
 
 **Show sensitive media** (Truth Social) shows the media in posts marked sensitive without blurring it first. Content warnings written by the author still show.
 
+**Unlock premium features** (The New York Times, NYT Games, The Weather Channel) makes the app treat you as a subscriber, so the screens it locks on the phone open. Content that the server sends only to subscribers, such as a full article or a puzzle, can still be withheld. Experimental and off by default.
+
 ## Patches for any app
 
 These patches are not tied to an app, and Morphe Manager offers them for every app. They are experimental and off by default.

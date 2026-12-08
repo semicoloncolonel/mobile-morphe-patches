@@ -124,10 +124,8 @@ internal val blockPlayReviewSheetPatch = bytecodePatch {
 /**
  * The work of [blockPlayReviewSheetPatch], for a patch that runs it only when
  * one of its options is on. That patch must extend with the extension itself.
- * Returns how many calls it replaced.
  */
-internal fun BytecodePatchContext.blockPlayReviewSheet(): Int {
-    var replaced = 0
+internal fun BytecodePatchContext.blockPlayReviewSheet() {
     run {
         // RatingPromptBlocker builds its answer with Tasks.forResult. An app
         // that renamed it would crash on the replacement, so skip it instead.
@@ -162,12 +160,10 @@ internal fun BytecodePatchContext.blockPlayReviewSheet(): Int {
                         else -> return@forEachIndexed
                     }
                     method.replaceInstruction(index, smali)
-                    replaced++
                 }
             }
         }
     }
-    return replaced
 }
 
 // The shopping apps whose Hide prompts and pop-ups has a Rating prompt option.

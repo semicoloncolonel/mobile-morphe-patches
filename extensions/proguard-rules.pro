@@ -534,15 +534,6 @@
 # smali in OTPublishersHeadlessSDK.
 -keep class semicoloncolonel.mobilestream.extension.shared.privacy.OneTrustConsent { public static *; }
 
-# Universal "Reject Sourcepoint consent". rejectQueuedMessages /
-# rejectQueuedCampaigns are called only from injected smali in the Sourcepoint
-# SDK's message queue.
--keep class semicoloncolonel.mobilestream.extension.shared.privacy.SourcepointConsent { public static *; }
-
 # Bumble — "Hide upsells". filter is called only from injected smali in the
 # promo block type lookup.
 -keep class semicoloncolonel.mobilestream.extension.bumble.misc.PromoBlockFilter { public static *; }
-
-# Universal "Hide Braze in-app messages". Called only from injected smali in
-# BrazeInAppMessageManager.
--keep class semicoloncolonel.mobilestream.extension.shared.misc.BrazeInAppMessages { public static *; }

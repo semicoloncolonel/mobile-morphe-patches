@@ -1,3 +1,10 @@
+# [1.4.0-dev.2](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* testing DealSeek 1.68.6, Fox News 5.53.0, GoWish 9.3.9 ([8c210a7](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8c210a724f3d8dc28d7f23afd5c7e2dc681ebd0f))
+
 # [1.4.0-dev.1](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0...v1.4.0-dev.1) (2026-12-08)
 
 

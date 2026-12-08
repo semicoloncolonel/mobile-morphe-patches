@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-08T11:21:22",
-  "description": "# [1.4.0-dev.1](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0...v1.4.0-dev.1) (2026-12-08)\n\n\n### Features\n\n* **release:** Begin the 1.4.0 dev line ([8773ab2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8773ab2275bc7e92e4849cbd5f4c38bafbb35948))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.1/patches-1.4.0-dev.1.mpp",
+  "created_at": "2026-12-08T21:03:34",
+  "description": "# [1.4.0-dev.2](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-08)\n\n\n### Bug Fixes\n\n* testing DealSeek 1.68.6, Fox News 5.53.0, GoWish 9.3.9 ([8c210a7](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8c210a724f3d8dc28d7f23afd5c7e2dc681ebd0f))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.2/patches-1.4.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.1",
+  "version": "1.4.0-dev.2",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

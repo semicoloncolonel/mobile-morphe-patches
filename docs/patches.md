@@ -221,7 +221,6 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 
 - ABC News: mParticle, comScore, Braze, and Datadog.
 - Al Jazeera: Amplitude, Chartbeat, Conviva, and Brightcove's video analytics.
-- Amazon Alexa: Amazon's Minerva metrics.
 - AMC+: AppsFlyer, Braze, mParticle, Nielsen, New Relic, and NPAW/Youbora.
 - AP News: Adjust, Branch, Amplitude, Segment, comScore, Parse.ly, LiveRamp, Iterable, Permutive, Quantcast, and AP's BlueConic customer-data platform.
 - Apple TV: Apple's usage metrics, such as the pages you view and what you tap, play, and search for.
@@ -315,7 +314,6 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 | Block location tracking | Checkout 51 | Stops Foursquare's Movement SDK, which records the places you visit in the background and reports them with your user ID, gender, and birthday. Its background services and boot receivers are removed too. Checkout 51's own server still receives your location when you open the gas map, to find nearby stations. |
 | Block telemetry | YouTube TV | Stops quality reports, interaction logging, view tracking, and ad measurement. Watch history, resume points, location checks, and DRM licenses are left alone. |
 | Block TV discovery | T-Mobile Play | Stops Vizbee, which scans your home network for TVs. Sending video to a TV from the app stops working. |
-| Disable Bugsnag | Amazon Alexa | Stops Alexa's Bugsnag crash, ANR, and error reports. Alexa runs as it does before crash reporting starts. |
 | Incognito reading | The New York Times, The Washington Post, The Wall Street Journal | Stops the app from recording which articles you read and sending that record to the publisher. On The New York Times, it blocks NYT's own page-view and event trackers and the ad-targeting lookup that receives each article, and keeps opened articles out of Recently viewed. On The Washington Post, it blocks the reading-history service, the meter's log of the articles you read, and related-article suggestions, and the For You feed no longer receives your reading list. On The Wall Street Journal, it stops the per-article offer requests to Piano and leaves the article and your ID out of related-article suggestions. It includes Block analytics & tracking. The article itself is still requested with your account, because the paywall needs it, and related-article suggestions become general ones. |
 | Remove location access | RetailMeNot | Keeps the app from reading your location, even when location access is allowed. The app runs as it does when you deny location, and it does not show the permission request. |
 | Remove microphone access | White House | Removes the microphone permission, which no feature uses. |
@@ -388,7 +386,7 @@ These patches are off by default.
 | Disable Pairip license check | DealNews, DealSeek, Fox One, Moviebase, National Forests & Grasslands, RetailMeNot, White House | Google's Pairip check blocks any copy not installed from the Play Store, which includes every patched app. |
 | Disable signature check | CBS News | CBS News erases its data and closes when it is not signed by CBS. This also skips its block on rooted phones. |
 | Fix media connection crash | NPR | NPR closes when Android Auto, the Google app, or another approved player connects with a signature the app does not expect. The connection is refused or allowed instead. |
-| Rename shared permissions | Amazon Alexa, Prime Video | Lets Amazon Shopping and other Amazon apps install beside the patched app. |
+| Rename shared permissions | Prime Video | Lets Amazon Shopping and other Amazon apps install beside the patched Prime Video. |
 
 ## Extra features
 

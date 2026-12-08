@@ -23,7 +23,7 @@ When you build on someone else's work, name them in the patch's header comment w
 ## Steps
 
 1. Fork the repo and branch from `dev`. `main` is for stable releases.
-2. Build with `./gradlew :patches:build`. You'll need JDK 17, an Android SDK in `ANDROID_HOME`, and a GitHub token with `read:packages` in `GITHUB_TOKEN` (Morphe's packages are on GitHub).
+2. Build with `./gradlew :patches:build`. You'll need JDK 17, an Android SDK in `ANDROID_HOME`, and access to GitHub Packages, where Morphe's packages live: set `GITHUB_ACTOR` to your GitHub username and `GITHUB_TOKEN` to a token with `read:packages` (or put them in `~/.gradle/gradle.properties` as `gpr.user` and `gpr.key`).
 3. Patch the app, install it, and check that each patch you touched actually works on a phone.
 4. Open the PR against `dev` with the app version and the phone you tested on.
 

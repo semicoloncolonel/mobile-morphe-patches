@@ -1,3 +1,15 @@
+# [1.3.0-dev.87](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.86...v1.3.0-dev.87) (2026-12-08)
+
+
+### Bug Fixes
+
+* **Amazon Alexa:** Refuse base.apk with the setup patch alone, and correct the analytics description ([db0b03c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/db0b03cadb9362bd38df4a411c164e1eae9292fd))
+
+
+### Features
+
+* **Amazon Alexa:** Add experimental Block analytics & tracking and Disable Bugsnag ([f5da7e8](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f5da7e83ec6e8a29e178c23c970652d7eb84774e))
+
 # [1.3.0-dev.86](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.85...v1.3.0-dev.86) (2026-12-08)
 
 

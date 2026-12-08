@@ -94,7 +94,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 
 | Patch | App | What it hides |
 |-------|-----|---------------|
-| Hide rating prompt | Every app except Netflix, Settings Home, and the apps with Hide prompts and pop-ups, whose Rating prompt option does the same | Google Play's rate-this-app sheet. The app carries on as it does when Play decides not to show the sheet. Apps that rename Google's review code, such as Tubi and myAT&T, still show it. |
+| Hide rating prompt | Every app except Netflix, Settings Home, and the apps with Hide prompts and pop-ups, whose Rating prompt option does the same | Google Play's rate-this-app sheet. The app carries on as it does when Play decides not to show the sheet. Apps that rename Google's review code, such as Tubi and myAT&T, still show it. On Bumble, Bumble For Friends, and Hinge, which rename it, it is off by default and changes the renamed code instead. |
 | Hide donate button | AP News | The Donate link on Top Stories and the "Donate now" card on the account screen. Your account is not changed. |
 | Hide prompts and pop-ups | Apple TV | **Rating prompt**: The "Enjoying Apple TV?" prompt that asks for a review. It also stops Google Play's rate-this-app sheet. |
 | Hide prompts and pop-ups | CBS News | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys**: Qualtrics surveys and the rate-the-app prompt they can lead to. |
@@ -226,8 +226,8 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 - Apple TV: Apple's usage metrics, such as the pages you view and what you tap, play, and search for.
 - BBC: World News & Stories: Firebase/Google Analytics, AppsFlyer, comScore, and Chartbeat.
 - BJ's Wholesale Club: LogRocket session replay, mParticle, AppsFlyer, New Relic, Adobe Analytics, and Optimizely event logging.
-- Bumble: AppsFlyer, Braze, Statsig event logging, and Sentry.
-- Bumble For Friends: AppsFlyer and Sentry.
+- Bumble: AppsFlyer, Braze, Statsig event logging, Snowplow, logz.io log shipping, GIPHY analytics, and Sentry.
+- Bumble For Friends: AppsFlyer, logz.io log shipping, GIPHY analytics, and Sentry.
 - CBS News: Adobe Analytics, comScore, Nielsen, Mux, New Relic, Flurry, Kochava, and Moat.
 - CNBC: Adobe, Amplitude, AppsFlyer, CleverTap, comScore, Kochava, Nielsen, and Airship analytics.
 - CNN: Adobe, AppsFlyer, Chartbeat, comScore, and CNN's own data collection.
@@ -242,6 +242,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 - Fox News: Adobe, AppsFlyer, Chartbeat, comScore, Nielsen, and Fox's own ad telemetry and ad-ID graph.
 - Fox One: AppsFlyer, Braze, Conviva, comScore, Adobe Analytics, Nielsen, Mux, Datadog, Segment, and Contentsquare session replay.
 - HBO Max: Branch, Braze, comScore, AppsFlyer, and MediaMelon.
+- Hinge: AppsFlyer and Split's event logging. Split's feature flags, and Hinge's own data collection, which shares servers with the app, are left alone.
 - Hulu: AppsFlyer, Adobe Analytics, Conviva, and Nielsen.
 - JustWatch: JustWatch's own event tracking, AppsFlyer, Adjust, and Singular.
 - Kanopy: Mux, Mapbox map usage events, and Kanopy's Sentry crash reports, which include screenshots. Crashlytics is left alone.

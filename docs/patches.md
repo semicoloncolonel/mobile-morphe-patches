@@ -2,7 +2,7 @@
 
 Everything runs on the device, inside the patched app. The patches do not send data anywhere. [Supported apps](apps.md) lists which patches each app has, and [Known issues](known-issues.md) lists what does not work yet.
 
-**Contents:** [Ads](#ads) · [Pop-ups and prompts](#pop-ups-and-prompts) · [AI features](#ai-features) · [Privacy](#privacy) · [Playback](#playback) · [Sign-in and startup](#sign-in-and-startup) · [Needed for the app to run](#needed-for-the-app-to-run) · [Extra features](#extra-features)
+**Contents:** [Ads](#ads) · [Pop-ups and prompts](#pop-ups-and-prompts) · [AI features](#ai-features) · [Privacy](#privacy) · [Playback](#playback) · [Sign-in and startup](#sign-in-and-startup) · [Needed for the app to run](#needed-for-the-app-to-run) · [Extra features](#extra-features) · [Patches for any app](#patches-for-any-app)
 
 ## Ads
 
@@ -419,3 +419,20 @@ These patches are off by default.
 **Show poll results** (Truth Social) adds each option's share of the votes to its label before you vote, such as "Yes · 62%". The server sends the counts, but the app shows them only after you vote. You can still vote.
 
 **Show sensitive media** (Truth Social) shows the media in posts marked sensitive without blurring it first. Content warnings written by the author still show.
+
+## Patches for any app
+
+These patches are not tied to an app. They work on any app that includes the library they patch, including apps this project does not list, and Morphe Manager offers them for every app. If the app does not include the library, the patch stops with a message that says so, and nothing is changed. They are experimental and off by default.
+
+| Patch | What it does |
+|-------|--------------|
+| Hide Braze in-app messages | Hides the marketing pop-ups that apps show through Braze. The app still decides what to do with each message, so messages it uses for its own features keep working, but none is shown. Push notifications still arrive. |
+| Hide Airship in-app messages | Hides the marketing pop-ups that apps show through Airship. Push notifications still arrive. Some apps use Airship only for push, and the patch stops on those. |
+| Hide Google Play rating prompt | Stops Google Play's rate-this-app sheet. The app is told that Play chose not to show it. |
+| Reject OneTrust consent | Answers the OneTrust cookie and privacy banner with "Reject all" before it is shown. A choice you make later in the app's privacy settings is kept. |
+| Block AppsFlyer | Stops the AppsFlyer attribution SDK from starting or sending events. |
+| Block Adjust | Stops the Adjust attribution SDK from starting or sending events. Links that open the app still work. |
+| Block Kochava | Stops the Kochava attribution SDK from starting. |
+| Spoof signature | Makes the app see its original signature when it checks its own, so a self-check that closes a re-signed app passes. Servers still see the new signature. |
+
+Attribution SDKs tell ad networks which ad led to an install, and report sessions and in-app events. Blocking them does not affect sign-in or playback. Branch is not included, because apps use it to open shared links.

@@ -1,3 +1,10 @@
+# [1.3.0-dev.86](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.85...v1.3.0-dev.86) (2026-12-08)
+
+
+### Bug Fixes
+
+* Accept rating calls another patch already blocked in Hide Google Play rating prompt ([a22035c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a22035cb95d22dd268dff141bd8ab38342c85b9e))
+
 # [1.3.0-dev.85](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.84...v1.3.0-dev.85) (2026-12-08)
 
 

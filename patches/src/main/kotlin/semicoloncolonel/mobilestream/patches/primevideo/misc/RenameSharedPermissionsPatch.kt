@@ -11,9 +11,11 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
 import semicoloncolonel.mobilestream.patches.primevideo.shared.Constants
+import semicoloncolonel.mobilestream.patches.alexa.shared.Constants as Alexa
 
-// Prime Video declares custom permissions that every Amazon app with the MAP
-// sign-in SDK also declares (com.amazon.identity.*, com.amazon.dcp.sso.*, ...).
+// Prime Video and Amazon Alexa declare custom permissions that every Amazon
+// app with the MAP sign-in SDK also declares (com.amazon.identity.*,
+// com.amazon.dcp.sso.*, ...).
 // Android lets only apps with the same signing key declare the same
 // permission, so once the patched app is re-signed, installing Amazon
 // Shopping and other Amazon apps fails with
@@ -88,7 +90,7 @@ val renameSharedPermissionsPatch = bytecodePatch(
     description = "Renames shared Amazon permissions, so other Amazon apps can still install.",
 ) {
     category("Setup")
-    compatibleWith(Constants.COMPATIBILITY)
+    compatibleWith(Constants.COMPATIBILITY, Alexa.COMPATIBILITY)
 
     dependsOn(renameManifestPermissionsPatch)
 

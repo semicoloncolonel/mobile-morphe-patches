@@ -1,3 +1,11 @@
+# [1.3.0-dev.88](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.87...v1.3.0-dev.88) (2026-12-08)
+
+
+### Bug Fixes
+
+* Mark older Prime Video and Yahoo News versions as stable ([9aa30c5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9aa30c5219a7f92eefc9cf5e6c39fad465853475))
+* testing the latest Google Play releases of 16 apps ([c286441](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c286441c13e17bfde212707d0e77d4d444ccfae0))
+
 # [1.3.0-dev.87](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.86...v1.3.0-dev.87) (2026-12-08)
 
 

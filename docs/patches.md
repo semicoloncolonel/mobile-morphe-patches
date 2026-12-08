@@ -434,6 +434,7 @@ These patches are not tied to an app. They work on any app that includes the lib
 | Hide Airship in-app messages | Hides the marketing pop-ups that apps show through Airship. Push notifications still arrive. Some apps use Airship only for push, and the patch stops on those. |
 | Hide Google Play rating prompt | Stops Google Play's rate-this-app sheet. The app is told that Play chose not to show it. |
 | Reject OneTrust consent | Answers the OneTrust cookie and privacy banner with "Reject all" before it is shown. A choice you make later in the app's privacy settings is kept. |
+| Reject Sourcepoint consent | Answers the Sourcepoint cookie and privacy message with "Reject all" before it is shown, for example in Bumble and Bumble For Friends. The privacy settings screen still opens, and a choice you make there is kept. Sourcepoint only shows a message in regions its rules cover, such as the EU and UK. Untested on a device. |
 | Block AppsFlyer | Stops the AppsFlyer attribution SDK from starting or sending events. |
 | Block Adjust | Stops the Adjust attribution SDK from starting or sending events. Links that open the app still work. |
 | Block Kochava | Stops the Kochava attribution SDK from starting. |

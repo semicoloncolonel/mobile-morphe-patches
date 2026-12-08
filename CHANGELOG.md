@@ -1,3 +1,99 @@
+# [1.3.0](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.2.3...v1.3.0) (2026-12-08)
+
+This release adds 19 apps, for 117 in total. It also brings new playback patches to most streaming apps and updates 47 apps to newer versions.
+
+Patches marked *off by default* must be turned on in Morphe Manager. *Experimental* means not yet confirmed on every device.
+
+### Highlights
+
+- **19 new apps**, among them Bumble, Hinge, Sam's Club, The Economist, The Weather Channel and Zedge.
+- **Streaming playback:** auto-skip intros, skip "Are you still watching?", respect the rotation lock, and strip tracking from shared links. These cover Disney+, HBO Max, Netflix, Prime Video, Peacock and more.
+- **Paramount+** now also supports the international app.
+- **Spoof signature**, a new patch for any app, for apps that close when they detect a re-signed install.
+
+### New apps
+
+Most new apps also include optional privacy patches: Block analytics & tracking, Hide device identifiers and Disable auto-updates. Where the app needs them, they also include GmsCore support and Route traffic through a proxy. Each list below names only the patches specific to that app.
+
+**News and reading**
+- **The Economist:** Skip ads, Hide prompts and pop-ups. Off by default: Disable AI
+- **The Athletic:** Skip ads, Hide rating prompt
+- **The Business Times:** Skip ads
+- **NYT Cooking:** Skip ads, Hide rating prompt. Off by default: Library pass reminder
+- **NYT Games:** Skip ads, Hide rating prompt. Off by default: Library pass reminder, Unlock premium features
+- **Medscape** and **WebMD:** Skip ads
+
+**Shopping**
+- **Sam's Club:** Hide sponsored listings, Hide rating prompt. Off by default: Disable AI
+- **BJ's Wholesale Club:** Hide sponsored products, Hide rating prompt
+- **DrawNames:** Strip affiliate links
+- **GoWish:** privacy patches only
+
+**Dating**
+
+All of these are off by default.
+- **Bumble** and **Bumble For Friends:** Remove ads, Hide upsells, Hide rating prompt
+- **Hinge:** Hide rating prompt
+
+**Weather and safety**
+- **The Weather Channel:** Hide premium upsells, Hide rating prompt, Block analytics & tracking. Off by default: Unlock premium features
+- **Watch Duty:** Hide prompts and pop-ups. Off by default: Unlock local features
+
+**Entertainment and other apps**
+- **FreeDrama:** Skip ads
+- **Zedge Wallpapers & Ringtones:** Skip ads, Hide upsells and prompts. Off by default: Force local entitlement
+- **Beta Maniac:** Off by default: Unlock Premium
+
+FreeDrama, Zedge and Beta Maniac include the Pairip patches they need to run once patched.
+
+### New patches for supported apps
+
+#### Streaming
+
+Unless a note says otherwise, these are off by default and experimental.
+
+| Patch | Apps |
+| --- | --- |
+| Auto-skip intros, recaps or credits | AMC+, Disney+, Fawesome, HBO Max, MGM+, Paramount+, Peacock, Prime Video, Shudder, Starz, Tubi, Viki |
+| Skip "Are you still watching?" | Disney+, Fandango at Home, HBO Max, Paramount+, PBS, Prime Video, Starz, Tubi |
+| Respect rotation lock | Fandango at Home, Fawesome, Fox One, HBO Max, MGM+, Peacock, Starz, Sundance Now |
+| Strip tracking from shared links | ESPN, Fandango at Home, Netflix, NFL, Prime Video, Tubi, Xumo Play, YouTube TV |
+| Background audio | Fox One, NFL |
+| Picture-in-picture | Movies Anywhere, Viki |
+| Skip ads | Netflix |
+| Force highest quality (not experimental) | Apple TV, MLB, NBA, Viki. On by default for Pluto TV |
+
+Also new:
+- **Paramount+ (international app):** Skip ads, Enable picture-in-picture, Force highest quality, Skip launch video. Off by default: Auto-skip intro, Skip "Are you still watching?"
+- **Tubi:** Load local subtitles
+- **CNN:** Disable autoplay (off by default)
+
+#### News
+
+- **BBC, Reuters, Yonhap News English:** Skip cookies
+- **AP News:** Skip ad personalization
+- **CNA:** Skip ads, Hide games
+- **South China Morning Post:** Skip tracking notice, Suppress Piano paywall
+- **The Straits Times:** Hide article sections. Off by default: Hide subscribe banner, Route traffic through a proxy
+- **The New York Times:** Unlock premium features (off by default)
+
+#### Other
+
+- **Libby:** Volume buttons turn pages, Block analytics & tracking (both off by default)
+
+### Patches for any app
+
+- **Spoof signature** (off by default): shows an app its original signature when it checks itself, so apps that close after being re-signed keep running.
+
+### Newer app versions
+
+<details>
+<summary>47 apps now have patches for a newer version</summary>
+
+ABC News 8.102.0 · Al Jazeera 12.3.0 · AMC+ 3.10.0 · AP News 6.33 · Best Buy 26.12.10 · CVS 26.11.50 · DealNews 10.7.4 · Disney+ 26.22.0 · ESPN 8.31.0 · Fawesome 21.6 · Fox Local 7.24.0 · Fox One 1.28.0 · Hulu 6.36.0 · JustWatch 26.48.1 · Kanopy 6.33.0 · Koupon 3.1.10 · MGM+ 243.0 · MLB 26.23.0 · MS NOW 14.8.0 · NBA 1.5.0 · Netflix 9.94.0, 9.95.0 · NewsBreak 26.46.2, 26.49.0 · NFL 61.0.23 · Paramount+ 17.5.0 · Peacock 7.11.25 · Plex 2026.23.1 · Pluto TV 17.5.0 · Prime Video 3.0.482, 3.0.483 · Recreation.gov 2.2.70 · South China Morning Post 7.2.10 · Starz 6.12.3 · Substack 3.16.0 · T-Life 12.6.0 · The Daily Wire 3.5.25 · The Home Depot 8.2.9 · The New York Times 12.2.0 · The Wall Street Journal 15.14.0 · The Washington Post 7.21.1 · theScore 26.17.0 · Truth Social 1.29.0 · Tubi 10.46.1, 10.48.0 · Visible 3.0.8 · White House 47.7.13 · Xfinity 6.16.1 · Yahoo Finance 26.24.0 · Yahoo News 101.0.0, 101.0.1 · YouTube TV 10.49.0
+
+</details>
+
 # [1.3.0-dev.91](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.90...v1.3.0-dev.91) (2026-12-08)
 
 

@@ -153,6 +153,13 @@ public final class TrackerBlocker {
             "analytics.plex.tv", // Plex's own event collector
             "plex.adsmeasurement.com", // Plex ad measurement
             "prodregistryv2.org", // Statsig event logging (not its flag hosts)
+            // Bumble (5.495.0) and Bumble For Friends (5.439.0). Bumble's Snowplow collector,
+            // com-bumble-prod1.collector.snplow.net, is covered by "snplow.net" above.
+            "logz.io", // logz.io log shipping (listener-wa.logz.io)
+            "giphy-analytics.giphy.com", // GIPHY's view and send events (not its GIF API)
+            // Hinge (10.15.0). Split's flag hosts (sdk, auth, streaming) are left alone.
+            "events.split.io", // Split impressions and tracked events
+            "telemetry.split.io", // Split SDK telemetry
             // Fandango at Home (10.24)
             "kochava.kvaedit.site", "kochava.dewrain.life", // Kochava fallback hosts
             "kvaedit.site", "dewrain.life", "dewrain.site", "dewrain.world", // Kochava rotating failover domains

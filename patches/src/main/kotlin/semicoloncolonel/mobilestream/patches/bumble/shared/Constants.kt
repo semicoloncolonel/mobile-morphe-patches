@@ -15,7 +15,11 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xFFC629,
         targets = listOf(
-            AppTarget("5.495.0", versionCode = 4158),
+            // 5.495.0 ships under two version codes, 4158 and 4159 (the
+            // Android 12L and later build). A target holds one code per ABI and
+            // a version can be listed only once, so no code is pinned and both
+            // builds are accepted.
+            AppTarget("5.495.0"),
         )
     )
 

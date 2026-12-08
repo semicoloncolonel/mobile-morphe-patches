@@ -19,6 +19,7 @@ private val DisableAdsTogglePersistentFingerprint = Fingerprint(
 
 @Suppress("unused")
 val forceLocalEntitlementPatch = bytecodePatch(
+    default = false,
     name = "Force local entitlement",
     description = "Forces the local ad-free / Zedge Plus entitlement flags on-device.",
 ) {

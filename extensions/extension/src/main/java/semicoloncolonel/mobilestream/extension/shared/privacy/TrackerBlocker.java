@@ -196,6 +196,8 @@ public final class TrackerBlocker {
             "quantserve.com", "quantcount.com", // Quantcast measurement
             "tahoe-analytics.publishers.advertising.a2z.com", // Amazon publisher ad analytics
             "apcdp.apnews.com", // AP News BlueConic customer-data platform
+            // Amazon Alexa (2.2.739222.0)
+            "minerva.devices.a2z.com", // Amazon device metrics
             // SiriusXM (2610.4.0)
             "evergage.com", // Salesforce Personalization (Evergage)
             // The Weather Channel (16.31.0): event pipelines, marketing engagement,

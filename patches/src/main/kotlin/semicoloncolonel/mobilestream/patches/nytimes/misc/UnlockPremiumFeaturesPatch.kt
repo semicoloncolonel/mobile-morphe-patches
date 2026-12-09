@@ -8,29 +8,25 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import semicoloncolonel.mobilestream.patches.nytimes.shared.Constants
 
-// Experimental. The app decides local access from booleans on the shared
-// NYT entitlement object. Every isEntitledForNews check reads that field.
-// Rewriting the getter to return true makes the local lock state pass.
+// Experimental. Forces the local news entitlement check to return true.
+// The meter still counts free page views and the server may still withhold
+// the full article body.
 //
-// The meter service is a separate system that still counts free page views.
-// Forcing the entitlement does not reset the meter, and the server may still
-// withhold the full article body.
-//
-// The fingerprint has no top-level name constraint. The custom matcher accepts
-// either the exact method name or any boolean method that references the
-// string "isEntitledForNews". This lets a renamed getter still match as long
-// as the string remains. Parameters are not constrained. UNLOCK_COMPATIBILITY
-// has no version targets.
+// No return-type or parameter constraints. Matches any method whose name is
+// isEntitledForNews or isSubscribedForNews, or that references either string.
+// UNLOCK_COMPATIBILITY has no version targets.
 
 internal object IsEntitledForNewsFingerprint : Fingerprint(
-    returnType = "Z",
     custom = { method, _ ->
-        method.name == "isEntitledForNews" ||
+        val name = method.name
+        name == "isEntitledForNews" || name == "isSubscribedForNews" ||
             method.implementation?.instructions?.any { instruction ->
                 instruction.opcode == Opcode.CONST_STRING &&
                     (instruction as? ReferenceInstruction)?.reference is StringReference &&
-                    ((instruction as ReferenceInstruction).reference as StringReference)
-                        .string.contains("isEntitledForNews")
+                    run {
+                        val s = ((instruction as ReferenceInstruction).reference as StringReference).string
+                        s.contains("isEntitledForNews") || s.contains("isSubscribedForNews")
+                    }
             } == true
     },
 )

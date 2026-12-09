@@ -15,6 +15,8 @@ import semicoloncolonel.mobilestream.patches.freedrama.shared.Constants
 // This forces the check to pass and neutralises the error/close-app paths so
 // the app proceeds to its own UI. It is the on-device license check only; it
 // does not touch Play Integrity attestation and unlocks no paid content.
+//
+// Credit for the approach: hoo-dles / kondratjev (license check).
 
 private const val LICENSE_CLIENT = "Lcom/pairip/licensecheck/LicenseClient;"
 private const val LICENSE_ACTIVITY = "Lcom/pairip/licensecheck/LicenseActivity;"

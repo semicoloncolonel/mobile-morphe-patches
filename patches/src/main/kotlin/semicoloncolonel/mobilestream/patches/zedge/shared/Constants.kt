@@ -11,6 +11,11 @@ object Constants {
     const val RESTORE_VERSION_NAME = "9.46.1"
     const val RESTORE_VERSION_CODE = "94600100"
 
+    // License-check bypass and coin forces can apply to newer builds.
+    // The full VM restore still requires a new frida-dexdump for each version.
+    const val COINS_VERSION_NAME = "9.48.0"
+    const val COINS_VERSION_CODE = "94800000"
+
     val COMPATIBILITY = Compatibility(
         name = "Zedge Wallpapers & Ringtones",
         packageName = "net.zedge.android",
@@ -19,6 +24,7 @@ object Constants {
         appIconColor = 0x1BC0A4,
         targets = listOf(
             AppTarget(RESTORE_VERSION_NAME, versionCode = RESTORE_VERSION_CODE.toInt(), minSdk = 29),
+            AppTarget(COINS_VERSION_NAME, versionCode = COINS_VERSION_CODE.toInt(), minSdk = 29),
         ),
     )
 }

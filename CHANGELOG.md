@@ -1,3 +1,10 @@
+# [1.4.0-dev.5](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.4...v1.4.0-dev.5) (2026-12-09)
+
+
+### Bug Fixes
+
+* **The New York Times:** unlock premium features applies to any version ([b5db293](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b5db29316812618f6b610ceb786668d61b720aff))
+
 # [1.4.0-dev.4](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.3...v1.4.0-dev.4) (2026-12-09)
 
 

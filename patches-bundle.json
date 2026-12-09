@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-09T01:28:38",
-  "description": "# [1.4.0-dev.4](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.3...v1.4.0-dev.4) (2026-12-09)\n\n\n### Features\n\n* **HBO Max:** Hide upsell messages ([687ff35](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/687ff3580544bef054cc7dc9c979a541253d57a2))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.4/patches-1.4.0-dev.4.mpp",
+  "created_at": "2026-12-09T06:19:41",
+  "description": "# [1.4.0-dev.5](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.4...v1.4.0-dev.5) (2026-12-09)\n\n\n### Bug Fixes\n\n* **The New York Times:** unlock premium features applies to any version ([b5db293](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b5db29316812618f6b610ceb786668d61b720aff))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.5/patches-1.4.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.4",
+  "version": "1.4.0-dev.5",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

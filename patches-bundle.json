@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-09T08:06:32",
-  "description": "# [1.4.0-dev.11](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.10...v1.4.0-dev.11) (2026-12-09)\n\n\n### Bug Fixes\n\n* **cnbc:** only force methods that have an implementation ([344cb57](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/344cb57624869011b506c9cb0f6fbff007ba7117))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.11/patches-1.4.0-dev.11.mpp",
+  "created_at": "2026-12-09T08:17:08",
+  "description": "# [1.4.0-dev.12](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.11...v1.4.0-dev.12) (2026-12-09)\n\n\n### Bug Fixes\n\n* **cnbc:** also force isLockedContent false and isPremiumContent true ([89d80e3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/89d80e36be242b7a577f84f45bbe3d1250cb43e0))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.12/patches-1.4.0-dev.12.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.11",
+  "version": "1.4.0-dev.12",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

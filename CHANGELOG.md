@@ -1,3 +1,10 @@
+# [1.4.0-dev.12](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.11...v1.4.0-dev.12) (2026-12-09)
+
+
+### Bug Fixes
+
+* **cnbc:** also force isLockedContent false and isPremiumContent true ([89d80e3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/89d80e36be242b7a577f84f45bbe3d1250cb43e0))
+
 # [1.4.0-dev.11](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.10...v1.4.0-dev.11) (2026-12-09)
 
 

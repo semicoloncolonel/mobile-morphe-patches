@@ -1,3 +1,11 @@
+# [1.4.0-dev.6](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.5...v1.4.0-dev.6) (2026-12-09)
+
+
+### Bug Fixes
+
+* **issue forms:** Shorten the bug report description so GitHub shows the form ([728f268](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/728f26872adb97fa6d4f1f726ef94d073ddda7b0))
+* **Walmart, Sam's Club:** Show search results when Disable AI is selected ([517e5a4](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/517e5a44528bd8e22b8107aa751a112cfb6769fa)), closes [#422](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/422)
+
 # [1.4.0-dev.5](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.4...v1.4.0-dev.5) (2026-12-09)
 
 

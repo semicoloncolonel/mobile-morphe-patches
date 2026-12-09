@@ -3,25 +3,35 @@ package semicoloncolonel.mobilestream.patches.nytimes.misc
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import semicoloncolonel.mobilestream.patches.nytimes.shared.Constants
 
 // Experimental. The app decides local access from booleans on the shared
 // NYT entitlement object. Every isEntitledForNews check reads that field.
 // Rewriting the getter to return true makes the local lock state pass.
 //
-// The meter service (MeterServiceApi / MeterServiceResponse) is a separate
-// system that still counts free page views. Forcing the entitlement does not
-// reset the meter, and the server may still withhold the full article body.
+// The meter service is a separate system that still counts free page views.
+// Forcing the entitlement does not reset the meter, and the server may still
+// withhold the full article body.
 //
-// The fingerprint matches on the method name and return type only, so a
-// package or class rename does not break it as long as the getter keeps its
-// signature. UNLOCK_COMPATIBILITY has no version targets, so a new release
-// does not need a Constants update before the patch can run.
+// The fingerprint matches on the method name (or a string reference containing
+// it) and boolean return type. Parameters are not constrained so a signature
+// change does not break matching. UNLOCK_COMPATIBILITY has no version targets.
 
 internal object IsEntitledForNewsFingerprint : Fingerprint(
     name = "isEntitledForNews",
     returnType = "Z",
-    parameters = emptyList(),
+    custom = { method, _ ->
+        method.name == "isEntitledForNews" ||
+            method.implementation?.instructions?.any { instruction ->
+                instruction.opcode == Opcode.CONST_STRING &&
+                    (instruction as? ReferenceInstruction)?.reference is StringReference &&
+                    ((instruction as ReferenceInstruction).reference as StringReference)
+                        .string.contains("isEntitledForNews")
+            } == true
+    },
 )
 
 @Suppress("unused")

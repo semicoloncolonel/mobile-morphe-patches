@@ -16,12 +16,13 @@ import semicoloncolonel.mobilestream.patches.nytimes.shared.Constants
 // Forcing the entitlement does not reset the meter, and the server may still
 // withhold the full article body.
 //
-// The fingerprint matches on the method name (or a string reference containing
-// it) and boolean return type. Parameters are not constrained so a signature
-// change does not break matching. UNLOCK_COMPATIBILITY has no version targets.
+// The fingerprint has no top-level name constraint. The custom matcher accepts
+// either the exact method name or any boolean method that references the
+// string "isEntitledForNews". This lets a renamed getter still match as long
+// as the string remains. Parameters are not constrained. UNLOCK_COMPATIBILITY
+// has no version targets.
 
 internal object IsEntitledForNewsFingerprint : Fingerprint(
-    name = "isEntitledForNews",
     returnType = "Z",
     custom = { method, _ ->
         method.name == "isEntitledForNews" ||

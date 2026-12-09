@@ -1,3 +1,10 @@
+# [1.4.0-dev.14](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.13...v1.4.0-dev.14) (2026-12-09)
+
+
+### Features
+
+* **substack:** force local hasAccess / isPaidPaywalled / freeUnlockRequired for cached posts ([0ab3a83](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/0ab3a8343edf1e2e08c41059777a74c8b1fc65e8))
+
 # [1.4.0-dev.13](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.12...v1.4.0-dev.13) (2026-12-09)
 
 

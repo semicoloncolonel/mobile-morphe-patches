@@ -1,3 +1,11 @@
+# [1.4.0-dev.7](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.6...v1.4.0-dev.7) (2026-12-09)
+
+
+### Bug Fixes
+
+* **nyt:** loosen isEntitledForNews fingerprint for 12.2.0 ([0289510](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/028951074116d0706598cb6a0c7b600a17b4c324))
+* **nyt:** remove top-level name constraint so string fallback works ([593b851](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/593b8510cfbd397df266c0a3b3ceb0576fdeb36e))
+
 # [1.4.0-dev.6](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.5...v1.4.0-dev.6) (2026-12-09)
 
 

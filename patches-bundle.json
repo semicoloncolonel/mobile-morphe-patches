@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-09T06:28:08",
-  "description": "# [1.4.0-dev.6](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.5...v1.4.0-dev.6) (2026-12-09)\n\n\n### Bug Fixes\n\n* **issue forms:** Shorten the bug report description so GitHub shows the form ([728f268](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/728f26872adb97fa6d4f1f726ef94d073ddda7b0))\n* **Walmart, Sam's Club:** Show search results when Disable AI is selected ([517e5a4](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/517e5a44528bd8e22b8107aa751a112cfb6769fa)), closes [#422](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/422)",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.6/patches-1.4.0-dev.6.mpp",
+  "created_at": "2026-12-09T06:52:28",
+  "description": "# [1.4.0-dev.7](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.6...v1.4.0-dev.7) (2026-12-09)\n\n\n### Bug Fixes\n\n* **nyt:** loosen isEntitledForNews fingerprint for 12.2.0 ([0289510](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/028951074116d0706598cb6a0c7b600a17b4c324))\n* **nyt:** remove top-level name constraint so string fallback works ([593b851](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/593b8510cfbd397df266c0a3b3ceb0576fdeb36e))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.7/patches-1.4.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.6",
+  "version": "1.4.0-dev.7",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

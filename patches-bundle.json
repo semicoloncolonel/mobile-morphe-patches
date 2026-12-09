@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-09T08:00:15",
-  "description": "# [1.4.0-dev.10](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.9...v1.4.0-dev.10) (2026-12-09)\n\n\n### Bug Fixes\n\n* **cnbc:** use COMPATIBILITY instead of UNLOCK_COMPATIBILITY ([70fbd88](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/70fbd886a801ed28ec78eb5729a66188a6658509))\n\n\n### Features\n\n* **cnbc:** force local isProUser / hasPlusAccess to true ([ad7ae82](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ad7ae8268ebdbeef25870db091e5b55f618014d9))\n* **cnbc:** make unlock compatibility version-agnostic ([c581d45](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c581d45c795f16412e64315f6f12c6fe93f14a22))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.10/patches-1.4.0-dev.10.mpp",
+  "created_at": "2026-12-09T08:06:32",
+  "description": "# [1.4.0-dev.11](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.10...v1.4.0-dev.11) (2026-12-09)\n\n\n### Bug Fixes\n\n* **cnbc:** only force methods that have an implementation ([344cb57](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/344cb57624869011b506c9cb0f6fbff007ba7117))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.11/patches-1.4.0-dev.11.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.10",
+  "version": "1.4.0-dev.11",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

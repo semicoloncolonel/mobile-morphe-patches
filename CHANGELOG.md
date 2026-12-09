@@ -1,3 +1,10 @@
+# [1.4.0-dev.11](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.10...v1.4.0-dev.11) (2026-12-09)
+
+
+### Bug Fixes
+
+* **cnbc:** only force methods that have an implementation ([344cb57](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/344cb57624869011b506c9cb0f6fbff007ba7117))
+
 # [1.4.0-dev.10](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.9...v1.4.0-dev.10) (2026-12-09)
 
 

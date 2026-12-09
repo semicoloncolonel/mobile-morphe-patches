@@ -95,7 +95,7 @@ For Android TV apps that neither this source nor [TV Morphe Patches](https://git
 
 This project is not affiliated with, endorsed by, or sponsored by any of the companies whose apps it patches. All app names and trademarks belong to their owners and are used here only to identify the apps.
 
-This project does not distribute any app, APK, or app code. The patches modify a copy of the app that you supply yourself. Use them on your own devices and accounts, and at your own risk.
+This project does not distribute any app, APK, or app code, apart from the FreeDrama and Zedge restore files that [NOTICE](NOTICE) describes. The patches modify a copy of the app that you supply yourself. Use them on your own devices and accounts, and at your own risk.
 
 ## License
 

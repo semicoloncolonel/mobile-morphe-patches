@@ -75,3 +75,10 @@ val generateReleaseChannel by tasks.registering {
     }
 }
 kotlin.sourceSets.named("main") { kotlin.srcDir(generateReleaseChannel) }
+
+// Ship NOTICE and LICENSE inside the patch bundle, as the GPLv3 section 7 terms
+// of this project and of the code it builds on require for binaries.
+tasks.named<ProcessResources>("processResources") {
+    from(rootProject.file("NOTICE"))
+    from(rootProject.file("LICENSE"))
+}

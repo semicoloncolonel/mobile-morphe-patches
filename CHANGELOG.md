@@ -1,3 +1,12 @@
+# [1.4.0-dev.15](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.14...v1.4.0-dev.15) (2026-12-09)
+
+
+### Features
+
+* **athletic:** add compatibility constants ([dbd9664](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/dbd96642b43db6c985131e5a858707cbfc99eee9))
+* **athletic:** force local hitPaywall false and isSubscribed true ([991ba27](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/991ba272c931d721bef5fada4ca8bf6aeb1e8283))
+* **economist:** force local isPremium / isSubscribed to true ([e4deb7e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/e4deb7eebd16c75832dd5daffedce01ad18072f3))
+
 # [1.4.0-dev.14](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.13...v1.4.0-dev.14) (2026-12-09)
 
 

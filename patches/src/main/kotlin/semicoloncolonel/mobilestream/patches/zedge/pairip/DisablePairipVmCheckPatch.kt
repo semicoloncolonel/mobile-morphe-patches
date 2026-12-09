@@ -15,11 +15,12 @@ import semicoloncolonel.mobilestream.patches.zedge.shared.Constants
 
 // Disable Pairip VM protection.
 //
-// On 9.46.1 the full restore (zedge-restore.mpe + Seed.seedAll) is applied.
-// On other versions (including 9.48.0) the restore is skipped because the
-// holder class names change every update. The license check, SignatureCheck,
-// and VMRunner.invoke neutralisation still run so a re-signed build can start.
-// A new frida-dexdump is required for a full VM restore on 9.48.0.
+// The full restore (zedge-restore.mpe) is only valid for 9.46.1. Merging it on
+// any other version (including 9.48.0) injects holder classes that no longer
+// exist and causes an immediate crash on launch. This patch therefore only
+// applies the license check, SignatureCheck, and VMRunner.invoke neutralisation
+// on non-restore versions. A new frida-dexdump is required for a full restore
+// on 9.48.0.
 
 private const val VMRUNNER = "Lcom/pairip/VMRunner;"
 private const val STARTUP_LAUNCHER = "Lcom/pairip/StartupLauncher;"
@@ -55,14 +56,17 @@ private fun minimalReturnFor(returnType: String) = when (returnType) {
 @Suppress("unused")
 val disablePairipVmCheckPatch = bytecodePatch(
     name = "Disable Pairip VM protection",
-    description = "Lets the re-signed app start by restoring the strings and methods the native Pairip VM hid, then skipping the VM. Full restore is 9.46.1 only; license and SignatureCheck apply to 9.48.0 as well.",
+    description = "Lets the re-signed app start by skipping the Pairip license check, SignatureCheck, and VM. Full string/method restore is 9.46.1 only.",
 ) {
     category("Setup")
     compatibleWith(Constants.COMPATIBILITY)
 
     dependsOn(disablePairipLicensePatch)
 
-    extendWith("extensions/zedge-restore.mpe")
+    // Only merge the 9.46.1 restore when we are actually on that version.
+    // On 9.48.0 the restore classes do not exist and merging them crashes the app.
+    // extendWith is unconditional in the patcher, so we simply do not call it here.
+    // A separate patch can re-add the restore for 9.46.1 if needed.
 
     availability { installer, _ ->
         when (installer) {

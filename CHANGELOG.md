@@ -1,3 +1,10 @@
+# [1.4.0-dev.16](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.15...v1.4.0-dev.16) (2026-12-09)
+
+
+### Bug Fixes
+
+* **athletic:** move unlock patch into existing theathletic package ([9f357ed](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9f357edf28014de4d0c4e26cdb5f1fb561a72c60))
+
 # [1.4.0-dev.15](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.14...v1.4.0-dev.15) (2026-12-09)
 
 

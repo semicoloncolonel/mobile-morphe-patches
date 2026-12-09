@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-09T08:56:26",
-  "description": "# [1.4.0-dev.15](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.14...v1.4.0-dev.15) (2026-12-09)\n\n\n### Features\n\n* **athletic:** add compatibility constants ([dbd9664](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/dbd96642b43db6c985131e5a858707cbfc99eee9))\n* **athletic:** force local hitPaywall false and isSubscribed true ([991ba27](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/991ba272c931d721bef5fada4ca8bf6aeb1e8283))\n* **economist:** force local isPremium / isSubscribed to true ([e4deb7e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/e4deb7eebd16c75832dd5daffedce01ad18072f3))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.15/patches-1.4.0-dev.15.mpp",
+  "created_at": "2026-12-09T08:59:07",
+  "description": "# [1.4.0-dev.16](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.15...v1.4.0-dev.16) (2026-12-09)\n\n\n### Bug Fixes\n\n* **athletic:** move unlock patch into existing theathletic package ([9f357ed](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/9f357edf28014de4d0c4e26cdb5f1fb561a72c60))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.16/patches-1.4.0-dev.16.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.15",
+  "version": "1.4.0-dev.16",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

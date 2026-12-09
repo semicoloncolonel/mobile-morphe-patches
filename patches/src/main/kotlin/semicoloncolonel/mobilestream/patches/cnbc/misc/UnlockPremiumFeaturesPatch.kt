@@ -8,17 +8,21 @@ import semicoloncolonel.mobilestream.patches.cnbc.shared.Constants
 // Experimental. Forces the local CNBC Plus / pro checks to return true.
 // Server-side article body or live stream entitlement may still be withheld.
 //
-// Matches methods named isProUser or hasPlusAccess that return boolean.
+// Matches methods named isProUser or hasPlusAccess that return boolean and
+// have a concrete implementation. Abstract / interface methods are skipped so
+// addInstructions does not NPE.
 // No version targets.
 
 private val IsProUserFingerprint = Fingerprint(
     name = "isProUser",
     returnType = "Z",
+    custom = { method, _ -> method.implementation != null },
 )
 
 private val HasPlusAccessFingerprint = Fingerprint(
     name = "hasPlusAccess",
     returnType = "Z",
+    custom = { method, _ -> method.implementation != null },
 )
 
 @Suppress("unused")

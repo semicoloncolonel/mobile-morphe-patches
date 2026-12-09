@@ -7,7 +7,7 @@
  * for this package carries the original Signature) adapted from:
  *   - Morphe's Reddit "Spoof signature" extension (GPL-3.0):
  *     https://github.com/MorpheApp/morphe-patches
- *   - which adapts ApkSignatureKillerEx by L-JINBIN (Apache-2.0):
+ *   - which adapts ApkSignatureKillerEx by L-JINBIN (no license stated):
  *     https://github.com/L-JINBIN/ApkSignatureKillerEx
  *   - whose KillerApplication is itself from MT Manager's
  *     bin.mt.signature.KillerApplication.

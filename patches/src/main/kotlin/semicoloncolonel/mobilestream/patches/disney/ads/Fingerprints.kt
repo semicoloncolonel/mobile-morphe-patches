@@ -2,7 +2,7 @@
  * Ported from ajstrick81's Disney+ Android TV patch (GPL-3.0):
  * https://github.com/ajstrick81/morphe-androidtv-patches/tree/main/patches/src/main/kotlin/ajstrick81/morphe/patches/disney
  * which was forked from RookieEnough's ReVanced patch:
- * https://gitlab.com/ReVanced/revanced-patches/-/blob/main/patches/src/main/kotlin/app/revanced/patches/disneyplus/ads/Fingerprints.kt
+ * https://gitlab.com/ReVanced/revanced-patches/-/blob/main/patches/src/main/kotlin/app/revanced/patches/disneyplus/Fingerprints.kt
  * ALL CREDIT FOR THE ORIGINAL HOOK DESIGN GOES TO RookieEnough AND ajstrick81.
  */
 

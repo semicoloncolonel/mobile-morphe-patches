@@ -3,12 +3,13 @@
  *
  * Adapted from Morphe's Reddit "Spoof signature" patch (GPL-3.0):
  * https://github.com/MorpheApp/morphe-patches
- * which adapts ApkSignatureKillerEx by L-JINBIN (Apache-2.0,
+ * which adapts ApkSignatureKillerEx by L-JINBIN (no license stated,
  * https://github.com/L-JINBIN/ApkSignatureKillerEx), itself from MT Manager's
  * bin.mt.signature.KillerApplication. ALL CREDIT FOR THE DESIGN GOES TO THEM.
  *
  * Morphe's own universal `all/misc/signature` patch keeps the capture-and-hook
- * logic in its closed morphe-patches-library, so this is an independent
+ * logic in its morphe-patches-library
+ * (https://github.com/MorpheApp/morphe-patches-library). This is an independent
  * implementation of the same idea: capture the input APK's original signing
  * certificate at build time and make the app report it to its own signature
  * checks. See SpoofSignature in the extension for the runtime side.

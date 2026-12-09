@@ -45,7 +45,7 @@ import semicoloncolonel.mobilestream.patches.zedge.shared.Constants
 // paid content: Zedge+, premium items, credits, and billing are untouched.
 //
 // Approach: the general Pairip bytecode-removal idea follows the community work
-// (sjshb57/Pairip-Patches, hoo-dles for the license check); the "$c" method-body
+// (sjshb57/Pairip-Patches, hoo-dles and kondratjev for the license check); the "$c" method-body
 // recovery via frida-dexdump follows the repo's PAIRIP-BYPASS-PLAYBOOK.
 // ─────────────────────────────────────────────────────────────────────────────
 

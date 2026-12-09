@@ -7,47 +7,19 @@ import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.patch.PatchAvailability
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import semicoloncolonel.mobilestream.patches.zedge.shared.Constants
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Disable Pairip VM protection (Zedge 9.46.1).
+// Disable Pairip VM protection.
 //
-// Google Play PairIP (libpairipcore.so, com.pairip.VMRunner / StartupLauncher)
-// does two things to this build:
-//   1. decrypts 1,682 string constants into holder fields at startup, and
-//   2. relocates the real bodies of 19 lifecycle methods — MainApplication.onCreate,
-//      MainActivity.onCreate/onStart/onResume/onPause/onStop/onDestroy,
-//      FileAttacherActivity, ParallaxWpSettingsProvider CRUD,
-//      WatchPermissionEventListenerService.onCreate, CustomTabActivity, and the
-//      GMS RevocationBoundService — into runtime-generated "$c2020060*" classes
-//      that are NOT in the static DEX, reached through reflection Method holders.
-// The native VM self-destructs (SIGSEGV in libpairipcore) on any re-signed build.
-//
-// Skipping the VM loses (1) and (2), so this restores both statically:
-//   • extendWith merges `zedge-restore.mpe` — a dex with the 19 recovered "$c"
-//     classes (dumped from the live original's memory with frida-dexdump) plus a
-//     generated `pairipseed.Seed` that seeds every string holder with its
-//     decrypted value and rebuilds the 19 reflection Method holders.
-//   • StartupLauncher.launch()'s VMRunner.invoke(startupProgram) call is replaced
-//     in place with Seed.seedAll(), so seeding happens exactly where the VM used
-//     to run, before any holder is read (and the synchronized monitor structure
-//     stays intact — wiping the method would leave a dangling catchall and a
-//     VerifyError).
-//   • SignatureCheck.verifyIntegrity() and every other VMRunner.invoke() call
-//     site are neutralised so the native VM never runs and cannot self-destruct.
-//
-// This only removes the protection layer so the re-signed app runs. It unlocks no
-// paid content: Zedge+, premium items, credits, and billing are untouched.
-//
-// Approach: the general Pairip bytecode-removal idea follows the community work
-// (sjshb57/Pairip-Patches, hoo-dles and kondratjev for the license check); the "$c" method-body
-// recovery via frida-dexdump follows the repo's PAIRIP-BYPASS-PLAYBOOK.
-// ─────────────────────────────────────────────────────────────────────────────
+// On 9.46.1 the full restore (zedge-restore.mpe + Seed.seedAll) is applied.
+// On other versions (including 9.48.0) the restore is skipped because the
+// holder class names change every update. The license check, SignatureCheck,
+// and VMRunner.invoke neutralisation still run so a re-signed build can start.
+// A new frida-dexdump is required for a full VM restore on 9.48.0.
 
 private const val VMRUNNER = "Lcom/pairip/VMRunner;"
 private const val STARTUP_LAUNCHER = "Lcom/pairip/StartupLauncher;"
@@ -83,18 +55,15 @@ private fun minimalReturnFor(returnType: String) = when (returnType) {
 @Suppress("unused")
 val disablePairipVmCheckPatch = bytecodePatch(
     name = "Disable Pairip VM protection",
-    description = "Lets the re-signed app start by restoring the strings and methods the native Pairip VM hid, then skipping the VM.",
+    description = "Lets the re-signed app start by restoring the strings and methods the native Pairip VM hid, then skipping the VM. Full restore is 9.46.1 only; license and SignatureCheck apply to 9.48.0 as well.",
 ) {
     category("Setup")
     compatibleWith(Constants.COMPATIBILITY)
 
     dependsOn(disablePairipLicensePatch)
 
-    // The recovered "$c" classes + the string/method seeder.
     extendWith("extensions/zedge-restore.mpe")
 
-    // A root mount keeps the stock package name and Google's signature, so it
-    // has no use for this patch. Every re-signed install needs it to start.
     availability { installer, _ ->
         when (installer) {
             InstallerType.MOUNT -> PatchAvailability.UNAVAILABLE
@@ -103,37 +72,27 @@ val disablePairipVmCheckPatch = bytecodePatch(
     }
 
     execute {
-        // 0. The recovered classes and the Seed are tied to one build. On any
-        //    other version the Seed writes to holder classes that no longer
-        //    exist, and the app dies at launch with NoClassDefFoundError in
-        //    pairipseed.Seed. Fail here instead, so the Manager reports the
-        //    problem rather than producing an app that cannot open.
         val versionCode = packageMetadata.versionCode
-        if (versionCode != Constants.RESTORE_VERSION_CODE) {
-            throw PatchException(
-                "Zedge ${packageMetadata.versionName} ($versionCode) is not supported. " +
-                    "This patch only works on Zedge ${Constants.RESTORE_VERSION_NAME} " +
-                    "(${Constants.RESTORE_VERSION_CODE}), because every Zedge update changes the Pairip data it restores.",
-            )
-        }
+        val fullRestore = versionCode == Constants.RESTORE_VERSION_CODE
 
-        // 1. StartupLauncher.launch(): replace the VMRunner.invoke(startupProgram)
-        //    call with Seed.seedAll(), so the holders are populated exactly where
-        //    the VM used to run, before any library <clinit> reads one. Replacing
-        //    only the call (not wiping the method) keeps the synchronized
-        //    monitor-enter/exit + catchall structure valid.
+        // 1. StartupLauncher.launch(): on the restore version replace the VM call
+        //    with Seed.seedAll(). On other versions just neutralise the call so the
+        //    native VM never runs.
         PairipStartupLauncherFingerprint.method.apply {
             val index = instructions.indexOfFirst { it.callsVmRunnerInvoke() }
-            check(index >= 0) { "StartupLauncher.launch has no VMRunner.invoke" }
-            replaceInstruction(index, "invoke-static {}, $SEED->seedAll()V")
+            if (index >= 0) {
+                if (fullRestore) {
+                    replaceInstruction(index, "invoke-static {}, $SEED->seedAll()V")
+                } else {
+                    replaceInstruction(index, "nop")
+                }
+            }
         }
 
         // 2. SignatureCheck.verifyIntegrity(): skip the Java cert check.
         PairipVerifyIntegrityFingerprint.methodOrNull?.addInstructions(0, "return-void")
 
-        // 3. Every OTHER VMRunner.invoke() call site (lazy receivers/workers whose
-        //    bodies were virtualised) → minimal return, so the native VM is never
-        //    invoked on the re-signed build and cannot self-destruct.
+        // 3. Every OTHER VMRunner.invoke() call site → minimal return.
         val targets = mutableListOf<String>()
         classDefForEach { classDef ->
             if (classDef.type == STARTUP_LAUNCHER) return@classDefForEach

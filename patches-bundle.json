@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-08T21:03:34",
-  "description": "# [1.4.0-dev.2](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-08)\n\n\n### Bug Fixes\n\n* testing DealSeek 1.68.6, Fox News 5.53.0, GoWish 9.3.9 ([8c210a7](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8c210a724f3d8dc28d7f23afd5c7e2dc681ebd0f))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.2/patches-1.4.0-dev.2.mpp",
+  "created_at": "2026-12-09T00:42:20",
+  "description": "# [1.4.0-dev.3](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.2...v1.4.0-dev.3) (2026-12-09)\n\n\n### Features\n\n* **Paramount+:** Hide upgrade prompts ([b1b8739](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b1b8739adc26df1a646a773720f8ddaf32a956b9))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.3/patches-1.4.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.2",
+  "version": "1.4.0-dev.3",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

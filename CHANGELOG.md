@@ -1,3 +1,10 @@
+# [1.4.0-dev.3](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.2...v1.4.0-dev.3) (2026-12-09)
+
+
+### Features
+
+* **Paramount+:** Hide upgrade prompts ([b1b8739](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/b1b8739adc26df1a646a773720f8ddaf32a956b9))
+
 # [1.4.0-dev.2](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-08)
 
 

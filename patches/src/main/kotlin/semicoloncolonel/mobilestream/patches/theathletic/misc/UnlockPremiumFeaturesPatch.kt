@@ -1,9 +1,9 @@
-package semicoloncolonel.mobilestream.patches.athletic.misc
+package semicoloncolonel.mobilestream.patches.theathletic.misc
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
-import semicoloncolonel.mobilestream.patches.athletic.shared.Constants
+import semicoloncolonel.mobilestream.patches.theathletic.shared.Constants
 
 // Experimental. Forces local content-access flags so a body that is already
 // on-device is not hidden behind a paywall overlay.

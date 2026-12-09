@@ -5,20 +5,20 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import semicoloncolonel.mobilestream.patches.nytimes.shared.Constants
 
-// ─────────────────────────────────────────────────────────────────────────────
 // Experimental. The app decides local access from booleans on the shared
-// NYT entitlement object (NYTEntitlement / NYTEntitlementDetail). Every
-// isEntitledForNews check reads that field. Rewriting the getter to return
-// true makes the local lock state pass.
+// NYT entitlement object. Every isEntitledForNews check reads that field.
+// Rewriting the getter to return true makes the local lock state pass.
 //
 // The meter service (MeterServiceApi / MeterServiceResponse) is a separate
 // system that still counts free page views. Forcing the entitlement does not
 // reset the meter, and the server may still withhold the full article body.
-// Marked experimental until confirmed on a device.
-// ─────────────────────────────────────────────────────────────────────────────
+//
+// The fingerprint matches on the method name and return type only, so a
+// package or class rename does not break it as long as the getter keeps its
+// signature. UNLOCK_COMPATIBILITY has no version targets, so a new release
+// does not need a Constants update before the patch can run.
 
 internal object IsEntitledForNewsFingerprint : Fingerprint(
-    definingClass = "Lcom/nytimes/android/subauth/core/auth/network/response/NYTEntitlement;",
     name = "isEntitledForNews",
     returnType = "Z",
     parameters = emptyList(),
@@ -29,11 +29,11 @@ val unlockPremiumFeaturesPatch = bytecodePatch(
     default = false,
     name = "Unlock premium features",
     description = "Experimental. Forces the local isEntitledForNews check to " +
-        "return true. The meter still counts free page views, and the server " +
-        "may still withhold the full article body.",
+        "return true on any version. The meter still counts free page views, " +
+        "and the server may still withhold the full article body.",
 ) {
     category("Interface")
-    compatibleWith(Constants.COMPATIBILITY)
+    compatibleWith(Constants.UNLOCK_COMPATIBILITY)
 
     execute {
         IsEntitledForNewsFingerprint.method.addInstructions(

@@ -1,3 +1,10 @@
+# [1.4.0-dev.8](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.7...v1.4.0-dev.8) (2026-12-09)
+
+
+### Bug Fixes
+
+* **nyt:** fully permissive entitlement fingerprint for 12.2.0 ([a307a2a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/a307a2a3e482f9ac5d890774663f7563c346c086))
+
 # [1.4.0-dev.7](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.6...v1.4.0-dev.7) (2026-12-09)
 
 

@@ -1,3 +1,11 @@
+# [1.4.0-dev.17](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.16...v1.4.0-dev.17) (2026-12-09)
+
+
+### Bug Fixes
+
+* **athletic:** also force isSuppressed true ([4a1feb5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4a1feb5da40a2322cab30ea5162fc7b344e76089))
+* **athletic:** also force showPaywall false, hitSoftPaywall false, and no-op onPaywallShown ([192c75a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/192c75adeafc90db4f5340b257d6717e74235620))
+
 # [1.4.0-dev.16](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.15...v1.4.0-dev.16) (2026-12-09)
 
 

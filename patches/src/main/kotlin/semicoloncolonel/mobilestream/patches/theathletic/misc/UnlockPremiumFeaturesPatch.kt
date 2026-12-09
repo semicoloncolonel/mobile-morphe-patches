@@ -9,8 +9,8 @@ import semicoloncolonel.mobilestream.patches.theathletic.shared.Constants
 // is already on-device is not hidden behind a subscription overlay that blocks
 // scrolling.
 //
-// Forces: hitPaywall/hitSoftPaywall/showPaywall → false, isSubscribed and
-// getAllowContentAccess → true, and makes onPaywallShown a no-op.
+// Forces: hitPaywall/hitSoftPaywall/showPaywall → false, isSubscribed,
+// getAllowContentAccess, and isSuppressed → true, and makes onPaywallShown a no-op.
 // Only concrete methods are forced. Server-side withholding still applies.
 
 private val HitPaywallFingerprint = Fingerprint(
@@ -43,6 +43,12 @@ private val GetAllowContentAccessFingerprint = Fingerprint(
     custom = { method, _ -> method.implementation != null },
 )
 
+private val IsSuppressedFingerprint = Fingerprint(
+    name = "isSuppressed",
+    returnType = "Z",
+    custom = { method, _ -> method.implementation != null },
+)
+
 private val OnPaywallShownFingerprint = Fingerprint(
     name = "onPaywallShown",
     returnType = "V",
@@ -53,8 +59,8 @@ private val OnPaywallShownFingerprint = Fingerprint(
 val unlockPremiumFeaturesPatch = bytecodePatch(
     default = false,
     name = "Unlock premium features",
-    description = "Experimental. Forces local paywall flags false and isSubscribed " +
-        "true so a downloaded article is not blocked by a subscription overlay.",
+    description = "Experimental. Forces local paywall flags false, isSubscribed " +
+        "and isSuppressed true, so a downloaded article is not blocked by a subscription overlay.",
 ) {
     category("Interface")
     compatibleWith(Constants.COMPATIBILITY)
@@ -65,6 +71,7 @@ val unlockPremiumFeaturesPatch = bytecodePatch(
         ShowPaywallFingerprint.methodOrNull?.addInstructions(0, "const/4 v0, 0x0\nreturn v0")
         IsSubscribedFingerprint.methodOrNull?.addInstructions(0, "const/4 v0, 0x1\nreturn v0")
         GetAllowContentAccessFingerprint.methodOrNull?.addInstructions(0, "const/4 v0, 0x1\nreturn v0")
+        IsSuppressedFingerprint.methodOrNull?.addInstructions(0, "const/4 v0, 0x1\nreturn v0")
         OnPaywallShownFingerprint.methodOrNull?.addInstructions(0, "return-void")
     }
 }

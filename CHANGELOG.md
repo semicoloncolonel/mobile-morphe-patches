@@ -1,3 +1,10 @@
+# [1.4.0-dev.19](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.18...v1.4.0-dev.19) (2026-12-09)
+
+
+### Bug Fixes
+
+* testing Lowe's 26.11.3, Moviebase 7.8.1, NYT Games 6.52.0, Peacock 7.12.12, Plex 2026.24.0, Prime Video 3.0.484.2547, Shudder 11.6.3 ([e1c2925](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/e1c292512570d43fb80a3ad9fee5abc2ce4447b4))
+
 # [1.4.0-dev.18](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.17...v1.4.0-dev.18) (2026-12-09)
 
 

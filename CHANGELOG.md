@@ -1,3 +1,10 @@
+# [1.4.0-dev.18](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.17...v1.4.0-dev.18) (2026-12-09)
+
+
+### Bug Fixes
+
+* **zedge:** do not merge 9.46.1 restore on 9.48.0 (prevents immediate crash) ([15b1b76](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/15b1b76f9c4ec4599227fc7cd50f35c06460f94e))
+
 # [1.4.0-dev.17](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.16...v1.4.0-dev.17) (2026-12-09)
 
 

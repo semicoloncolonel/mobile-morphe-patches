@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-09T09:11:23",
-  "description": "# [1.4.0-dev.17](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.16...v1.4.0-dev.17) (2026-12-09)\n\n\n### Bug Fixes\n\n* **athletic:** also force isSuppressed true ([4a1feb5](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4a1feb5da40a2322cab30ea5162fc7b344e76089))\n* **athletic:** also force showPaywall false, hitSoftPaywall false, and no-op onPaywallShown ([192c75a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/192c75adeafc90db4f5340b257d6717e74235620))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.17/patches-1.4.0-dev.17.mpp",
+  "created_at": "2026-12-09T11:02:17",
+  "description": "# [1.4.0-dev.18](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.17...v1.4.0-dev.18) (2026-12-09)\n\n\n### Bug Fixes\n\n* **zedge:** do not merge 9.46.1 restore on 9.48.0 (prevents immediate crash) ([15b1b76](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/15b1b76f9c4ec4599227fc7cd50f35c06460f94e))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.18/patches-1.4.0-dev.18.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.17",
+  "version": "1.4.0-dev.18",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

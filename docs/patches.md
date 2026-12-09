@@ -123,6 +123,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 | Hide prompts and pop-ups | MLB | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys and rating prompt**: The Qualtrics surveys and the Play Store rating pop-up they lead to. |
 | Hide Premium upsell | Moviebase | The Premium screen that opens on its own at launch and after sign-in. Premium still opens from Settings and the app's buttons. |
 | Hide upgrade prompts | Paramount+ | Off by default. The plan-upgrade pop-ups Paramount+ shows on the home screen at launch. Other notices, such as the payment, price-change, and stream-limit messages, still show. Premium content stays locked. Not yet confirmed on a device. |
+| Hide upsell messages | HBO Max | Off by default. The pop-up messages that advertise a plan upgrade or an add-on. Messages about billing, price changes, consent, and notifications still show, and so do the upgrade prompts on titles your plan does not include. Not yet confirmed on a device. |
 | Hide prompts and pop-ups | NBC News | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys and rating prompt**: Iterate surveys and the rate-the-app prompt. |
 | Hide prompts and pop-ups | Walgreens | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys and rating prompt**: Medallia surveys and the rate-the-app dialog on the home screen. |
 | Hide creator videos | Walmart | The "Featured in videos" sections from content creators on item pages and the video carousels on the home and membership pages. |

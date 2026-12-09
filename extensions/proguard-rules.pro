@@ -516,6 +516,9 @@
 -keep class semicoloncolonel.mobilestream.extension.peacock.misc.PeacockAutoSkip { public static *; }
 -keep class semicoloncolonel.mobilestream.extension.paramount.misc.ParamountAutoSkip { public static *; }
 
+# HBO Max "Hide upsell messages". Called from injected smali.
+-keep class semicoloncolonel.mobilestream.extension.hbomax.misc.HboUpsellMessageFilter { public static *; }
+
 # Shared "Auto-skip" (Tubi, Starz, Viki, Fawesome, MGM+, AMC+, and Shudder).
 # Called only from injected smali, and skipIntros() / skipRecaps() /
 # skipButtonId() are overwritten by the patches, so R8 must keep them as they

@@ -1,3 +1,15 @@
+# [1.4.0-dev.9](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.8...v1.4.0-dev.9) (2026-12-09)
+
+
+### Bug Fixes
+
+* **zedge:** allow Pairip license + SignatureCheck on 9.48.0; VM restore still 9.46.1 only ([396d03c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/396d03cb84dc316b798a23bafafe03d89c35c596))
+
+
+### Features
+
+* **zedge:** add 9.48.0 target; Pairip restore remains 9.46.1 only ([005aa17](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/005aa174356130ddfe1685c0ecd093b8f6d58621))
+
 # [1.4.0-dev.8](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.7...v1.4.0-dev.8) (2026-12-09)
 
 

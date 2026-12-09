@@ -1,3 +1,10 @@
+# [1.4.0-dev.4](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.3...v1.4.0-dev.4) (2026-12-09)
+
+
+### Features
+
+* **HBO Max:** Hide upsell messages ([687ff35](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/687ff3580544bef054cc7dc9c979a541253d57a2))
+
 # [1.4.0-dev.3](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.2...v1.4.0-dev.3) (2026-12-09)
 
 

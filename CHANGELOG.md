@@ -1,3 +1,16 @@
+# [1.4.0-dev.10](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.9...v1.4.0-dev.10) (2026-12-09)
+
+
+### Bug Fixes
+
+* **cnbc:** use COMPATIBILITY instead of UNLOCK_COMPATIBILITY ([70fbd88](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/70fbd886a801ed28ec78eb5729a66188a6658509))
+
+
+### Features
+
+* **cnbc:** force local isProUser / hasPlusAccess to true ([ad7ae82](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/ad7ae8268ebdbeef25870db091e5b55f618014d9))
+* **cnbc:** make unlock compatibility version-agnostic ([c581d45](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c581d45c795f16412e64315f6f12c6fe93f14a22))
+
 # [1.4.0-dev.9](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.8...v1.4.0-dev.9) (2026-12-09)
 
 

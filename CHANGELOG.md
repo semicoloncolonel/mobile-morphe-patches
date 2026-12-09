@@ -1,3 +1,10 @@
+# [1.4.0-dev.13](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.12...v1.4.0-dev.13) (2026-12-09)
+
+
+### Features
+
+* **cnbc:** inject JS to expand paywalled article content in WebView ([7eb77c2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7eb77c20e17f36b072f7cfb0144fc2af75f1f5dd))
+
 # [1.4.0-dev.12](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.11...v1.4.0-dev.12) (2026-12-09)
 
 

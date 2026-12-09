@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-09T08:17:08",
-  "description": "# [1.4.0-dev.12](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.11...v1.4.0-dev.12) (2026-12-09)\n\n\n### Bug Fixes\n\n* **cnbc:** also force isLockedContent false and isPremiumContent true ([89d80e3](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/89d80e36be242b7a577f84f45bbe3d1250cb43e0))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.12/patches-1.4.0-dev.12.mpp",
+  "created_at": "2026-12-09T08:33:05",
+  "description": "# [1.4.0-dev.13](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.12...v1.4.0-dev.13) (2026-12-09)\n\n\n### Features\n\n* **cnbc:** inject JS to expand paywalled article content in WebView ([7eb77c2](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/7eb77c20e17f36b072f7cfb0144fc2af75f1f5dd))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.13/patches-1.4.0-dev.13.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.12",
+  "version": "1.4.0-dev.13",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

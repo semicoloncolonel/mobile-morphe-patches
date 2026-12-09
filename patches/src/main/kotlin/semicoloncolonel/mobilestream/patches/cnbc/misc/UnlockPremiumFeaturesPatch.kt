@@ -29,7 +29,7 @@ val unlockPremiumFeaturesPatch = bytecodePatch(
         "checks to return true. Server-side content may still be withheld.",
 ) {
     category("Interface")
-    compatibleWith(Constants.UNLOCK_COMPATIBILITY)
+    compatibleWith(Constants.COMPATIBILITY)
 
     execute {
         IsProUserFingerprint.methodOrNull?.addInstructions(0, "const/4 v0, 0x1\nreturn v0")

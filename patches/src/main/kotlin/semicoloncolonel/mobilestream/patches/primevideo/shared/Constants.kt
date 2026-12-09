@@ -3,6 +3,7 @@ package semicoloncolonel.mobilestream.patches.primevideo.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import semicoloncolonel.mobilestream.patches.shared.misc.devTarget
 
 
 object Constants {
@@ -14,6 +15,7 @@ object Constants {
         appIconColor = 0x1399FF,
         targets = listOf(
             AppTarget("3.0.483.2247", versionCode = 483002247),
+            devTarget("3.0.484.2547", versionCode = 484002547),
             AppTarget("3.0.481.1947", versionCode = 481001947),
             AppTarget("3.0.481.2447", versionCode = 481002447),
             AppTarget("3.0.481.2847", versionCode = 481002847),

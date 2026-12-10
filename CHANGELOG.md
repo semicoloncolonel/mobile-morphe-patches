@@ -1,3 +1,10 @@
+# [1.4.0-dev.20](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.19...v1.4.0-dev.20) (2026-12-10)
+
+
+### Bug Fixes
+
+* testing GoWish 9.3.10, NewsBreak 26.50.0, The Athletic 13.162.0, The Daily Wire 3.5.26 ([92893ed](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/92893ed2cc0abcdd30acce1d423c681698491d5f))
+
 # [1.4.0-dev.19](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.18...v1.4.0-dev.19) (2026-12-09)
 
 

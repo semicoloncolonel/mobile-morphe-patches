@@ -19,6 +19,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstructio
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
+import semicoloncolonel.mobilestream.patches.retailmenot.privacy.retailMeNotBackgroundLocationPatch
 import semicoloncolonel.mobilestream.patches.fandango.shared.Constants as Fandango
 import semicoloncolonel.mobilestream.patches.moviesanywhere.shared.Constants as MoviesAnywhere
 import semicoloncolonel.mobilestream.patches.cbsnews.shared.Constants as CbsNews
@@ -266,8 +267,9 @@ internal fun BytecodePatchContext.hideIds(spoofAndroidId: Boolean = true) {
 
 // RetailMeNot's Expo permission module rejects calls about a permission the
 // manifest does not declare, and 10.1.0's root screen asks about background
-// location at startup, so removing it left a blank screen. RetailMeNot has its
-// own Block background location, which denies the permission through Expo.
+// location at startup, so removing it left a blank screen. On RetailMeNot the
+// option denies the permission through Expo instead
+// (retailMeNotBackgroundLocationPatch).
 private const val RETAILMENOT = "com.whaleshark.retailmenot"
 
 // False for an option that is not declared.
@@ -296,7 +298,7 @@ val hideDeviceIdentifiersPatch: BytecodePatch = bytecodePatch(
     category("Privacy")
     compatibleWith(Tubi.COMPATIBILITY, Viki.COMPATIBILITY, Disney.COMPATIBILITY, Hulu.COMPATIBILITY, Pluto.COMPATIBILITY, Paramount.COMPATIBILITY, HboMax.COMPATIBILITY, HboMax.STREAM_COMPATIBILITY, Peacock.COMPATIBILITY, PrimeVideo.COMPATIBILITY, Mgm.COMPATIBILITY, FoxOne.COMPATIBILITY, NyTimes.COMPATIBILITY, NytGames.COMPATIBILITY, NytCooking.COMPATIBILITY, TheAthletic.COMPATIBILITY, WashingtonPost.COMPATIBILITY, Wsj.COMPATIBILITY, Amc.COMPATIBILITY, Starz.COMPATIBILITY, Pbs.COMPATIBILITY, FoxNews.COMPATIBILITY, MsNow.COMPATIBILITY, Cnn.COMPATIBILITY, Espn.COMPATIBILITY, Nfl.COMPATIBILITY, Nba.COMPATIBILITY, Fandango.COMPATIBILITY, MoviesAnywhere.COMPATIBILITY, CbsNews.COMPATIBILITY, NbcNews.COMPATIBILITY, FoxLocal.COMPATIBILITY, AbcNews.COMPATIBILITY, Moviebase.COMPATIBILITY, TMobilePlay.COMPATIBILITY, JustWatch.COMPATIBILITY, Mint.COMPATIBILITY, Xfinity.COMPATIBILITY, Att.COMPATIBILITY, Verizon.COMPATIBILITY, Visible.COMPATIBILITY, WhiteHouse.COMPATIBILITY, Nps.COMPATIBILITY, Fema.COMPATIBILITY, RecGov.COMPATIBILITY, *SHOPPING_APPS, AppleTv.COMPATIBILITY, Xumo.COMPATIBILITY, Mlb.COMPATIBILITY, Npr.COMPATIBILITY, ApNews.COMPATIBILITY, NewsBreak.COMPATIBILITY, Shudder.COMPATIBILITY, SundanceNow.COMPATIBILITY, TheScore.COMPATIBILITY, Substack.COMPATIBILITY, Cspan.COMPATIBILITY, NewsNation.COMPATIBILITY, DailyWire.COMPATIBILITY, UsaToday.COMPATIBILITY, TruthSocial.COMPATIBILITY, SettingsHome.COMPATIBILITY, Netflix.COMPATIBILITY, Nfg.COMPATIBILITY, Reuters.COMPATIBILITY, BbcNews.COMPATIBILITY, NhkWorld.COMPATIBILITY, NikkeiAsia.COMPATIBILITY, AlJazeera.COMPATIBILITY, Scmp.COMPATIBILITY, BusinessTimes.COMPATIBILITY, Economist.COMPATIBILITY, WeatherChannel.COMPATIBILITY, WatchDuty.COMPATIBILITY, Zedge.COMPATIBILITY, Bumble.COMPATIBILITY, Bumble.BFF_COMPATIBILITY, Hinge.COMPATIBILITY)
 
-    dependsOn(deviceIdentifiersManifestPatch)
+    dependsOn(deviceIdentifiersManifestPatch, retailMeNotBackgroundLocationPatch)
 
     extendWith("extensions/extension.mpe")
 
@@ -375,7 +377,7 @@ val hideDeviceIdentifiersPatch: BytecodePatch = bytecodePatch(
         title = "Background location",
         description =
             "Removes the app's access to your location while it is closed or in the background. " +
-                "Store-arrival features and pickup check-in can stop working. RetailMeNot has its own patch for this.",
+                "Store-arrival features and pickup check-in can stop working.",
     )
 
     execute {

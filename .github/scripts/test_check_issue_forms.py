@@ -42,11 +42,11 @@ class SyncVersionsTest(unittest.TestCase):
 
 class SyncPatchesTest(unittest.TestCase):
     PATCHES = {
-        "Hide ads": (True, False),
-        "Skip intro": (True, False),
-        "Block analytics & tracking": (False, False),
-        "Unlock extras": (False, False),
-        "Hide device identifiers": (False, True),
+        "Hide ads": (True, False, False),
+        "Skip intro": (True, False, False),
+        "Block analytics & tracking": (False, False, False),
+        "Unlock extras": (False, False, False),
+        "Hide device identifiers": (False, True, False),
     }
 
     def test_adds_a_missing_patch_in_its_group_in_order(self):
@@ -66,6 +66,23 @@ class SyncPatchesTest(unittest.TestCase):
                 "<br>Block analytics & tracking (off by default)<br>Unlock extras (off by default)")
         _, problems = forms.sync_patches(cell, self.PATCHES, {"Hide Braze in-app messages"})
         self.assertEqual(problems, ['lists "Old name", which is not one of its patches'])
+
+    def test_adds_a_missing_experimental_patch_with_its_note(self):
+        patches = {**self.PATCHES, "Auto-skip": (False, False, True), "Pause ads": (True, False, True)}
+        cell = "Hide ads<br>Skip intro<br>Block analytics & tracking (off by default)<br>Unlock extras (off by default)"
+        cell, problems = forms.sync_patches(cell, patches, set())
+        self.assertEqual(cell, "Hide ads<br>Pause ads (experimental)<br>Skip intro"
+                               "<br>Auto-skip (experimental, off by default)"
+                               "<br>Block analytics & tracking (off by default)<br>Unlock extras (off by default)")
+        self.assertEqual(problems, [])
+
+    def test_adds_a_missing_experimental_note(self):
+        patches = {**self.PATCHES, "Auto-skip": (False, False, True)}
+        cell = ("Hide ads<br>Skip intro<br>Auto-skip (off by default)"
+                "<br>Block analytics & tracking (off by default)<br>Unlock extras (off by default)")
+        cell, problems = forms.sync_patches(cell, patches, set())
+        self.assertIn("<br>Auto-skip (experimental, off by default)<br>", cell)
+        self.assertEqual(problems, ['"Auto-skip" is experimental, which the row does not say'])
 
     def test_reports_a_wrong_off_by_default_note(self):
         cell = "Hide ads (off by default)<br>Skip intro<br>Block analytics & tracking<br>Unlock extras (off by default)"
@@ -163,7 +180,7 @@ class FixTest(unittest.TestCase):
         apps_md = Path("docs/apps.md").read_text()
         self.assertIn("| Alpha | Hide ads | `1.1.0` (experimental) | Any |", apps_md)
         self.assertIn("## Unsorted", apps_md)
-        self.assertIn("| Beta | Skip ads<br>Block analytics & tracking (off by default) | `2.0.0` | "
+        self.assertIn("| Beta | Skip ads (experimental)<br>Block analytics & tracking (off by default) | `2.0.0` | "
                       "Google Play, or a full bundle |", apps_md)
         for form in forms.FORMS:
             self.assertIn('        - "Alpha"\n        - "Beta"\n        - "Other', form.read_text())

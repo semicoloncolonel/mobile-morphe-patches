@@ -154,7 +154,7 @@ def version_key(version):
 
 def load_patch_list(path):
     """{app name: {"targets": {version: experimental}, "any": bool,
-    "apk": "APKM" or "APK", "patches": {patch name: (default, shared)}}}
+    "apk": "APKM" or "APK", "patches": {patch name: (default, shared, experimental)}}}
     for the phone apps, plus the set of patches that work on any app."""
     patches = json.loads(Path(path).read_text())["patches"]
     apps, universal = {}, set()
@@ -174,8 +174,16 @@ def load_patch_list(path):
                     continue
                 app["targets"][version] = app["targets"].get(version, False) or bool(target.get("isExperimental"))
             # "Skip ads (experimental)" in the code is "Skip ads" with a note in the docs.
-            app["patches"][patch_name(patch["name"])] = (patch.get("default", True), len(names) > 1)
+            experimental = "experimental" in (NOTE.search(patch["name"]) or [None, ""])[1]
+            app["patches"][patch_name(patch["name"])] = (patch.get("default", True), len(names) > 1, experimental)
     return apps, universal
+
+
+def patch_entry(name, default, experimental):
+    """A patch as the Patches cell lists it, such as
+    "Auto-skip (experimental, off by default)"."""
+    notes = (["experimental"] if experimental else []) + ([] if default else ["off by default"])
+    return name + (f" ({', '.join(notes)})" if notes else "")
 
 
 def split_cell(cell):
@@ -219,15 +227,20 @@ def sync_patches(cell, patches, universal):
     entries = split_cell(cell)
     names = [patch_name(entry) for entry in entries]
     problems = []
-    for entry, name in zip(entries, names):
+    for i, (entry, name) in enumerate(zip(entries, names)):
         if name not in patches and name not in universal:
             problems.append(f"lists \"{name}\", which is not one of its patches")
         elif name in patches and patches[name][0] == ("off by default" in entry):
             state = "is on by default" if patches[name][0] else "is off by default"
             problems.append(f"\"{name}\" {state}, which the row does not say")
-    for name in sorted((n for n, (default, shared) in patches.items() if not shared and n not in names), key=str.lower):
-        off = not patches[name][0]
-        entry = name + (" (off by default)" if off else "")
+        if name in patches and patches[name][2] and "experimental" not in entry[len(name):]:
+            problems.append(f"\"{name}\" is experimental, which the row does not say")
+            note = NOTE.search(entry)
+            entries[i] = name + f" (experimental{', ' + note.group(1) if note else ''})"
+    for name in sorted((n for n, (default, shared, _) in patches.items() if not shared and n not in names), key=str.lower):
+        default, _, experimental = patches[name]
+        off = not default
+        entry = patch_entry(name, default, experimental)
         group = [i for i, e in enumerate(entries) if ("off by default" in e) == off]
         later = [i for i in group if patch_name(entries[i]).lower() > name.lower()]
         if later:
@@ -242,9 +255,9 @@ def sync_patches(cell, patches, universal):
 
 
 def new_row(name, app):
-    patches = sorted((n for n, (default, shared) in app["patches"].items() if not shared and default), key=str.lower)
-    patches += sorted((f"{n} (off by default)" for n, (default, shared) in app["patches"].items()
-                       if not shared and not default), key=str.lower)
+    own = {n: p for n, p in app["patches"].items() if not p[1]}
+    patches = [patch_entry(n, True, own[n][2]) for n in sorted((n for n in own if own[n][0]), key=str.lower)]
+    patches += [patch_entry(n, False, own[n][2]) for n in sorted((n for n in own if not own[n][0]), key=str.lower)]
     versions = sync_versions("", app["targets"]) if app["targets"] else "Any"
     source = "Any" if app["apk"] == "APK" else "Google Play, or a full bundle"
     return f"| {name} | {'<br>'.join(patches)} | {versions} | {source} | {today()} |"
@@ -281,8 +294,10 @@ def apps_md_against(apps, universal, fix):
         patches, issues = sync_patches(cells[2], app["patches"], universal)
         problems += [f"docs/apps.md: \"{app_name}\" {issue}" for issue in issues]
         if patches != cells[2].strip():
-            added = sorted(set(split_cell(patches)) - set(split_cell(cells[2])))
-            problems.append(f"docs/apps.md: \"{app_name}\" does not list {', '.join(added)}")
+            listed = {patch_name(entry) for entry in split_cell(cells[2])}
+            added = sorted(e for e in split_cell(patches) if patch_name(e) not in listed)
+            if added:
+                problems.append(f"docs/apps.md: \"{app_name}\" does not list {', '.join(added)}")
             cells[2] = f" {patches} "
             changed = True
         if changed:

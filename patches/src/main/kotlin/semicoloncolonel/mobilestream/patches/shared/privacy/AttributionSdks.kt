@@ -70,3 +70,22 @@ internal fun BytecodePatchContext.blockKochava(): Boolean {
     if (changed == 0) throw PatchException("Kochava's start method was not found; this Kochava version is not supported.")
     return true
 }
+
+/**
+ * Stops every attribution SDK the app bundles, for an app's Block analytics &
+ * tracking (blockTrackers() calls it). An SDK whose start method was not found
+ * is skipped instead of failing the patch, since the host blocklist still
+ * keeps it from sending.
+ */
+internal fun BytecodePatchContext.blockAttributionSdks() {
+    listOf(
+        { blockAppsFlyer() },
+        { blockAdjust() },
+        { blockKochava() },
+    ).forEach { block ->
+        try {
+            block()
+        } catch (_: PatchException) {
+        }
+    }
+}

@@ -14,7 +14,6 @@ import semicoloncolonel.mobilestream.patches.shared.misc.isOptionOn
 import semicoloncolonel.mobilestream.patches.shared.misc.returnEarly
 import semicoloncolonel.mobilestream.patches.shared.privacy.blockTrackers
 import semicoloncolonel.mobilestream.patches.shared.privacy.gatedAnalyticsKillSwitchesPatch
-import semicoloncolonel.mobilestream.patches.shared.privacy.killAppsFlyer
 import semicoloncolonel.mobilestream.patches.weatherchannel.shared.Constants
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -140,9 +139,6 @@ val blockAnalyticsPatch: BytecodePatch = bytecodePatch(
     execute {
         if (isOptionOn(blockAnalyticsPatch, "dataSale")) declineDataSale()
         if (isOptionOn(blockAnalyticsPatch, "locationTracking")) stopLocationSharing()
-        if (isOptionOn(blockAnalyticsPatch, "analytics")) {
-            killAppsFlyer()
-            blockTrackers()
-        }
+        if (isOptionOn(blockAnalyticsPatch, "analytics")) blockTrackers()
     }
 }

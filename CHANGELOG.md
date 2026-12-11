@@ -1,3 +1,11 @@
+# [1.4.0-dev.22](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.21...v1.4.0-dev.22) (2026-12-11)
+
+
+### Features
+
+* Merge the universal SDK patches into patches named for what they do ([6d14bcc](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/6d14bccf1b32f39add3add9c8ea2f504accdb932))
+* Stop attribution SDKs in every Block analytics & tracking ([bd4e980](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/bd4e9806a30bdc8ac45dbc74cee45467b51b5341))
+
 # [1.4.0-dev.21](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.20...v1.4.0-dev.21) (2026-12-11)
 
 

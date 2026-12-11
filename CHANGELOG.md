@@ -1,3 +1,12 @@
+# [1.4.0-dev.23](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.22...v1.4.0-dev.23) (2026-12-11)
+
+
+### Features
+
+* **netflix:** hide content advisory ([06b6488](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/06b6488dfe6a2ce5f6936d1584e553e7c64f491e))
+* **netflix:** hide pause ads ([cd5d061](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/cd5d0612fdf697534ff689965049448d3a6c99af))
+* **netflix:** remove bitrate cap ([c54e948](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c54e948b929b92f527f2559d0dd29542398e8147))
+
 # [1.4.0-dev.22](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.21...v1.4.0-dev.22) (2026-12-11)
 
 

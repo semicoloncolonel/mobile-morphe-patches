@@ -170,25 +170,6 @@ internal fun BytecodePatchContext.blockPlayReviewSheet(): Int {
     return replaced
 }
 
-/**
- * How many calls already go to RatingPromptBlocker, because another selected
- * patch ran [blockPlayReviewSheet] first. Lets a patch that needs at least one
- * blocked call tell "already done" apart from "nothing to block".
- */
-internal fun BytecodePatchContext.countBlockedPlayReviewCalls(): Int {
-    var blocked = 0
-    classDefForEach { classDef ->
-        if (classDef.type.startsWith(EXTENSION_PACKAGE)) return@classDefForEach
-        classDef.methods.forEach { method ->
-            blocked += method.implementation?.instructions?.count { instruction ->
-                val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-                reference != null && reference.toString() == REPLACEMENT
-            } ?: 0
-        }
-    }
-    return blocked
-}
-
 // The shopping apps whose Hide prompts and pop-ups has a Rating prompt option.
 private val OWN_PROMPTS_PATCH = setOf(
     Checkout51.COMPATIBILITY,

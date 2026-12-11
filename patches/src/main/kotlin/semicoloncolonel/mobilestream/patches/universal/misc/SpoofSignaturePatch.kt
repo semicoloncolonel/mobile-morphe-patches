@@ -21,7 +21,7 @@
  * does not by itself restore push notifications on a de-Googled phone.
  */
 
-package semicoloncolonel.mobilestream.patches.all.misc
+package semicoloncolonel.mobilestream.patches.universal.misc
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -85,7 +85,7 @@ val spoofSignaturePatch = bytecodePatch(
         "to Google or any server, so on its own it does not restore push on a de-Googled phone.",
     default = false,
 ) {
-    category("Setup")
+    category("Universal")
 
     dependsOn(spoofSignatureSetupPatch)
 

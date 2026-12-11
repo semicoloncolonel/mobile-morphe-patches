@@ -1,7 +1,7 @@
-package semicoloncolonel.mobilestream.patches.all.misc
+package semicoloncolonel.mobilestream.patches.universal.misc
 
 import app.morphe.patcher.patch.bytecodePatch
-import semicoloncolonel.mobilestream.patches.all.shared.applySdkHooks
+import semicoloncolonel.mobilestream.patches.universal.shared.applySdkHooks
 import semicoloncolonel.mobilestream.patches.shared.misc.discardBrazeInAppMessages
 import semicoloncolonel.mobilestream.patches.shared.misc.hideAirshipInAppMessages
 
@@ -16,7 +16,7 @@ val hideMarketingPopupsPatch = bytecodePatch(
         "still arrive. Apps without them are left unchanged.",
     default = false,
 ) {
-    category("Interface")
+    category("Universal")
     extendWith("extensions/extension.mpe")
 
     execute {

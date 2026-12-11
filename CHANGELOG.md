@@ -1,3 +1,13 @@
+# [1.4.0-dev.25](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.24...v1.4.0-dev.25) (2026-12-11)
+
+
+### Features
+
+* **hbomax:** force local isDownloadable true ([adca875](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/adca875fdf90ecec8e49644af048d0c00088abcc))
+* **hinge:** force isSubscriber / isPaidUser true ([c231950](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c231950b5d27c520df281aac02f16022144c9570))
+* **paramount:** force isSubscribed true to hide upsells ([32d03df](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/32d03df1726efa6d27c5e72ee152aca56551aa93))
+* **primevideo:** force local canDownload true ([3f1d949](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3f1d949f6b798070d6b77b238dddbd69314f0c94))
+
 # [1.4.0-dev.24](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.23...v1.4.0-dev.24) (2026-12-11)
 
 

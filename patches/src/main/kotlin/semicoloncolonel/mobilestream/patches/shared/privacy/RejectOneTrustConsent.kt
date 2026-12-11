@@ -3,11 +3,12 @@ package semicoloncolonel.mobilestream.patches.shared.privacy
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import semicoloncolonel.mobilestream.patches.shared.misc.callsExtension
 import semicoloncolonel.mobilestream.patches.shared.misc.prependGate
 
-// PROTOTYPE (docs/audits/onetrust-universal.md). Rejects OneTrust consent in
-// any app that bundles OneTrust's Android SDK.
+// Rejects OneTrust consent in any app that bundles OneTrust's Android SDK
+// (docs/audits/onetrust-universal.md). The "Reject cookie consent" patch
+// calls it.
 //
 // Apps reach OneTrust in many ways: React Native (Reuters, Al Jazeera,
 // NewsNation), Flutter, the app's own wrapper (CNBC, C-SPAN, NBC News,
@@ -34,10 +35,15 @@ private const val SDK = "Lcom/onetrust/otpublishers/headless/Public/OTPublishers
 private const val CALLBACK = "Lcom/onetrust/otpublishers/headless/Public/OTCallback;"
 private const val EXTENSION = "Lsemicoloncolonel/mobilestream/extension/shared/privacy/OneTrustConsent;"
 
-/** Hooks OneTrust in the app, or throws when the app does not bundle it. */
-internal fun BytecodePatchContext.rejectOneTrustConsent() {
-    val sdk = mutableClassDefByOrNull(SDK)
-        ?: throw PatchException("This app does not bundle the OneTrust SDK ($SDK).")
+/**
+ * Hooks OneTrust in the app. Returns false when the app does not bundle it,
+ * and throws when its start or banner methods were not found. Does nothing
+ * when another selected patch already hooked it.
+ */
+internal fun BytecodePatchContext.rejectOneTrustConsent(): Boolean {
+    if (classDefByOrNull(SDK) == null) return false
+    if (callsExtension(SDK, EXTENSION)) return true
+    val sdk = mutableClassDefBy(SDK)
 
     // The p-register of parameter [index]; p0 is this, and long or double
     // parameters take two registers.
@@ -95,17 +101,5 @@ internal fun BytecodePatchContext.rejectOneTrustConsent() {
     if (starts == 0 || gates == 0) {
         throw PatchException("OneTrust's startSDK or shouldShowBanner was not found in $SDK.")
     }
-}
-
-@Suppress("unused")
-val rejectOneTrustConsentPatch = bytecodePatch(
-    name = "Reject OneTrust consent",
-    description = "Answers the OneTrust cookie and privacy banner with \"Reject all\" before it is shown, in any " +
-        "app that uses OneTrust. Choices made later in the app's privacy settings are kept.",
-    default = false,
-) {
-    category("Privacy")
-    extendWith("extensions/extension.mpe")
-
-    execute { rejectOneTrustConsent() }
+    return true
 }

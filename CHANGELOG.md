@@ -1,3 +1,15 @@
+# [1.4.0-dev.21](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.20...v1.4.0-dev.21) (2026-12-11)
+
+
+### Bug Fixes
+
+* **Zedge:** Restore the Pairip recovery on 9.46.1 and refuse 9.48.0 ([4b4494e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/4b4494ecd9ee6e50a66caf422523e611912863ab))
+
+
+### Features
+
+* **Zedge:** Add Opt out of Huq data collection ([f71fcb9](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f71fcb9ee33fcfcb470659f8a9f8b7706de0947b))
+
 # [1.4.0-dev.20](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.19...v1.4.0-dev.20) (2026-12-10)
 
 

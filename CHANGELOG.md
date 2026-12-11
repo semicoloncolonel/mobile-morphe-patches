@@ -1,3 +1,10 @@
+# [1.4.0-dev.24](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.23...v1.4.0-dev.24) (2026-12-11)
+
+
+### Bug Fixes
+
+* testing CVS 26.12.20, NFL 61.0.24, Recreation.gov 2.2.71, Visible 3.0.9, WebMD 11.38.0.17448597 ([6898415](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/68984159254f3f5cf8dbd22ab75611119119eeb9))
+
 # [1.4.0-dev.23](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.22...v1.4.0-dev.23) (2026-12-11)
 
 

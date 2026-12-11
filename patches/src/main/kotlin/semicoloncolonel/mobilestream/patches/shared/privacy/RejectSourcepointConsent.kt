@@ -2,12 +2,13 @@ package semicoloncolonel.mobilestream.patches.shared.privacy
 
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import semicoloncolonel.mobilestream.patches.shared.misc.callsExtension
 import semicoloncolonel.mobilestream.patches.shared.misc.prependGate
 
 // Rejects Sourcepoint consent in any app that bundles Sourcepoint's Android
-// SDK (com.sourcepoint.cmplibrary), as Reject OneTrust consent does for
-// OneTrust. The SDK's classes keep their names because it is a library.
+// SDK (com.sourcepoint.cmplibrary), as rejectOneTrustConsent() does for
+// OneTrust. The "Reject cookie consent" patch calls it. The SDK's classes
+// keep their names because it is a library.
 //
 // The SDK queues the consent messages due for the user and draws them one at
 // a time. The hook goes where it takes the next one from the queue, so each
@@ -28,8 +29,15 @@ private const val MOBILE_CORE = "Lcom/sourcepoint/cmplibrary/SpConsentLibMobileC
 private const val LEGACY = "Lcom/sourcepoint/cmplibrary/SpConsentLibImpl;"
 private const val EXTENSION = "Lsemicoloncolonel/mobilestream/extension/shared/privacy/SourcepointConsent;"
 
-/** Hooks Sourcepoint in the app, or throws when the app does not bundle it. */
-internal fun BytecodePatchContext.rejectSourcepointConsent() {
+/**
+ * Hooks Sourcepoint in the app. Returns false when the app does not bundle a
+ * known Sourcepoint SDK. Does nothing when another selected patch already
+ * hooked it.
+ */
+internal fun BytecodePatchContext.rejectSourcepointConsent(): Boolean {
+    val present = listOf(MOBILE_CORE, LEGACY).filter { classDefByOrNull(it) != null }
+    if (present.isEmpty()) return false
+    if (present.any { callsExtension(it, EXTENSION) }) return true
     var hooks = 0
 
     mutableClassDefByOrNull(MOBILE_CORE)?.methods?.firstOrNull {
@@ -62,19 +70,7 @@ internal fun BytecodePatchContext.rejectSourcepointConsent() {
     }
 
     if (hooks == 0) {
-        throw PatchException("This app does not bundle a known Sourcepoint SDK ($MOBILE_CORE or $LEGACY).")
+        throw PatchException("Sourcepoint's message queue was not found; this Sourcepoint version is not supported.")
     }
-}
-
-@Suppress("unused")
-val rejectSourcepointConsentPatch = bytecodePatch(
-    name = "Reject Sourcepoint consent",
-    description = "Answers the Sourcepoint cookie and privacy message with \"Reject all\" before it is shown, in " +
-        "any app that uses Sourcepoint. Choices made later in the app's privacy settings are kept.",
-    default = false,
-) {
-    category("Privacy")
-    extendWith("extensions/extension.mpe")
-
-    execute { rejectSourcepointConsent() }
+    return true
 }

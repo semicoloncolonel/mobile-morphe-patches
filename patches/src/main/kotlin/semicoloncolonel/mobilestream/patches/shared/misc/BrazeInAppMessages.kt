@@ -4,6 +4,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -38,14 +39,19 @@ private fun ReferenceInstruction.isBeforeDisplayed(): Boolean {
         reference.parameterTypes[0].toString().startsWith("L")
 }
 
+private fun Instruction?.isOverrideCall() =
+    ((this as? ReferenceInstruction)?.reference as? MethodReference)?.toString() == EXTENSION
+
 /**
- * Discards every Braze in-app message the listener would show now. Throws when
- * the app does not bundle Braze's UI SDK or its manager no longer asks a
- * listener. The patch calling this must extend with the extension.
+ * Discards every Braze in-app message the listener would show now. Returns
+ * false when the app does not bundle Braze's UI SDK, and throws when its
+ * manager no longer asks a listener. A call site that another selected patch
+ * already hooked is left as it is. The patch calling this must extend with the
+ * extension.
  */
-internal fun BytecodePatchContext.discardBrazeInAppMessages() {
-    val manager = mutableClassDefByOrNull(MANAGER)
-        ?: throw PatchException("This app does not bundle Braze's in-app message UI ($MANAGER).")
+internal fun BytecodePatchContext.discardBrazeInAppMessages(): Boolean {
+    if (classDefByOrNull(MANAGER) == null) return false
+    val manager = mutableClassDefBy(MANAGER)
 
     var hooks = 0
     manager.methods.forEach { method ->
@@ -60,6 +66,8 @@ internal fun BytecodePatchContext.discardBrazeInAppMessages() {
             val result = instructions.getOrNull(index + 1)
             if (result?.opcode != Opcode.MOVE_RESULT_OBJECT) return@forEach
             val register = (result as OneRegisterInstruction).registerA
+            hooks++
+            if (instructions.getOrNull(index + 2).isOverrideCall()) return@forEach
             method.addInstructions(
                 index + 2,
                 """
@@ -68,10 +76,10 @@ internal fun BytecodePatchContext.discardBrazeInAppMessages() {
                     check-cast v$register, $OPERATION
                 """,
             )
-            hooks++
         }
     }
     if (hooks == 0) {
         throw PatchException("Braze's in-app message manager no longer asks a listener; this Braze version is not supported.")
     }
+    return true
 }

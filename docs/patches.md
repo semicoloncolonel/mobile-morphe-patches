@@ -430,18 +430,12 @@ These patches are off by default.
 
 ## Patches for any app
 
-These patches are not tied to an app. They work on any app that includes the library they patch, including apps this project does not list, and Morphe Manager offers them for every app. If the app does not include the library, the patch stops with a message that says so, and nothing is changed. They are experimental and off by default.
+These patches are not tied to an app, and Morphe Manager offers them for every app, including apps this project does not list. The first four look for the libraries they cover and patch whichever the app includes. An app that has none of them is left unchanged, so you can select them without knowing which libraries an app uses. They are experimental and off by default.
 
 | Patch | What it does |
 |-------|--------------|
-| Hide Braze in-app messages | Hides the marketing pop-ups that apps show through Braze. The app still decides what to do with each message, so messages it uses for its own features keep working, but none is shown. Push notifications still arrive. |
-| Hide Airship in-app messages | Hides the marketing pop-ups that apps show through Airship. Push notifications still arrive. Some apps use Airship only for push, and the patch stops on those. |
+| Block attribution trackers | Stops the SDKs that tell ad networks which ad led to an install, and that report sessions and in-app events. Covers AppsFlyer, Adjust, and Kochava. Sign-in, playback, and links that open the app still work. Branch is not included, because apps use it to open shared links. |
+| Hide marketing pop-ups | Hides the marketing pop-ups that apps show through Braze or Airship. Push notifications still arrive. With Braze, the app still decides what to do with each message, so messages it uses for its own features keep working, but none is shown. |
+| Reject cookie consent | Answers the OneTrust or Sourcepoint cookie and privacy banner with "Reject all" before it is shown. The privacy settings screen still opens, and a choice you make there is kept. Sourcepoint only shows a message in regions its rules cover, such as the EU and UK. Sourcepoint has not been tested on a device. |
 | Hide Google Play rating prompt | Stops Google Play's rate-this-app sheet. The app is told that Play chose not to show it. |
-| Reject OneTrust consent | Answers the OneTrust cookie and privacy banner with "Reject all" before it is shown. A choice you make later in the app's privacy settings is kept. |
-| Reject Sourcepoint consent | Answers the Sourcepoint cookie and privacy message with "Reject all" before it is shown, for example in Bumble and Bumble For Friends. The privacy settings screen still opens, and a choice you make there is kept. Sourcepoint only shows a message in regions its rules cover, such as the EU and UK. Untested on a device. |
-| Block AppsFlyer | Stops the AppsFlyer attribution SDK from starting or sending events. |
-| Block Adjust | Stops the Adjust attribution SDK from starting or sending events. Links that open the app still work. |
-| Block Kochava | Stops the Kochava attribution SDK from starting. |
 | Spoof signature | Makes the app see its original signature when it checks its own, so a self-check that closes a re-signed app passes. Servers still see the new signature. |
-
-Attribution SDKs tell ad networks which ad led to an install, and report sessions and in-app events. Blocking them does not affect sign-in or playback. Branch is not included, because apps use it to open shared links.

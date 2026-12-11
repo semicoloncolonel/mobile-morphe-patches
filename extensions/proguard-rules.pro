@@ -533,11 +533,11 @@
 # method the patch adds to VideoActivity.
 -keep class semicoloncolonel.mobilestream.extension.viki.misc.VikiPictureInPicture { public static *; }
 
-# Universal "Reject OneTrust consent" (prototype). Called only from injected
+# Universal "Reject cookie consent" (OneTrust). Called only from injected
 # smali in OTPublishersHeadlessSDK.
 -keep class semicoloncolonel.mobilestream.extension.shared.privacy.OneTrustConsent { public static *; }
 
-# Universal "Reject Sourcepoint consent". rejectQueuedMessages /
+# Universal "Reject cookie consent" (Sourcepoint). rejectQueuedMessages /
 # rejectQueuedCampaigns are called only from injected smali in the Sourcepoint
 # SDK's message queue.
 -keep class semicoloncolonel.mobilestream.extension.shared.privacy.SourcepointConsent { public static *; }
@@ -546,6 +546,6 @@
 # promo block type lookup.
 -keep class semicoloncolonel.mobilestream.extension.bumble.misc.PromoBlockFilter { public static *; }
 
-# Universal "Hide Braze in-app messages". Called only from injected smali in
+# Universal "Hide marketing pop-ups" (Braze). Called only from injected smali in
 # BrazeInAppMessageManager.
 -keep class semicoloncolonel.mobilestream.extension.shared.misc.BrazeInAppMessages { public static *; }

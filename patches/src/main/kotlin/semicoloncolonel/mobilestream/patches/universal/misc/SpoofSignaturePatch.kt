@@ -3,7 +3,9 @@
  *
  * Adapted from Morphe's Reddit "Spoof signature" patch (GPL-3.0):
  * https://github.com/MorpheApp/morphe-patches
- * which adapts ApkSignatureKillerEx by L-JINBIN (no license stated,
+ * Copyright 2026 Morphe. See the NOTICE file for the GPLv3 Section 7 terms that
+ * apply to Morphe contributions.
+ * It in turn adapts ApkSignatureKillerEx by L-JINBIN (no license stated,
  * https://github.com/L-JINBIN/ApkSignatureKillerEx), itself from MT Manager's
  * bin.mt.signature.KillerApplication. ALL CREDIT FOR THE DESIGN GOES TO THEM.
  *

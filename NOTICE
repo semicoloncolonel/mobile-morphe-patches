@@ -21,8 +21,11 @@ Credits:
   Disable auto-updates version bump, the Peacock Sky SDK
   SSAI switches, the Prime Video Minerva metrics hook, the ESPN
   isAdDisabled hook, the Fox One IMA/DAI and Yospace hooks (from
-  ajstrick81's Fox One patch), the YouTube TV analysis that found the
-  player core's DAI switch, and the build setup are ajstrick81's work. This
+  ajstrick81's Fox One patch), the MLB At Bat ad-path analysis, live
+  manifest rewrite, and ad-break cover (from ajstrick81's MLB At Bat
+  patch), the Adjust start-method block (from ajstrick81's Tubi patch), the
+  YouTube TV analysis that found the player core's DAI switch, and the
+  build setup are ajstrick81's work. This
   project re-targets them at the phone apps.
   Source: https://github.com/ajstrick81/morphe-androidtv-patches
 
@@ -142,7 +145,8 @@ Credits:
 
 - And64InlineHook (Rprop/And64InlineHook), MIT
   The inline hooking library inside libnfkill.so, the native library of the
-  Netflix "Bypass tamper protection" patch.
+  Netflix "Bypass tamper protection" patch. The source of libnfkill.so is in
+  extensions-native/nfkill.
   Source: https://github.com/Rprop/And64InlineHook
 
     MIT License
@@ -167,6 +171,14 @@ Credits:
     CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
     TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
     SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+- Native libraries in releases v1.1.0 through v1.1.2
+  Those releases also shipped libhuluhook.so and libhulutrack.so for Hulu on
+  Android TV, and libpvhook.so for Prime Video on Android TV. Their sources
+  are in extensions-native/hulu and extensions-native/pvhook. libpvhook.so is
+  ajstrick81's primevideo-libignite-native (GPL-3.0) with one change. The
+  Hulu libraries link ShadowHook (bytedance/android-inline-hook, MIT) and
+  compile in TinyXML-2 (leethomason/tinyxml2, zlib).
 
 - Morphe patches template (MorpheApp/morphe-patches-template), GPL-3.0
   The generator that writes patches-list.json.
@@ -203,5 +215,12 @@ Credits:
   forks of microG GmsCore.
   Source: https://github.com/ReVanced/GmsCore
   Source: https://github.com/MorpheApp/MicroG-RE
+
+- Aurora Store gplayapi (AuroraOSS/gplayapi), GPL-3.0
+  Copyright 2023 The Calyx Institute. The Google Pixel 9a device profile in
+  .github/play-device.properties, which the app update check sends for an
+  anonymous Google Play login. It is used only by the repository's CI and is
+  not part of the patch bundle.
+  Source: https://gitlab.com/AuroraOSS/gplayapi
 
 All original authors retain credit for their contributions. Thank you.

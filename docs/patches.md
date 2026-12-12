@@ -94,7 +94,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 
 | Patch | App | What it hides |
 |-------|-----|---------------|
-| Hide rating prompt | Every app except Netflix, Settings Home, and the apps with Hide prompts and pop-ups, whose Rating prompt option does the same | Google Play's rate-this-app sheet. The app carries on as it does when Play decides not to show the sheet. Apps that rename Google's review code, such as Tubi and myAT&T, still show it. On Bumble, Bumble For Friends, and Hinge, which rename it, it is off by default and changes the renamed code instead. |
+| Hide rating prompt | Every app except Netflix, Settings Home, and the apps with Hide prompts and pop-ups, whose Rating prompt option does the same | Google Play's rate-this-app sheet. The app carries on as it does when Play decides not to show the sheet. Apps that rename Google's review code, such as Tubi and myAT&T, still show it. On Bumble, Bumble For Friends, and Hinge, which rename it, it is off by default and changes the renamed code instead. In apps that bundle the Apptentive feedback service, such as HBO Max, it also stops the "Enjoying the app?" prompt and the survey that follows it. |
 | Hide donate button | AP News | The Donate link on Top Stories and the "Donate now" card on the account screen. Your account is not changed. |
 | Hide prompts and pop-ups | Apple TV | **Rating prompt**: The "Enjoying Apple TV?" prompt that asks for a review. It also stops Google Play's rate-this-app sheet. |
 | Hide prompts and pop-ups | CBS News | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys**: Qualtrics surveys and the rate-the-app prompt they can lead to. |

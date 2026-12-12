@@ -36,9 +36,12 @@ import semicoloncolonel.mobilestream.patches.hbomax.shared.Constants
 //    codec support; forcing a format the device cannot decode makes playback
 //    stutter or fail. A build that inlines or renames a method skips it.
 //
-// The server decides which renditions exist, and 4K also needs HDCP 2.2 on
-// the screen connection. On a Galaxy S25 Ultra, HBO offered Dune's 2160p
-// rendition but played 1080p HEVC after "HDCP Level changed to 1".
+// The server decides which renditions exist, from the plan and from the device
+// identity it records when the session starts (bootstrap), not from the device
+// description in the playback request. On 2026-12-11 a Galaxy S25 Ultra on the
+// Standard plan received Dune: Part Two, a 4K Dolby Vision title, as SDR at up
+// to 1920x800, even with the request rewritten to a 4K, BT.2020, Android TV
+// sink. Standard includes 1080p only; 4K and HDR need Premium.
 //
 // This patch replaces Video quality and Force decode capability. The
 // Resolution option keeps its key; the old Aggressive switch is the "All

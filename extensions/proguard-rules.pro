@@ -279,7 +279,6 @@
 
 # CNN — "Faster launch". start() replaces Optimizely's asynchronous initialize
 # call in OptimizelyClientFactory.
--keep class semicoloncolonel.mobilestream.extension.cnn.OptimizelyQuickStart { public static *; }
 
 # ESPN — "Hide betting". pref(), featuresOff() and sections() are called only
 # from injected smali.

@@ -1,3 +1,10 @@
+# [1.4.0-dev.34](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.33...v1.4.0-dev.34) (2026-12-12)
+
+
+### Bug Fixes
+
+* testing Amazon Shopping 32.21.0.100, CNN 26.25.0, DrawNames 1.81.31, GoWish 9.3.11, JustWatch 26.49.1, NBC News 15.1.1, Settings Home 1.6.9, Substack 3.17.0, The Weather Channel 16.32.0, Walgreens 119.1 ([30f963a](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/30f963adc020e30ce477ff711490eab8b9ed6efa))
+
 # [1.4.0-dev.33](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.32...v1.4.0-dev.33) (2026-12-12)
 
 

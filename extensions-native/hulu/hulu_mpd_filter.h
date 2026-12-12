@@ -1,8 +1,8 @@
 /*
  * Copyright 2026 semicoloncolonel.
- * https://github.com/semicoloncolonel/mobile-morphe-patches
+ * https://github.com/semicoloncolonel/mobile-enhancement-patches
  *
- * Written for Mobile Morphe Patches and licensed under the GNU General Public
+ * Written for Mobile Enhancement Patches and licensed under the GNU General Public
  * License version 3, with the additional terms in the LICENSE file. Under
  * term 7(b), this notice and the credits below must be kept in all copies and
  * modified versions of this file.
@@ -11,7 +11,7 @@
 // Hulu DASH manifest ad stripper — native (C++) port.
 //
 // Ported from the canonical HuluMpdFilter.java in
-// semicoloncolonel/mobile-morphe-patches, whose period removal, re-basing and
+// semicoloncolonel/mobile-enhancement-patches, whose period removal, re-basing and
 // resume mapping follow ajstrick81's PlutoDashManifestProbe (GPL-3.0). ALL
 // CREDIT FOR THAT DESIGN GOES TO ajstrick81.
 //

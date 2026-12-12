@@ -137,6 +137,7 @@ public final class HboManifestFilter implements Runnable {
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
+            Log.i(TAG, "wait for the fallback manifest was interrupted");
             return false;
         }
         List<Double> d = fallbackDurations;
@@ -397,6 +398,13 @@ public final class HboManifestFilter implements Runnable {
         String problem = null;
         byte[] out = null;
         if (!s.awaitFallback(DEADLINE_MS)) {
+            if (Thread.currentThread().isInterrupted() && m == UNDECIDED) {
+                // The player cancelled this load, as it does with a preload
+                // when the user leaves a title's page. Nothing uses this
+                // parse, so leave the decision to the next one.
+                Log.i(TAG, "manifest load cancelled before the fallback was ready - not deciding yet");
+                return null;
+            }
             problem = "fallback manifest not available";
         } else if (!s.hasFallbackTimeline()) {
             // The app's timeline could not follow the filtered manifest.
@@ -711,9 +719,13 @@ public final class HboManifestFilter implements Runnable {
         while (m.find()) {
             double d = attrDuration(m.group(), "duration");
             if (d < 0) {
+                Log.i(TAG, "fallback period without duration: " + m.group());
                 return null;
             }
             list.add(d);
+        }
+        if (list.isEmpty()) {
+            Log.i(TAG, "fallback manifest has no periods (" + xml.length() + " chars)");
         }
         return list;
     }

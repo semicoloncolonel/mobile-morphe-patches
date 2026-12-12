@@ -1,3 +1,11 @@
+# [1.4.0-dev.27](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.26...v1.4.0-dev.27) (2026-12-12)
+
+
+### Features
+
+* Rename the project to Mobile Enhancement Patches ([c2eed19](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/c2eed19afee11fdd6c52876f499cc115078e4de4))
+* Rename the project to Mobile Privacy Patches ([1c260d8](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/1c260d8b53e3104b45bce1eeb534133898808cd2))
+
 # [1.4.0-dev.26](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.25...v1.4.0-dev.26) (2026-12-12)
 
 

@@ -1,3 +1,10 @@
+# [1.4.0-dev.28](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.27...v1.4.0-dev.28) (2026-12-12)
+
+
+### Bug Fixes
+
+* **Spoof signature:** Support apps signed with the v3 scheme only ([67dafe0](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/67dafe0e294f1cfb15a6dfa97a57dd6c0fbce996))
+
 # [1.4.0-dev.27](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.26...v1.4.0-dev.27) (2026-12-12)
 
 

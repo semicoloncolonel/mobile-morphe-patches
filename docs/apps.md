@@ -2,7 +2,7 @@
 
 Each table lists an app's patches and the versions they were tested on. [What the patches do](patches.md) explains each patch. In the tables:
 
-- **Experimental** means the patch or version is still in testing and may not always work. If you run into an error, please [report it](https://github.com/semicoloncolonel/mobile-privacy-patches/issues/new/choose) with as much detail as you can.
+- **Experimental** means the patch or version is still in testing and may not always work. If you run into an error, please [report it](https://github.com/semicoloncolonel/mobile-enhancement-patches/issues/new/choose) with as much detail as you can.
 - **Off by default** means the patch is applied only if you select it in Morphe Manager when you patch.
 - The Android TV apps are in their own source, [TV Stream Patches](https://github.com/semicoloncolonel/tv-stream-patches). [Android TV](android-tv.md) explains how to add it.
 

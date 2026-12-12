@@ -1,8 +1,8 @@
 /*
  * Copyright 2026 semicoloncolonel.
- * https://github.com/semicoloncolonel/mobile-privacy-patches
+ * https://github.com/semicoloncolonel/mobile-enhancement-patches
  *
- * Written for Mobile Privacy Patches and licensed under the GNU General Public
+ * Written for Mobile Enhancement Patches and licensed under the GNU General Public
  * License version 3, with the additional terms in the LICENSE file. Under
  * term 7(b), this notice and the credits below must be kept in all copies and
  * modified versions of this file.

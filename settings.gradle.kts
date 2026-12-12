@@ -1,4 +1,4 @@
-rootProject.name = "mobile-privacy-patches"
+rootProject.name = "mobile-enhancement-patches"
 
 pluginManagement {
     repositories {

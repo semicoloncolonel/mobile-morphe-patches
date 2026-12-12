@@ -1,13 +1,13 @@
-# Mobile Privacy Patches
+# Mobile Enhancement Patches
 
-[![Latest release](https://img.shields.io/github/v/release/semicoloncolonel/mobile-privacy-patches?label=release&color=4f46e5)](https://github.com/semicoloncolonel/mobile-privacy-patches/releases/latest) [![118 supported apps](https://img.shields.io/badge/apps-118-0ea5e9)](docs/apps.md) [![License: GPL-3.0](https://img.shields.io/github/license/semicoloncolonel/mobile-privacy-patches?color=64748b)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/semicoloncolonel/mobile-enhancement-patches?label=release&color=4f46e5)](https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/latest) [![118 supported apps](https://img.shields.io/badge/apps-118-0ea5e9)](docs/apps.md) [![License: GPL-3.0](https://img.shields.io/github/license/semicoloncolonel/mobile-enhancement-patches?color=64748b)](LICENSE)
 
 Morphe patches that remove ads and block tracking in the phone versions of streaming, news, social, shopping, carrier, and government apps.
 
 This project was called Mobile Morphe Patches until December 2026. Links to the old name lead here.
 
 <p align="center">
-  <a href="https://morphe.software/add-source?github=semicoloncolonel/mobile-privacy-patches"><img alt="Add to Morphe Manager" src="https://img.shields.io/badge/%2B_Add_to-Morphe_Manager-4f46e5?style=for-the-badge"></a>
+  <a href="https://morphe.software/add-source?github=semicoloncolonel/mobile-enhancement-patches"><img alt="Add to Morphe Manager" src="https://img.shields.io/badge/%2B_Add_to-Morphe_Manager-4f46e5?style=for-the-badge"></a>
   <br>
   <sub>Open this link on your phone with Morphe Manager installed.</sub>
   <br><br>
@@ -30,7 +30,7 @@ This project was called Mobile Morphe Patches until December 2026. Links to the 
   <a href="docs/faq.md">FAQ</a> ·
   <a href="docs/android-tv.md">Android TV</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
-  <a href="https://github.com/semicoloncolonel/mobile-privacy-patches/issues/new/choose">Report a problem</a>
+  <a href="https://github.com/semicoloncolonel/mobile-enhancement-patches/issues/new/choose">Report a problem</a>
 </p>
 
 > [!NOTE]
@@ -43,7 +43,7 @@ This project was called Mobile Morphe Patches until December 2026. Links to the 
 ## Install
 
 1. Download the app in the version listed in [Supported apps](docs/apps.md), which also says whether to use the `.apkm` bundle, the `.apk`, or the Play Store copy. If Morphe Manager does not accept the file, the [FAQ](docs/faq.md) explains how to get the right one.
-2. Add this project in Morphe Manager with the link above, or go to Sources, tap +, choose Remote, and paste `https://raw.githubusercontent.com/semicoloncolonel/mobile-privacy-patches/main/patches-bundle.json`.
+2. Add this project in Morphe Manager with the link above, or go to Sources, tap +, choose Remote, and paste `https://raw.githubusercontent.com/semicoloncolonel/mobile-enhancement-patches/main/patches-bundle.json`.
 3. Select the file and apply the patches.
 
 > YouTube TV, Moviebase, and DrawNames sign in with Google through MicroG RE, so install it first. The patched YouTube TV installs beside the official app and asks to see MicroG RE's accounts, which Android lists under Contacts. It cannot read your contacts. The patched Moviebase replaces the official app unless you turn on the Clone app option. DrawNames has GmsCore support off by default, so turn it on when you patch. The patched app installs beside the official one.

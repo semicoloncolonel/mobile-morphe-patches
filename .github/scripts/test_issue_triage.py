@@ -100,7 +100,7 @@ class EvaluateTest(unittest.TestCase):
         self.assertIsNone(self.check("Disney+", "26.20.0+rc2-2026.10.28", code="179321403"))
 
     def test_version_written_with_a_prefix_passes(self):
-        # Issue 135 on mobile-privacy-patches: "v32.20.0.100" was read as unsupported.
+        # Issue 135 on mobile-enhancement-patches: "v32.20.0.100" was read as unsupported.
         for written in ("v26.20.0+rc2-2026.10.28", "V 26.20.0+rc2-2026.10.28",
                         "version 26.20.0+rc2-2026.10.28", "`26.20.0+rc2-2026.10.28`"):
             self.assertIsNone(self.check("Disney+", written, code="179321403"), written)

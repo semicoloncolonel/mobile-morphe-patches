@@ -42,12 +42,12 @@ tasks.register<JavaExec>("generatePatchesList") {
 
 patches {
     about {
-        name = "Mobile Privacy Patches"
+        name = "Mobile Enhancement Patches"
         description = "Ad-blocking and anti-tracking patches for phone streaming apps"
-        source = "https://github.com/semicoloncolonel/mobile-privacy-patches"
+        source = "https://github.com/semicoloncolonel/mobile-enhancement-patches"
         author = "semicoloncolonel"
         contact = "https://github.com/semicoloncolonel"
-        website = "https://github.com/semicoloncolonel/mobile-privacy-patches"
+        website = "https://github.com/semicoloncolonel/mobile-enhancement-patches"
         license = "GPLv3"
     }
 }

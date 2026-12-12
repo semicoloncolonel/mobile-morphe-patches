@@ -80,12 +80,12 @@ public final class HboManifestFilter implements Runnable {
 
     private static final Map<String, HboManifestFilter> SESSIONS =
             new LinkedHashMap<String, HboManifestFilter>();
-    private static final List<Integer> SEEN = new ArrayList<Integer>();
+    /** Each playable seen, by identity, and its session (null when it has no fallback stream). */
+    private static final Map<Integer, HboManifestFilter> SEEN =
+            new LinkedHashMap<Integer, HboManifestFilter>();
     private static volatile boolean active;
-    /** The last title's decision was FILTER: its promos and ads are already gone. */
-    private static volatile boolean lastFiltered;
-    /** The last title's decision was PASS-THROUGH: its ads are still in the stream. */
-    private static volatile boolean lastPassThrough;
+    /** The session of the title playing now, or null when that title has no fallback stream. */
+    private static volatile HboManifestFilter current;
 
     // ---- per-session state ------------------------------------------------
     private final String key;
@@ -124,8 +124,6 @@ public final class HboManifestFilter implements Runnable {
     private synchronized int decide(int wanted, String reason) {
         if (mode == UNDECIDED) {
             mode = wanted;
-            lastFiltered = wanted == FILTER;
-            lastPassThrough = wanted == PASS_THROUGH;
             Log.i(TAG, "decision for " + key + ": "
                     + (wanted == FILTER ? "FILTER" : "PASS-THROUGH") + " (" + reason + ")");
         }
@@ -150,7 +148,8 @@ public final class HboManifestFilter implements Runnable {
      * leaves the promo marker alone: pressing it would skip into the title.
      */
     public static boolean promosRemoved() {
-        return lastFiltered;
+        HboManifestFilter c = current;
+        return c != null && c.mode() == FILTER;
     }
 
     /**
@@ -158,7 +157,18 @@ public final class HboManifestFilter implements Runnable {
      * could not match them safely. Skip ads' backup-stream fallback acts only then.
      */
     public static boolean adsLeftIn() {
-        return lastPassThrough;
+        HboManifestFilter c = current;
+        return c != null && c.mode() == PASS_THROUGH;
+    }
+
+    /** The fallback stream has a timeline the app can be switched to. */
+    private boolean hasFallbackTimeline() {
+        try {
+            Object payload = fallbackInfo.getClass().getMethod("getTimelinePayload").invoke(fallbackInfo);
+            return payload != null && !String.valueOf(payload).isEmpty();
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /** True once the "keep 5.1" patch is installed (its hooks have run at least once). */
@@ -178,14 +188,16 @@ public final class HboManifestFilter implements Runnable {
             }
             Integer id = System.identityHashCode(playable);
             synchronized (SEEN) {
-                if (SEEN.contains(id)) {
+                if (SEEN.containsKey(id)) {
+                    current = SEEN.get(id);
                     return;
                 }
-                SEEN.add(id);
+                SEEN.put(id, null);
                 while (SEEN.size() > 32) {
-                    SEEN.remove(0);
+                    SEEN.remove(SEEN.keySet().iterator().next());
                 }
             }
+            current = null;
             Object infosObj = playable.getClass().getMethod("getStreamInfos").invoke(playable);
             if (!(infosObj instanceof List)) {
                 return;
@@ -213,6 +225,10 @@ public final class HboManifestFilter implements Runnable {
                         SESSIONS.remove(eldest);
                     }
                 }
+                synchronized (SEEN) {
+                    SEEN.put(id, session);
+                }
+                current = session;
                 Log.i(TAG, "session " + k + ": fallback " + hostAndFile(u));
                 Thread t = new Thread(session, "HboFallbackPrefetch");
                 t.setDaemon(true);
@@ -286,6 +302,9 @@ public final class HboManifestFilter implements Runnable {
                 boolean ok = s.awaitFallback(main ? 0 : DEADLINE_MS);
                 if (!ok) {
                     reason = "fallback not available" + (main ? " (main thread, no wait)" : "");
+                } else if (!s.hasFallbackTimeline()) {
+                    reason = "fallback has no timeline";
+                    ok = false;
                 } else if (main) {
                     reason = "main thread, no dry run";
                     ok = false;
@@ -379,6 +398,9 @@ public final class HboManifestFilter implements Runnable {
         byte[] out = null;
         if (!s.awaitFallback(DEADLINE_MS)) {
             problem = "fallback manifest not available";
+        } else if (!s.hasFallbackTimeline()) {
+            // The app's timeline could not follow the filtered manifest.
+            problem = "fallback has no timeline";
         } else {
             String[] why = new String[1];
             out = s.apply(uri, new String(original, "UTF-8"), why, false);

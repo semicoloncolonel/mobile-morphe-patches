@@ -1,3 +1,17 @@
+# [1.4.0-dev.33](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.32...v1.4.0-dev.33) (2026-12-12)
+
+
+### Bug Fixes
+
+* **hbomax:** Do not decide on a cancelled manifest load ([9e155cf](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9e155cf91cacc07b0a524e8542f10ef260253148))
+* **hbomax:** Skip ads keeps full quality ([a80da4d](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/a80da4d1423ecd96e76a7b41a4a99af8eecc1fcd))
+* **hbomax:** Tie Skip ads decisions to the title playing now ([8c35fac](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/8c35fac3e1eccc01e5ed201d3d5ff956530bd660))
+
+
+### Features
+
+* **hbomax:** Skip promos, and stop Apptentive prompts ([b75b3a2](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/b75b3a27b6fb234cde66199e61569402775abbd0))
+
 # [1.4.0-dev.32](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.31...v1.4.0-dev.32) (2026-12-12)
 
 

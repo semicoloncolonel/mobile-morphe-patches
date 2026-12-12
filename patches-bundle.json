@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-11T22:39:26",
-  "description": "# [1.4.0-dev.25](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.24...v1.4.0-dev.25) (2026-12-11)\n\n\n### Features\n\n* **hbomax:** force local isDownloadable true ([adca875](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/adca875fdf90ecec8e49644af048d0c00088abcc))\n* **hinge:** force isSubscriber / isPaidUser true ([c231950](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c231950b5d27c520df281aac02f16022144c9570))\n* **paramount:** force isSubscribed true to hide upsells ([32d03df](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/32d03df1726efa6d27c5e72ee152aca56551aa93))\n* **primevideo:** force local canDownload true ([3f1d949](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3f1d949f6b798070d6b77b238dddbd69314f0c94))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.25/patches-1.4.0-dev.25.mpp",
+  "created_at": "2026-12-12T00:03:40",
+  "description": "# [1.4.0-dev.26](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.25...v1.4.0-dev.26) (2026-12-12)\n\n\n### Bug Fixes\n\n* Add the native library sources and restore missing credits ([3bd5f73](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3bd5f734c473e878e16feba27c1302fce1e9866f))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-morphe-patches/releases/download/v1.4.0-dev.26/patches-1.4.0-dev.26.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.25",
+  "version": "1.4.0-dev.26",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

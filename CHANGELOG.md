@@ -1,3 +1,10 @@
+# [1.4.0-dev.26](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.25...v1.4.0-dev.26) (2026-12-12)
+
+
+### Bug Fixes
+
+* Add the native library sources and restore missing credits ([3bd5f73](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/3bd5f734c473e878e16feba27c1302fce1e9866f))
+
 # [1.4.0-dev.25](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.4.0-dev.24...v1.4.0-dev.25) (2026-12-11)
 
 

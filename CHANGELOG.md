@@ -1,3 +1,10 @@
+# [1.4.0-dev.31](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.30...v1.4.0-dev.31) (2026-12-12)
+
+
+### Features
+
+* **espn:** Force highest quality ([cdb90cc](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/cdb90cccf77ef42dfe6bfa837bd65cbee5248297))
+
 # [1.4.0-dev.30](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.29...v1.4.0-dev.30) (2026-12-12)
 
 

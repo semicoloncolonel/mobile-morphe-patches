@@ -1,3 +1,10 @@
+/*
+ * The Adjust block, returning early from Adjust's start methods so the SDK
+ * never starts, comes from ajstrick81's Tubi Android TV patch (GPL-3.0):
+ * https://github.com/ajstrick81/morphe-androidtv-patches/tree/main/patches/src/main/kotlin/ajstrick81/morphe/patches/tubi/privacy
+ * ALL CREDIT FOR THE ORIGINAL DESIGN GOES TO ajstrick81.
+ */
+
 package semicoloncolonel.mobilestream.patches.shared.privacy
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions

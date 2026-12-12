@@ -1,3 +1,11 @@
+# [1.4.0-dev.30](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.29...v1.4.0-dev.30) (2026-12-12)
+
+
+### Features
+
+* **disney:** Force highest quality ([fd64447](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/fd64447a761db4620fc9f61ef6df4bbee4d01ffc))
+* **disney:** Sign in as a TV while the app stays a phone ([9a96d79](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9a96d79cd1537422e7a1951f70ce834cda9cd7a0))
+
 # [1.4.0-dev.29](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.28...v1.4.0-dev.29) (2026-12-12)
 
 

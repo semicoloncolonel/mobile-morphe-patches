@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-12T01:44:46",
-  "description": "# [1.4.0-dev.29](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.28...v1.4.0-dev.29) (2026-12-12)\n\n\n### Bug Fixes\n\n* Add HBO Max 22.2.1.2 and The New York Times 12.3.0 as dev targets ([6b77c48](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/6b77c486d267cd7f4f36ea40b40e452e1b8a0372))",
-  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.29/patches-1.4.0-dev.29.mpp",
+  "created_at": "2026-12-12T05:00:44",
+  "description": "# [1.4.0-dev.30](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.29...v1.4.0-dev.30) (2026-12-12)\n\n\n### Features\n\n* **disney:** Force highest quality ([fd64447](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/fd64447a761db4620fc9f61ef6df4bbee4d01ffc))\n* **disney:** Sign in as a TV while the app stays a phone ([9a96d79](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/9a96d79cd1537422e7a1951f70ce834cda9cd7a0))",
+  "download_url": "https://github.com/semicoloncolonel/mobile-enhancement-patches/releases/download/v1.4.0-dev.30/patches-1.4.0-dev.30.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.29",
+  "version": "1.4.0-dev.30",
   "public_key": "6sNE7CnUmEbvfVcaYklfOzJuN60m4+HH2LKlqlxhSN0="
 }

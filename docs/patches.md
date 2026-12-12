@@ -26,6 +26,7 @@ Everything runs on the device, inside the patched app. The patches do not send d
 - Fox Local: ads in on-demand videos, articles, and live blogs, the splash ad, and Taboola recommendations.
 - Fox News: banner, feed, sponsored, and full-screen ads, and ad breaks in videos.
 - Fox One: ads in on-demand videos. On live TV, the ad tracking and the limits on skipping ahead during breaks.
+- HBO Max: the ads and the promos for other titles that are stitched into on-demand videos. They are cut from the main stream, so its full resolution and 5.1 audio are kept. When a title's ads cannot be matched safely, it plays unchanged. The Use the backup stream option, off by default, plays HBO Max's backup stream for those titles instead, which has no ads but has stereo audio and a resolution as low as 534p.
 - Hulu: ads in on-demand videos. Live TV is not changed.
 - Medscape: the banner, native, and full-screen ads. Each ad slot is told its ad failed, as it is when no ad is available. Not yet confirmed on a device.
 - MLB: ads before on-demand videos (highlights and classic games). Live-game ads are covered by the Mask live ad breaks option, which is experimental and off by default.
@@ -94,7 +95,7 @@ A promotion here is the app's own marketing: the buttons, banners, and pop-ups t
 
 | Patch | App | What it hides |
 |-------|-----|---------------|
-| Hide rating prompt | Every app except Netflix, Settings Home, and the apps with Hide prompts and pop-ups, whose Rating prompt option does the same | Google Play's rate-this-app sheet. The app carries on as it does when Play decides not to show the sheet. Apps that rename Google's review code, such as Tubi and myAT&T, still show it. On Bumble, Bumble For Friends, and Hinge, which rename it, it is off by default and changes the renamed code instead. |
+| Hide rating prompt | Every app except Netflix, Settings Home, and the apps with Hide prompts and pop-ups, whose Rating prompt option does the same | Google Play's rate-this-app sheet. The app carries on as it does when Play decides not to show the sheet. Apps that rename Google's review code, such as Tubi and myAT&T, still show it. On Bumble, Bumble For Friends, and Hinge, which rename it, it is off by default and changes the renamed code instead. In apps that bundle the Apptentive feedback service, such as HBO Max, it also stops the "Enjoying the app?" prompt and the survey that follows it. |
 | Hide donate button | AP News | The Donate link on Top Stories and the "Donate now" card on the account screen. Your account is not changed. |
 | Hide prompts and pop-ups | Apple TV | **Rating prompt**: The "Enjoying Apple TV?" prompt that asks for a review. It also stops Google Play's rate-this-app sheet. |
 | Hide prompts and pop-ups | CBS News | **Rating prompt**: Google Play's rate-this-app sheet. **Surveys**: Qualtrics surveys and the rate-the-app prompt they can lead to. |

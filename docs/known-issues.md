@@ -1,10 +1,10 @@
 # Known issues
 
-These problems are already known. Each row gives the cause, or a workaround when there is one. If your problem is not listed, please [report it](https://github.com/semicoloncolonel/mobile-morphe-patches/issues/new/choose).
+These problems are already known. Each row gives the cause, or a workaround when there is one. If your problem is not listed, please [report it](https://github.com/semicoloncolonel/mobile-privacy-patches/issues/new/choose).
 
 Ad blockers and DNS filters, such as AdGuard, Control D, NextDNS, and Pi-hole, cause many playback and sign-in problems on their own. Before you report a problem, try again with them turned off.
 
-Removing an ad can leave a small empty space where it was, because some apps reserve that space before the ad loads. These gaps are cosmetic, and I close them when time allows. [Pull requests](https://github.com/semicoloncolonel/mobile-morphe-patches/pulls) that close them are welcome.
+Removing an ad can leave a small empty space where it was, because some apps reserve that space before the ad loads. These gaps are cosmetic, and I close them when time allows. [Pull requests](https://github.com/semicoloncolonel/mobile-privacy-patches/pulls) that close them are welcome.
 
 Patched apps are re-signed, not signed with the developer's key, which is detectable. Most apps do not act on it. Apps with server-side integrity or anti-fraud checks, such as dating and finance apps, can restrict or ban the account you sign in with. Use patched builds at your own risk, and keep them off accounts you cannot afford to lose. The app-specific entries below note where this risk is known to be real.
 
@@ -31,3 +31,4 @@ Patched apps are re-signed, not signed with the developer's key, which is detect
 | T-Life | Signing in can ask you to verify your identity by uploading a photo of your ID. | T-Mobile runs a fraud check at sign-in that fingerprints your device, and a patched app can look like a new or untrusted device. Keep Mask device identity in Relaxed mode, or off, so the check still reads your real Android ID. Aggressive mode is the most likely to trigger this. The re-signed app can still prompt it on its own, because the signing certificate differs from T-Mobile's. |
 | Walmart | Sign-in codes are not sent by text. | A DNS filter may block `drfdisvc.walmart.com`. Allow it and `h-walmart.online-metrix.net`, which Walmart uses for fraud checks at sign-in. |
 | YouTube TV | The location check can take a while indoors, or fail with a VPN on. | MicroG RE falls back to GPS when its Wi-Fi location service has no data for your area. Turn off the VPN if YouTube TV cannot determine your location. |
+| YouTube TV | A YouTube TV patched from Mobile Morphe Patches does not update to one patched from Mobile Privacy Patches, and installs beside it. | The patched app now installs as `app.mobilestream.android.youtube.unplugged` instead of `app.morphe.android.youtube.unplugged`. Uninstall the old copy and sign in again in the new one. |

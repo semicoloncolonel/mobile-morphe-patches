@@ -64,7 +64,7 @@ import semicoloncolonel.mobilestream.patches.yttv.shared.Constants
 // signed with a different key than MicroG-RE.
 
 private const val FROM_PACKAGE_NAME = Constants.PACKAGE_NAME
-private const val TO_PACKAGE_NAME_DEFAULT = "app.morphe.android.youtube.unplugged"
+private const val TO_PACKAGE_NAME_DEFAULT = "app.mobilestream.android.youtube.unplugged"
 
 // Old vendor id, which ReVanced's GmsCore and MicroG-RE both still use.
 private const val GMS_CORE_VENDOR_GROUP_ID = "app.revanced"

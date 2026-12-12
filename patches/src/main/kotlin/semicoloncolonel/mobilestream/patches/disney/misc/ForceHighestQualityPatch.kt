@@ -44,7 +44,8 @@ private const val ALL_CODECS = "mspAllCodecs"
 // ("android:handset"). The patch answers "tv", "android-tv", and "android:tv".
 // The device type itself stays PHONE, so every check the app makes for itself
 // (downloads, layout, settings) keeps the phone behavior. A sign-in made before
-// the patch keeps its handset class, so the user signs in again.
+// the patch keeps its handset class. Clearing the app's storage and signing in
+// again registers the TV class (signing out was not tested).
 //
 // With that, the server sent the phone navigation bar, and downloads worked at
 // 1080p. Disney sends no Verts item to a TV sign-in, so that tab is missing.
@@ -104,8 +105,9 @@ internal object WidevineIsTvFingerprint : Fingerprint(
 val forceHighestQualityPatch = bytecodePatch(
     name = "Force highest quality",
     description = "Plays up to the highest quality your plan allows. Disney+ limits phones to 720p, so the app " +
-        "signs in to Disney+ as an Android TV. The app keeps its phone layout and downloads. Sign in again " +
-        "after patching. Your account may list this phone as a TV, and the Verts tab is not shown.",
+        "signs in to Disney+ as an Android TV. The app keeps its phone layout and downloads. If you add this " +
+        "patch to an app that is already signed in, clear the app's storage and sign in again. Your account " +
+        "may list this phone as a TV, and the Verts tab is not shown.",
     default = false,
 ) {
     category("Playback")

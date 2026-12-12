@@ -19,7 +19,7 @@ private const val MEDIA_PREFERENCES = "Lcom/dss/sdk/media/MediaPreferences;"
 private const val VIDEO_RESOLUTION = "Lcom/dss/sdk/media/VideoResolution;"
 private const val PIXEL_DIMENSIONS = "Lcom/dss/sdk/media/PixelDimensions;"
 private const val MEDIA_QUALITY = "Lcom/dss/sdk/media/MediaQuality;"
-private const val DEVICE_TYPE = "Lcom/dss/sdk/configuration/DeviceType;"
+private const val DEVICE = "Lcom/dss/sdk/internal/device/Device;"
 private const val GLOBAL_NAV = "Lcom/bamtechmedia/dominguez/globalnav/data/GlobalNav;"
 private const val PHONE_NAV = "Lsemicoloncolonel/mobilestream/extension/disney/misc/DisneyPhoneNav;"
 private const val HIGHEST = "mspHighestResolution"
@@ -37,16 +37,25 @@ private const val ALL_CODECS = "mspAllCodecs"
 // Android TV did: the same phone and the same account got r=1080 and r=2160,
 // and the phone decoded 1920x1080 (the title's top rendition).
 //
-// The SDK reads the remote config value sdk.sdkDeviceTypeOverride before it
-// detects the device type, so the patch answers TV there. The SDK then
-// registers, signs in, and plays as Android TV (config google/tv, platform
-// android/google/tv). The interface is still the phone build. A sign-in made
-// before the patch keeps its handset class, so the user signs in again.
+// The SDK's Device describes the device to the server with three values, all
+// derived from the detected device type: the form factor ("handset", which also
+// picks the remote config google/handset and the x-bamsdk-platform header), the
+// token exchange platform ("android"), and the socket platform
+// ("android:handset"). The patch answers "tv", "android-tv", and "android:tv".
+// The device type itself stays PHONE, so every check the app makes for itself
+// (downloads, layout, settings) keeps the phone behavior. A sign-in made before
+// the patch keeps its handset class, so the user signs in again.
 //
-// The TV sign-in also gets the TV navigation bar from the explore API, which
-// picks it from the device class and ignores the platform header. The bar is
-// rebuilt into the phone layout in the GlobalNav constructor (DisneyPhoneNav).
-// Disney sends no Verts item to a TV, so that tab is missing.
+// With that, the server sent the phone navigation bar, and downloads worked at
+// 1080p. Disney sends no Verts item to a TV sign-in, so that tab is missing.
+//
+// An earlier version answered TV to the remote config value
+// sdk.sdkDeviceTypeOverride, which makes the whole SDK a TV. It also lifted the
+// cap, but the server sent the TV navigation bar and the SDK refused offline
+// licenses. Two fallbacks from it stay in case the server or the SDK treats
+// this sign-in as a TV again: the TV bar is rebuilt into the phone layout in
+// the GlobalNav constructor (DisneyPhoneNav), and the SDK's TV check before an
+// offline license answers false.
 //
 // The request is also raised to the top of what the app can ask for:
 // - MediaPreferences.preferredResolution reports 3840x2160 instead of the
@@ -80,13 +89,10 @@ internal object PreferredMediaQualityFingerprint : Fingerprint(
     parameters = listOf(),
 )
 
-internal object SdkDeviceTypeOverrideFingerprint : Fingerprint(
-    strings = listOf("sdk", "sdkDeviceTypeOverride"),
-)
-
 // The SDK refuses offline (download) licenses when the device type is TV, with
 // "Offline licenses are not supported on Android TV", which the app shows as
-// error 83. The check is DefaultWidevineDrmProvider.isTv().
+// error 83. The check is DefaultWidevineDrmProvider.isTv(). Fallback only: the
+// device type stays PHONE.
 internal object WidevineIsTvFingerprint : Fingerprint(
     definingClass = "Lcom/dss/sdk/internal/media/drm/DefaultWidevineDrmProvider;",
     name = "isTv",
@@ -98,8 +104,8 @@ internal object WidevineIsTvFingerprint : Fingerprint(
 val forceHighestQualityPatch = bytecodePatch(
     name = "Force highest quality",
     description = "Plays up to the highest quality your plan allows. Disney+ limits phones to 720p, so the app " +
-        "signs in to Disney+ as an Android TV while keeping the phone layout. Sign in again after patching. " +
-        "Your account lists this phone as a TV, and the Verts tab is not shown.",
+        "signs in to Disney+ as an Android TV. The app keeps its phone layout and downloads. Sign in again " +
+        "after patching. Your account may list this phone as a TV, and the Verts tab is not shown.",
     default = false,
 ) {
     category("Playback")
@@ -149,15 +155,26 @@ val forceHighestQualityPatch = bytecodePatch(
             """,
         )
 
-        SdkDeviceTypeOverrideFingerprint.method.addInstructions(
-            0,
-            """
-                sget-object v0, $DEVICE_TYPE->TV:$DEVICE_TYPE
-                return-object v0
-            """,
-        )
+        // Describe the device to the server as an Android TV.
+        val device = mutableClassDefBy(DEVICE)
+        mapOf(
+            "getFormFactor" to "tv",
+            "getTokenExchangePlatform" to "android-tv",
+            "getSocketPlatform" to "android:tv",
+        ).forEach { (name, value) ->
+            val getter = device.methods.firstOrNull {
+                it.name == name && it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/String;"
+            } ?: throw PatchException("Device.$name not found")
+            getter.addInstructions(
+                0,
+                """
+                    const-string v0, "$value"
+                    return-object v0
+                """,
+            )
+        }
 
-        // Downloads: the phone still downloads, so answer "not a TV" here.
+        // Fallback: the phone still downloads, so answer "not a TV" here.
         WidevineIsTvFingerprint.method.addInstructions(
             0,
             """
@@ -166,8 +183,8 @@ val forceHighestQualityPatch = bytecodePatch(
             """,
         )
 
-        // A TV sign-in gets the TV navigation bar. Rebuild the phone layout
-        // from it before GlobalNav stores its children (constructor p2).
+        // Fallback: if the server sends the TV navigation bar, rebuild the
+        // phone layout before GlobalNav stores its children (constructor p2).
         val globalNavInit = mutableClassDefBy(GLOBAL_NAV).methods.firstOrNull {
             it.name == "<init>" && it.parameterTypes.size == 5 &&
                 it.parameterTypes[1].toString() == "Ljava/util/List;"

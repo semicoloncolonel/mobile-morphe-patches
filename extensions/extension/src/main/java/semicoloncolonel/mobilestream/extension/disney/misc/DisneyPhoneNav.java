@@ -9,8 +9,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Keeps the phone navigation bar while "Force highest quality" plays as an
- * Android TV device.
+ * Keeps the phone navigation bar if Disney+ sends the TV one to a phone that
+ * "Force highest quality" signs in as an Android TV. A fallback: the server sent
+ * the phone bar in testing.
  *
  * Disney's explore API picks the navigation from the device class of the
  * sign-in. A TV sign-in gets a flat bar: Search, Home, Live, Watchlist,

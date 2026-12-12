@@ -1,3 +1,11 @@
+# [1.4.0-dev.32](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.31...v1.4.0-dev.32) (2026-12-12)
+
+
+### Features
+
+* **paramount:** Remove the server's quality limits ([d8a486b](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/d8a486b2d4f64cc3b44b4cd39c8d2d1aeed2fcf5))
+* **peacock:** Force highest quality ([89a6d40](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/89a6d40bcaec1f44f124fe68efdf8109bdad3b98))
+
 # [1.4.0-dev.31](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.30...v1.4.0-dev.31) (2026-12-12)
 
 

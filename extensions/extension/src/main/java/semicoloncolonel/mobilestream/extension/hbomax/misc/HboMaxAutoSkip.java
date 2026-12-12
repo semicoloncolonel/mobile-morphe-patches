@@ -43,7 +43,8 @@ public final class HboMaxAutoSkip {
             Object type = call(marker, "getSecondaryType");
             boolean wanted = ("intro".equals(type) && skipIntros())
                 || ("recap".equals(type) && skipRecaps())
-                || ("promo".equals(type) && skipPromos());
+                || ("promo".equals(type) && skipPromos()
+                    && !semicoloncolonel.mobilestream.extension.hbomax.ads.HboManifestFilter.promosRemoved());
             if (!wanted) return;
             if (!SkipPresser.firstPress("hbo:" + type + ":" + end(marker))) return;
             Log.i(TAG, "pressing skip " + type);

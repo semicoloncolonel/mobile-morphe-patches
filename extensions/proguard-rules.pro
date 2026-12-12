@@ -46,9 +46,15 @@
     public static void setAviaPlayer(java.lang.Object);
 }
 
-# HBO Max — "Skip ads". guard() is called only from injected smali.
+# HBO Max — "Skip ads". Its hooks are called only from injected smali.
+-keep class semicoloncolonel.mobilestream.extension.hbomax.ads.HboManifestFilter {
+    public static void captureStreams(java.lang.Object);
+    public static java.lang.Object timelineStreamInfo(java.lang.Object);
+    public static java.io.InputStream filter(java.lang.Object, java.io.InputStream);
+}
 -keep class semicoloncolonel.mobilestream.extension.hbomax.ads.HboAdOriginFilter {
     public static void guard(java.lang.Object);
+    public static boolean useBackupStream();
 }
 
 # MGM+ — "Skip pre-roll promo". Called only from injected smali.

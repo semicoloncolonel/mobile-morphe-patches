@@ -26,6 +26,7 @@ Everything runs on the device, inside the patched app. The patches do not send d
 - Fox Local: ads in on-demand videos, articles, and live blogs, the splash ad, and Taboola recommendations.
 - Fox News: banner, feed, sponsored, and full-screen ads, and ad breaks in videos.
 - Fox One: ads in on-demand videos. On live TV, the ad tracking and the limits on skipping ahead during breaks.
+- HBO Max: the ads and the promos for other titles that are stitched into on-demand videos. They are cut from the main stream, so its full resolution and 5.1 audio are kept. When a title's ads cannot be matched safely, it plays unchanged. The Use the backup stream option, off by default, plays HBO Max's backup stream for those titles instead, which has no ads but has stereo audio and a resolution as low as 534p.
 - Hulu: ads in on-demand videos. Live TV is not changed.
 - Medscape: the banner, native, and full-screen ads. Each ad slot is told its ad failed, as it is when no ad is available. Not yet confirmed on a device.
 - MLB: ads before on-demand videos (highlights and classic games). Live-game ads are covered by the Mask live ad breaks option, which is experimental and off by default.

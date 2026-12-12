@@ -1,4 +1,4 @@
-group = "app.morphe"
+group = "semicoloncolonel.mobilestream"
 
 // Patches kept in the tree but excluded from the public bundle, so Morphe
 // Manager never offers them to an unrooted user.
@@ -42,12 +42,12 @@ tasks.register<JavaExec>("generatePatchesList") {
 
 patches {
     about {
-        name = "Mobile Morphe Patches"
+        name = "Mobile Privacy Patches"
         description = "Ad-blocking and anti-tracking patches for phone streaming apps"
-        source = "https://github.com/semicoloncolonel/mobile-morphe-patches"
+        source = "https://github.com/semicoloncolonel/mobile-privacy-patches"
         author = "semicoloncolonel"
         contact = "https://github.com/semicoloncolonel"
-        website = "https://github.com/semicoloncolonel/mobile-morphe-patches"
+        website = "https://github.com/semicoloncolonel/mobile-privacy-patches"
         license = "GPLv3"
     }
 }

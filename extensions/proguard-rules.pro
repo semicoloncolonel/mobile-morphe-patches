@@ -548,3 +548,7 @@
 # Universal "Hide marketing pop-ups" (Braze). Called only from injected smali in
 # BrazeInAppMessageManager.
 -keep class semicoloncolonel.mobilestream.extension.shared.misc.BrazeInAppMessages { public static *; }
+
+# Disney+ — "Force highest quality". reshape is called only from injected
+# smali in the GlobalNav constructor via invoke-static.
+-keep class semicoloncolonel.mobilestream.extension.disney.misc.DisneyPhoneNav { public static *; }

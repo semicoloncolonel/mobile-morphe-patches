@@ -1,3 +1,10 @@
+# [1.4.0-dev.29](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.28...v1.4.0-dev.29) (2026-12-12)
+
+
+### Bug Fixes
+
+* Add HBO Max 22.2.1.2 and The New York Times 12.3.0 as dev targets ([6b77c48](https://github.com/semicoloncolonel/mobile-enhancement-patches/commit/6b77c486d267cd7f4f36ea40b40e452e1b8a0372))
+
 # [1.4.0-dev.28](https://github.com/semicoloncolonel/mobile-enhancement-patches/compare/v1.4.0-dev.27...v1.4.0-dev.28) (2026-12-12)
 
 

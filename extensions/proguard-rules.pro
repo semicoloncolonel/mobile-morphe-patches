@@ -513,6 +513,7 @@
 -keep class semicoloncolonel.mobilestream.extension.disney.misc.DisneyAutoSkip { public static *; }
 -keep class semicoloncolonel.mobilestream.extension.hbomax.misc.HboMaxAutoSkip { public static *; }
 -keep class semicoloncolonel.mobilestream.extension.peacock.misc.PeacockAutoSkip { public static *; }
+-keep class semicoloncolonel.mobilestream.extension.peacock.misc.PeacockQuality { public static *; }
 -keep class semicoloncolonel.mobilestream.extension.paramount.misc.ParamountAutoSkip { public static *; }
 
 # HBO Max "Hide upsell messages". Called from injected smali.

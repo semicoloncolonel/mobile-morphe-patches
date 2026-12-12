@@ -1,3 +1,10 @@
+/*
+ * Original work by semicoloncolonel (https://github.com/semicoloncolonel), not
+ * ported from another project: finding that Disney+ caps phones at 720p by the
+ * device class at sign-in, signing in as an Android TV while the app stays a
+ * phone, the phone navigation rebuild, and the offline license fallback.
+ * If you port or adapt this patch, please credit semicoloncolonel.
+ */
 package semicoloncolonel.mobilestream.extension.disney.misc;
 
 import android.util.Log;

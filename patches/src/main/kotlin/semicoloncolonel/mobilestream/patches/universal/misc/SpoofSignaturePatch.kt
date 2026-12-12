@@ -36,6 +36,10 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 import semicoloncolonel.mobilestream.patches.shared.misc.forEachMatchingMethod
 import semicoloncolonel.mobilestream.patches.shared.privacy.smaliEscaped
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.security.cert.CertificateFactory
+import java.security.cert.X509Certificate
 import java.util.Base64
 
 private const val EXTENSION = "Lsemicoloncolonel/mobilestream/extension/shared/misc/SpoofSignature;"
@@ -50,6 +54,73 @@ private const val INSTALL_CONTEXT = "$EXTENSION->install(Landroid/content/Contex
 // Application class (the extension is set as the Application instead, and its
 // static initializer installs the swap).
 private var applicationClass: String? = null
+
+// APK signing block IDs (APK Signature Scheme v3 and v3.1).
+private const val SIGNATURE_SCHEME_V3_ID = 0xf05368c0.toInt()
+private const val SIGNATURE_SCHEME_V31_ID = 0x1b93ad61
+
+// Fallback for an app signed with the v3 (or v3.1) scheme only. The patcher
+// derives packageMetadata.signingCertificates through ARSCLib, whose build here
+// reads certificates from the v2 block alone, so a v3-only app (for example
+// T-Life) surfaces no certificate and the patch would otherwise fail. This
+// parses the leaf certificate straight out of the v3/v3.1 signing block,
+// preferring v3.1, which carries the current certificate after a key rotation.
+// Returns the DER encoding, or null if the block is absent or unparseable, so
+// the caller falls back to the clear "no signing certificate" error. Reflection
+// is used because the signing block is not part of the patcher's public API; any
+// failure is swallowed, leaving behavior unchanged for every app that already
+// yields a certificate.
+private fun certificateFromV3SigningBlock(packageMetadata: Any): ByteArray? = try {
+    val field = packageMetadata.javaClass.getDeclaredField("signatureBlock")
+        .apply { isAccessible = true }
+    val blocks = (field.get(packageMetadata) as? Iterable<*>)?.filterNotNull().orEmpty()
+    val bytesById = HashMap<Int, ByteArray>()
+    for (info in blocks) {
+        val id = info.javaClass.getMethod("getIdValue").invoke(info) as Int
+        if (id == SIGNATURE_SCHEME_V3_ID || id == SIGNATURE_SCHEME_V31_ID) {
+            val bytes = info.javaClass.getMethod("getBytes").invoke(info) as ByteArray
+            bytesById.putIfAbsent(id, bytes)
+        }
+    }
+    val block = bytesById[SIGNATURE_SCHEME_V31_ID] ?: bytesById[SIGNATURE_SCHEME_V3_ID]
+    block?.let(::leafCertificateOfSigningBlock)
+} catch (_: Throwable) {
+    null
+}
+
+// Pulls the first signer's leaf certificate (DER) out of a v3/v3.1 signing
+// block. The block is [uint64 pair length][uint32 id][value]; value is a
+// length-prefixed list of signers; each signer begins with its signed data,
+// which is [uint32 len][digests][certificates][...]; certificates is a
+// length-prefixed list of [uint32 len][DER certificate]. All lengths are
+// little-endian. Returns null on any inconsistency rather than throwing.
+private fun leafCertificateOfSigningBlock(block: ByteArray): ByteArray? = try {
+    val buffer = ByteBuffer.wrap(block).order(ByteOrder.LITTLE_ENDIAN)
+    buffer.position(8 + 4) // skip the uint64 pair length and the 4-byte block id
+    buffer.int // length of the signer list
+    buffer.int // length of the first signer
+    buffer.int // length of the first signer's signed data
+    val digestsLength = buffer.int // skip the digests list
+    if (digestsLength < 0 || digestsLength > buffer.remaining()) {
+        null
+    } else {
+        buffer.position(buffer.position() + digestsLength)
+        buffer.int // length of the certificates list
+        val certificateLength = buffer.int
+        if (certificateLength <= 0 || certificateLength > buffer.remaining()) {
+            null
+        } else {
+            val der = ByteArray(certificateLength)
+            buffer.get(der)
+            // Parse it to confirm it is a real certificate before using it.
+            CertificateFactory.getInstance("X.509")
+                .generateCertificate(der.inputStream()) as X509Certificate
+            der
+        }
+    }
+} catch (_: Throwable) {
+    null
+}
 
 // Decides how the extension's install() reaches app start: either by naming the
 // extension as the app's Application class (when there is none), or by recording
@@ -96,11 +167,16 @@ val spoofSignaturePatch = bytecodePatch(
     execute {
         // The original signing certificate, captured from the input APK before
         // it is re-signed, and the app's package name.
-        val certificate = packageMetadata.signingCertificates.values
+        val certificateDer = packageMetadata.signingCertificates.values
             .firstOrNull { it.isNotEmpty() }
             ?.first()
-            ?: throw PatchException("The input APK has no signing certificate to spoof.")
-        val certificateBase64 = Base64.getEncoder().encodeToString(certificate.encoded)
+            ?.encoded
+            ?: certificateFromV3SigningBlock(packageMetadata)
+            ?: throw PatchException(
+                "The input APK has no signing certificate to spoof. This can happen with an app signed " +
+                    "with the v3 scheme only; patch the full bundle or the installed app rather than a base.apk.",
+            )
+        val certificateBase64 = Base64.getEncoder().encodeToString(certificateDer)
         val packageName = packageMetadata.packageName
 
         // Bake the captured values into the extension's stub methods.
@@ -152,7 +228,10 @@ val spoofSignaturePatch = bytecodePatch(
 
         forEachMatchingMethod(
             { it.type == appClass },
-            { it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V" },
+            {
+                it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V" &&
+                    it.implementation != null
+            },
         ) {
             // /range: a 4-bit invoke cannot encode a parameter register above v15,
             // which onCreate may use, and the patcher silently drops it.
@@ -165,7 +244,8 @@ val spoofSignaturePatch = bytecodePatch(
             {
                 it.name == "attachBaseContext" &&
                     it.parameterTypes.map { p -> p.toString() } == listOf("Landroid/content/Context;") &&
-                    it.returnType == "V"
+                    it.returnType == "V" &&
+                    it.implementation != null
             },
         ) {
             // /range, for the same reason as onCreate above.
